@@ -160,6 +160,8 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
         const data = line.slice(5).trim();
         if (data === "[DONE]") { done = true; break; }
         const packet = parsePacket(data);
+        if (typeof packet.model === "string" && packet.model !== request.model)
+          throw new OpenAICompatibleError("MODEL_MISMATCH", "Response model differs from requested deployment");
         if (!Array.isArray(packet.choices)) {
           // Usage-only final chunk is permitted.
           if (record(packet.usage)) {
