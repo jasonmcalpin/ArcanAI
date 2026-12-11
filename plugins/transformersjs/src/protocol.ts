@@ -174,11 +174,8 @@ export function parseModelOutput(candidate: ProfileCandidate, raw: string): {
 } {
   const profile = compatibilityProfileFor(candidate);
   let final = raw.trim();
-  let reasoningTokens: number | undefined;
   const thinkClose = final.lastIndexOf("</think>");
   if (thinkClose >= 0) {
-    const reasoning = final.slice(0, thinkClose + "</think>".length);
-    reasoningTokens = reasoning.trim().split(/\s+/).length;
     final = final.slice(thinkClose + "</think>".length).trim();
   }
 
@@ -187,7 +184,7 @@ export function parseModelOutput(candidate: ProfileCandidate, raw: string): {
   let taggedValue: unknown;
   if (tagged) { try { taggedValue = JSON.parse(tagged); } catch { taggedValue = undefined; } }
   const turn = parserTurn ?? normalizedTurn(taggedValue) ?? normalizedTurn(jsonValue(final));
-  return { final, ...(reasoningTokens === undefined ? {} : { reasoningTokens }), ...(turn ? { turn } : {}) };
+  return { final, ...(turn ? { turn } : {}) };
 }
 
 /** Resolve an ArcanAI canonical model card into its declarative protocol.

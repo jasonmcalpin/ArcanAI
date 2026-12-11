@@ -168,3 +168,33 @@ test("streamed text, reasoning and tool receipts are bounded independently", asy
     assert.equal(response.error?.code, c.code);
   }
 });
+
+test('request and streamed native call snapshots cannot be mutated through observers', async () => {
+  const runtime=createArcanAI('trace');
+  const original={id:'first',name:'read',arguments:{path:'original'}};
+  const messages=[{role:'assistant' as const,content:'',toolCalls:[original]}];
+  runtime.register({id:'local',plugin:{id:'test/stream',async *stream(request){
+    original.arguments.path='caller-mutated';
+    assert.equal(request.messages[0]?.toolCalls?.[0]?.arguments.path,'original');
+    const call={id:'result',name:'read',arguments:{path:'provider-original'}};
+    yield {type:'tool-call' as const,toolCall:call};call.arguments.path='provider-mutated';
+    yield {type:'completed' as const,finishReason:'tool_calls'};
+  }}});
+  let result;
+  for await(const event of runtime.stream({card,messages,diagnostics:'trace',onDiagnostic:event=>{event.message='observer-mutated';}})) {
+    if(event.type==='tool-call')event.toolCall.arguments.path='observer-mutated';
+    if(event.type==='completed')result=event.result;
+  }
+  assert.equal(result?.toolCalls?.[0]?.arguments.path,'provider-original');
+  assert.ok(result?.diagnostics?.every(event=>event.message!=='observer-mutated'));
+});
+
+test('tool argument capture is independently bounded and does not poison another request',async()=>{
+  const runtime=createArcanAI();let oversized=true;
+  runtime.register({id:'local',limits:{maxToolArgumentBytes:64},plugin:{id:'test/stream',async *stream(){
+    if(oversized)yield {type:'tool-call' as const,toolCall:{id:'a',name:'read',arguments:{path:'x'.repeat(100)}}};
+    else yield {type:'text-delta' as const,text:'READY'};
+    yield {type:'completed' as const,finishReason:'stop'};
+  }}});
+  const failed=await runtime.generate({card,messages:[]});assert.equal(failed.error?.code,'TOOL_ARGUMENT_LIMIT');oversized=false;assert.equal((await runtime.generate({card,messages:[]})).text,'READY');
+});

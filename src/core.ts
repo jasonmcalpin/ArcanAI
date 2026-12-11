@@ -1,3 +1,4 @@
+import { ExecutionEvidence } from "./execution-evidence.js";
 import { parseModelCard, validateOptions, validateProviderOptions } from "./cards.js";
 import { ExecutionTimeoutError, supervise, validateTimers } from "./supervision.js";
 import { executionLimits, requireCapabilities, enforceTokenLimit } from "./execution-policy.js";
@@ -16,11 +17,13 @@ async function* executeAsStream(
   context: PluginExecutionContext
 ): AsyncIterable<PluginStreamEvent> {
   const response = await run(request, context);
+  if (response.reasoning) yield { type: "reasoning-delta", text: response.reasoning };
   if (response.text) yield { type: "text-delta", text: response.text };
   yield {
     type: "completed",
     finishReason: response.finishReason,
     usage: response.usage,
+    timings: response.timings,
     providerMetadata: response.providerMetadata
   };
 }
@@ -54,6 +57,8 @@ export class ArcanAI {
   }
 
   async *stream(request: GenerateRequest): AsyncIterable<ExecutionEvent> {
+    const startedAt = performance.now();
+    let evidence: ExecutionEvidence | undefined;
     const executionId = crypto.randomUUID();
     const card = parseModelCard(request.card);
     const timers = validateTimers(request.timers);
@@ -69,12 +74,14 @@ export class ArcanAI {
         ...(data ? { data } : {})
       };
       if (diagnostics.length >= diagnosticLimit) return;
-      diagnostics.push(event);
-      try { request.onDiagnostic?.(event); } catch { /* observers cannot affect inference */ }
+      diagnostics.push(structuredClone(event));
+      try { request.onDiagnostic?.(structuredClone(event)); } catch { /* observers cannot affect inference */ }
     };
-    const fail = (status: GenerateResult["status"], code: string, message: string): GenerateResult => {
+    const fail = (status: GenerateResult["status"], code: string, message: string, cause?: unknown): GenerateResult => {
       log("error", "arcanai", message);
-      return { executionId, status, error: { code, message }, ...(level !== "off" ? { diagnostics } : {}) };
+      evidence?.failure(cause);
+      return { ...(evidence?.result(status,{code,message}) ?? { executionId,status,error:{code,message} }),
+        ...(level !== "off" ? { diagnostics:structuredClone(diagnostics) } : {}) };
     };
 
     const instanceId = request.instance ?? card.execution.instance;
@@ -93,6 +100,7 @@ export class ArcanAI {
 
     const limits = executionLimits(instance, request);
     diagnosticLimit = limits.maxDiagnosticEvents!;
+    evidence = new ExecutionEvidence(executionId,limits,startedAt,request.captureReasoning!==false);
     const capabilityFailure = requireCapabilities(instance, request);
     if (capabilityFailure) {
       yield { type: "failed", executionId,
@@ -129,7 +137,7 @@ export class ArcanAI {
         if (message.toolName !== undefined && (message.role !== "tool" ||
           typeof message.toolName !== "string" || !message.toolName.trim()))
           throw new TypeError("toolName must identify a tool-role message");
-        if (typeof message.content === "string") return { ...message };
+        if (typeof message.content === "string") return structuredClone(message);
         if (!Array.isArray(message.content) || message.content.length === 0) {
           throw new TypeError("message content must be text or a nonempty array of parts");
         }
@@ -143,7 +151,7 @@ export class ArcanAI {
           }
           throw new TypeError("unsupported content part; required image fields are source.type=url and source.url");
         });
-        return { ...message, content: parts };
+        return structuredClone({ ...message, content: parts });
       });
       const options: GenerationOptions = {
         ...validateOptions(instance.defaults?.options),
@@ -160,6 +168,7 @@ export class ArcanAI {
         ...validateProviderOptions(card.execution.providerOptions),
         ...validateProviderOptions(request.providerOptions)
       };
+      evidence.prepared();
       log("info", "arcanai", "request accepted");
       log("debug", instance.plugin.id, "request prepared", { model: card.execution.model });
       yield { type: "started", executionId, instance: instanceId, model: card.execution.model };
@@ -173,10 +182,6 @@ export class ArcanAI {
         ? instance.plugin.stream(pluginRequest, context)
         : executeAsStream(instance.plugin.execute!.bind(instance.plugin), pluginRequest, context);
 
-      const parts: string[] = [];
-      const reasoning: string[] = [];
-      const calls: ToolCall[] = [];
-      let textBytes = 0, reasoningBytes = 0;
       let completion: Extract<PluginStreamEvent, { type: "completed" }> | undefined;
       for await (const observed of supervise(run, signal, timers)) {
         if (signal.aborted) break;
@@ -186,35 +191,17 @@ export class ArcanAI {
         }
         const part = observed.value;
         if (completion) throw new Error("plugin emitted an event after completion");
+        evidence.observe(part);
         switch (part.type) {
-          case "text-delta":
-            textBytes += new TextEncoder().encode(part.text).byteLength;
-            if (textBytes > limits.maxOutputBytes!) throw Object.assign(
-              new Error("Streamed text exceeds the host capture limit"), { code: "OUTPUT_LIMIT" });
-            parts.push(part.text);
-            yield { type: "text-delta", executionId, text: part.text };
-            break;
-          case "reasoning-delta":
-            reasoningBytes += new TextEncoder().encode(part.text).byteLength;
-            if (reasoningBytes > limits.maxReasoningBytes!) throw Object.assign(
-              new Error("Streamed reasoning exceeds the host capture limit"), { code: "REASONING_LIMIT" });
-            reasoning.push(part.text);
-            yield { type: "reasoning-delta", executionId, text: part.text };
-            break;
+          case "text-delta": case "reasoning-delta":
+            yield {type:part.type,executionId,text:part.text}; break;
+          case "tool-call-delta":
+            yield {type:"tool-call-delta",executionId,delta:structuredClone(part.delta)};break;
           case "tool-call":
-            if (calls.length >= limits.maxToolCalls!) throw Object.assign(
-              new Error("Tool calls exceed the host capture limit"), { code: "TOOL_CALL_LIMIT" });
-            calls.push(part.toolCall);
-            yield { type: "tool-call", executionId, toolCall: part.toolCall };
-            break;
-          case "progress":
-            yield { type: "progress", executionId, message: part.message };
-            break;
-          case "completed":
-            completion = part;
-            break;
-          default:
-            throw new Error("plugin emitted unsupported event");
+            yield {type:"tool-call",executionId,toolCall:structuredClone(part.toolCall)};break;
+          case "progress":yield {type:"progress",executionId,message:part.message};break;
+          case "completed":completion=structuredClone(part);break;
+          default:throw new Error("plugin emitted unsupported event");
         }
       }
       if (signal.aborted || !completion) {
@@ -229,26 +216,22 @@ export class ArcanAI {
       completed = true;
       yield {
         type: "completed", executionId,
-        result: {
-          executionId, status: "success", text: parts.join(""),
-          ...(reasoning.length ? { reasoning: reasoning.join("") } : {}),
-          finishReason: completion.finishReason, usage: completion.usage,
-          providerMetadata: completion.providerMetadata,
-          ...(calls.length ? { toolCalls: calls } : {}),
-          ...(level !== "off" ? { diagnostics } : {})
-        }
+        result: { ...evidence.result("success"),
+          ...(level !== "off" ? {diagnostics:structuredClone(diagnostics)} : {}) }
       };
     } catch (error) {
       completed = true;
       if (error instanceof ExecutionTimeoutError) {
         controller.abort(error);
-        yield { type: "failed", executionId, result: fail("timeout", error.reason, error.message) };
+        yield { type: "failed", executionId, result: fail("timeout", error.reason, error.message,error) };
       } else {
         const message = error instanceof Error ? error.message : "plugin execution failed";
         const providerCode = error instanceof Error && "code" in error && typeof error.code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/.test(error.code) ? error.code : "PLUGIN_ERROR";
-        const result = signal.aborted
-          ? fail("cancelled", "CANCELLED", "request cancelled")
-          : fail("error", providerCode, message);
+        const wasAborted=signal.aborted;
+        controller.abort(error);
+        const result = wasAborted
+          ? fail("cancelled", "CANCELLED", "request cancelled",error)
+          : fail("error", providerCode, message,error);
         yield { type: "failed", executionId, result };
       }
     } finally {

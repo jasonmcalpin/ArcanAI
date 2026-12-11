@@ -202,3 +202,37 @@ A configured `instance.limits.maxTokens` is an effective generation ceiling:
 if a card omits `maxTokens`, core explicitly passes the host ceiling to the
 provider rather than letting provider defaults silently determine usage.
 A request may narrow but never widen this bound.
+
+## Reasoning and partial provider evidence
+
+The OpenAI-compatible plugin forwards `reasoning_content` as `reasoning-delta`,
+separate from visible `text-delta`. Native tool fragments emit `tool-call-delta`;
+only assembled `ToolCall[]` are executable proposals. Original call IDs, ordering
+and exactly associated receipts are validated. The plugin never authorizes calls.
+
+Results retain aggregate usage and reported reasoning/visible token counts.
+Missing splits remain absent; neither subtraction nor whitespace counting supplies
+missing measurements. Transformers.js output parsing still removes think tags
+from the parsed answer, but no longer labels a word estimate `reasoningTokens`.
+Consumers must handle that optional field being unavailable.
+
+`GenerateResult.timings` records SDK preparation, first reasoning/visible/tool
+observations, completion and request-inclusive duration, in milliseconds from SDK
+request start. Provider input processing/generation timings and throughput are
+separate optional measurements, not SDK wall time. Host preflight is outside SDK
+preparation. These observations are not wire-level first-token measurements.
+
+Failures and cancellation retain the captured prefix, calls, usage and timings.
+Text, reasoning, tool arguments (default 2 MiB) and call count have independent
+host capture ceilings. A caller may set `captureReasoning:false` to omit retained
+reasoning while still observing stream events and timing; applications control
+whether any reasoning event is shown to users.
+
+OpenAI-compatible `captureFailurePayloads:true` explicitly enables bounded failure
+payloads (last packet: 4096 characters; tool arguments: 4096 per call/16384 total).
+The default omits these payloads. Configured API keys and sensitive header values
+are redacted; prompts or output may still be sensitive. Use this opt-in only for
+appropriate controlled diagnostics. No credential-bearing headers are captured.
+Normalized usage, timing and stream completion metadata remain available without
+payload capture. Results and invocation inputs are independent snapshots of
+caller, provider and diagnostic observer objects.

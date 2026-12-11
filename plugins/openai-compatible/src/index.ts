@@ -1,17 +1,21 @@
 import type {
-  JsonRecord, Message, ModelPlugin, PluginExecutionRequest, PluginStreamEvent, ToolCall,
+  GenerationUsage, ProviderTimings, PluginFailureEvidence, JsonRecord, Message, ModelPlugin, PluginExecutionRequest, PluginStreamEvent, ToolCall,
 } from "arcanai";
+
+import { usageFrom, timingsFrom, validId } from "./stream-evidence.js";
 
 export interface OpenAICompatiblePluginConfig {
   /** Explicit operator-selected root ending in /v1/ or a local equivalent. */
   baseUrl: string;
   /** Credentials are injected by the host; never stored in model cards. */
   apiKey?: string;
+  /** Opt in to bounded sanitized provider payloads on failure. Default false. */
+  captureFailurePayloads?: boolean;
   headers?: Record<string, string>;
   fetch?: typeof fetch;
 }
 export class OpenAICompatibleError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(readonly code: string, message: string, readonly partial?: PluginFailureEvidence) {
     super(message);
     this.name = "OpenAICompatibleError";
   }
@@ -36,14 +40,25 @@ function content(message: Message): string {
   return message.content.map(part => part.type === "text" ? part.text : "").join("");
 }
 function messagesToWire(messages: Message[]): unknown[] {
-  return messages.map(message => {
+  const pending=new Map<string,string>();
+  const used=new Set<string>();
+  const wire=messages.map(message => {
     if (message.role === "tool") {
       if (typeof message.toolCallId !== "string" || !message.toolCallId ||
           message.toolName === undefined) {
         throw new OpenAICompatibleError("INVALID_TOOL_HISTORY",
           "Tool receipts require the original call ID and name");
       }
+      if(!pending.has(message.toolCallId)||pending.get(message.toolCallId)!==message.toolName)
+        throw new OpenAICompatibleError("INVALID_TOOL_HISTORY","Receipt does not match an outstanding originating call");
+      pending.delete(message.toolCallId);
       return { role: "tool", tool_call_id: message.toolCallId, content: content(message) };
+    }
+    if(pending.size)throw new OpenAICompatibleError("INVALID_TOOL_HISTORY","Native assistant batch is missing tool receipts");
+    for(const call of message.toolCalls??[]) {
+      if(!validId(call.id)||used.has(call.id)||typeof call.name!=="string"||!call.name.trim()||!record(call.arguments))
+        throw new OpenAICompatibleError("INVALID_TOOL_HISTORY","Malformed or duplicate originating native call");
+      used.add(call.id);pending.set(call.id,call.name);
     }
     if (message.toolCallId || message.toolName) {
       throw new OpenAICompatibleError("INVALID_TOOL_HISTORY",
@@ -61,6 +76,8 @@ function messagesToWire(messages: Message[]): unknown[] {
       })) } : {}),
     };
   });
+  if(pending.size)throw new OpenAICompatibleError("INVALID_TOOL_HISTORY","Native assistant batch is missing tool receipts");
+  return wire;
 }
 export function bodyFor(request: PluginExecutionRequest): Record<string, unknown> {
   const allowed = new Set(["tools", "tool_choice", "response_format", "seed", "stop", "frequency_penalty", "presence_penalty"]);
@@ -138,6 +155,15 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
     async *stream(request, context): AsyncIterable<PluginStreamEvent> {
       const body = bodyFor(request);
       if (context.signal.aborted) throw new OpenAICompatibleError("CANCELLED", "Execution cancelled");
+      let done = false, finish: string | undefined;
+      const tools = new Map<number, ToolDelta>();
+      let usage: GenerationUsage = {};
+      let timings: ProviderTimings | undefined;
+      let lastPayload: string | undefined;
+      let packetCount=0;
+      const secrets=[config.apiKey,...Object.entries(config.headers??{}).filter(([k])=>/authorization|api.?key|token|secret/i.test(k)).map(([,v])=>v)].filter((x):x is string=>Boolean(x));
+      const safe=(value:string)=>secrets.reduce((text,secret)=>text.split(secret).join("[REDACTED]"),value);
+      try {
       const response = await client(endpoint, {
         method: "POST", signal: context.signal,
         headers: {
@@ -151,27 +177,20 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
       if (!response.ok) throw new OpenAICompatibleError("HTTP_" + response.status,
         "OpenAI-compatible provider returned HTTP " + response.status);
       if (!response.body) throw new OpenAICompatibleError("INVALID_RESPONSE", "Missing streaming response body");
-      let done = false, finish: string | undefined;
-      const tools = new Map<number, ToolDelta>();
-      let usage: { inputTokens?: number; outputTokens?: number } = {};
       for await (const line of sseLines(response.body)) {
         if (context.signal.aborted) return;
         if (!line.startsWith("data:")) continue;
         const data = line.slice(5).trim();
         if (data === "[DONE]") { done = true; break; }
+        lastPayload=data;packetCount++;
         const packet = parsePacket(data);
+        const reportedUsage=usageFrom(packet.usage);if(reportedUsage)usage={...usage,...reportedUsage};
+        const reportedTimings=timingsFrom(packet.timings);if(reportedTimings)timings={...timings,...reportedTimings};
         if (typeof packet.model === "string" && packet.model !== request.model)
           throw new OpenAICompatibleError("MODEL_MISMATCH", "Response model differs from requested deployment");
         if (!Array.isArray(packet.choices)) {
           // Usage-only final chunk is permitted.
-          if (record(packet.usage)) {
-            const u = packet.usage;
-            if (Number.isSafeInteger(u.prompt_tokens) && (u.prompt_tokens as number) >= 0)
-              usage.inputTokens = u.prompt_tokens as number;
-            if (Number.isSafeInteger(u.completion_tokens) && (u.completion_tokens as number) >= 0)
-              usage.outputTokens = u.completion_tokens as number;
-            continue;
-          }
+          if (record(packet.usage)) continue;
           throw new OpenAICompatibleError("INVALID_RESPONSE", "Missing choices array");
         }
         if (packet.choices.length > 1) {
@@ -182,6 +201,8 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
           if (typeof choice.finish_reason === "string") finish = choice.finish_reason;
           if (record(choice.delta)) {
             const delta = choice.delta;
+            if (typeof delta.reasoning_content === "string" && delta.reasoning_content)
+              yield { type:"reasoning-delta",text:delta.reasoning_content };
             if (typeof delta.content === "string" && delta.content)
               yield { type: "text-delta", text: delta.content };
             if (Array.isArray(delta.tool_calls)) {
@@ -192,9 +213,15 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
                 }
                 const key = entry.index as number;
                 const part = tools.get(key) ?? { arguments: "" };
-                if (typeof entry.id === "string") part.id = entry.id;
+                if (entry.id!==undefined&&entry.id!==null) {
+                  if(!validId(entry.id)||(part.id!==undefined&&part.id!==entry.id))throw new OpenAICompatibleError("INVALID_RESPONSE","Malformed or changing native call identifier");
+                  part.id=entry.id;
+                }
                 if (record(entry.function)) {
-                  if (typeof entry.function.name === "string") part.name = entry.function.name;
+                  if (typeof entry.function.name === "string") {
+                    part.name=(part.name??"")+entry.function.name;
+                    if(part.name.length>256)throw new OpenAICompatibleError("INVALID_RESPONSE","Tool name exceeds bound");
+                  }
                   if (typeof entry.function.arguments === "string") {
                     part.arguments += entry.function.arguments;
                     if (part.arguments.length > 65536)
@@ -202,23 +229,23 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
                   }
                 }
                 tools.set(key, part);
+                yield {type:"tool-call-delta",delta:{index:key,
+                  ...(typeof entry.id==="string"?{id:entry.id}:{}),
+                  ...(record(entry.function)&&typeof entry.function.name==="string"?{name:entry.function.name}:{}),
+                  ...(record(entry.function)&&typeof entry.function.arguments==="string"?{argumentsDelta:entry.function.arguments}:{})}};
               }
             }
           }
         }
-        if (record(packet.usage)) {
-          const u = packet.usage;
-          if (Number.isSafeInteger(u.prompt_tokens) && (u.prompt_tokens as number) >= 0)
-            usage.inputTokens = u.prompt_tokens as number;
-          if (Number.isSafeInteger(u.completion_tokens) && (u.completion_tokens as number) >= 0)
-            usage.outputTokens = u.completion_tokens as number;
-        }
+
       }
       if (!done) throw new OpenAICompatibleError("STREAM_INCOMPLETE",
         "Provider disconnected without terminal [DONE] event");
+      const ids=new Set(request.messages.flatMap(message => (message.toolCalls ?? []).map(call => call.id)));
       for (const [index, entry] of [...tools].sort(([a], [b]) => a - b)) {
-        if (!entry.id || !entry.name)
+        if (!validId(entry.id) || ids.has(entry.id) || !entry.name?.trim())
           throw new OpenAICompatibleError("INVALID_RESPONSE", "Incomplete tool call #" + index);
+        ids.add(entry.id);
         let args: unknown;
         try { args = JSON.parse(entry.arguments); } catch {
           throw new OpenAICompatibleError("INVALID_RESPONSE", "Malformed tool-call arguments");
@@ -228,7 +255,18 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
         const call: ToolCall = { id: entry.id, name: entry.name, arguments: args as JsonRecord };
         yield { type: "tool-call", toolCall: call };
       }
-      yield { type: "completed", finishReason: finish, usage };
+      yield { type: "completed", finishReason: finish, usage, ...(timings?{timings}:{}) };
+      } catch(error) {
+        let remaining=16384;
+        const fragments=[...tools].sort(([a],[b])=>a-b).map(([index,part])=>{
+          const args=safe(part.arguments);const captured=args.slice(0,Math.min(4096,remaining));remaining-=captured.length;
+          return {index,...(part.id?{id:safe(part.id).slice(0,256)}:{}),...(part.name?{name:safe(part.name).slice(0,256)}:{}),argumentsText:captured,truncated:captured.length<args.length};
+        });
+        const code=error instanceof Error&&"code" in error&&typeof error.code==="string"?error.code:"PROVIDER_TRANSPORT_ERROR";
+        throw new OpenAICompatibleError(code,safe(error instanceof Error?error.message:"Provider stream failed").slice(0,1024),{
+          ...(finish?{finishReason:finish}:{}),usage,...(timings?{timings}:{}),
+          providerMetadata:{streamComplete:done,packetCount,...(config.captureFailurePayloads ? {...(lastPayload?{lastPayload:safe(lastPayload).slice(0,4096),lastPayloadTruncated:lastPayload.length>4096}:{}),toolCallFragments:fragments} : {})}});
+      }
     }
   };
 }
