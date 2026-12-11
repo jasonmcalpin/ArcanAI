@@ -23,7 +23,16 @@ export async function inspectOpenAICompatibleRuntime(config: OpenAICompatiblePlu
   const context = props.default_generation_settings?.n_ctx;
   if (!Number.isSafeInteger(context) || context <= 0)
     throw new OpenAICompatibleError("INVALID_RUNTIME_METADATA", "llama.cpp props omitted per-slot context");
+  const sampling = props.default_generation_settings?.params;
+  const runtimeCommit = typeof props.build_info === "string" ? /^b[0-9]+-([a-f0-9]{7,40})$/i.exec(props.build_info)?.[1] : undefined;
   const attributes: Record<string, unknown> = { context,
+    ...(runtimeCommit ? { runtimeCommit } : {}),
+    ...(typeof props.model_ftype === "string" ? { quantization: props.model_ftype } : {}),
+    ...(typeof sampling?.["speculative.types"] === "string" ? { specType: sampling["speculative.types"] } : {}),
+    ...(typeof sampling?.temperature === "number" ? { temperature: sampling.temperature } : {}),
+    ...(typeof sampling?.top_p === "number" ? { topP: sampling.top_p } : {}),
+    ...(typeof sampling?.top_k === "number" ? { topK: sampling.top_k } : {}),
+    ...(typeof sampling?.min_p === "number" ? { minP: sampling.min_p } : {}),
     ...(typeof props.model_alias === "string" ? { model: props.model_alias } : {}),
     ...(typeof props.build_info === "string" ? { runtimeBuild: props.build_info } : {}),
     ...(typeof props.model_ftype === "number" ? { modelFileType: props.model_ftype } : {}),
