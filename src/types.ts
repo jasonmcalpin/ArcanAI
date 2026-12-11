@@ -62,10 +62,50 @@ export interface PluginExecutionContext {
   log(level: DiagnosticEvent["level"], message: string, data?: JsonRecord): void;
 }
 
+/** Counts are reported by the provider. Absent splits are unavailable, never inferred. */
+export interface GenerationUsage {
+  inputTokens?: number;
+  outputTokens?: number;
+  totalTokens?: number;
+  cachedInputTokens?: number;
+  reasoningTokens?: number;
+  visibleOutputTokens?: number;
+}
+export interface ProviderTimings {
+  inputProcessingMs?: number;
+  outputGenerationMs?: number;
+  outputTokensPerSecond?: number;
+}
+/** All event offsets are relative to this SDK request, not the first visible answer. */
+export interface ExecutionTimings {
+  requestPreparationMs: number;
+  firstReasoningMs?: number;
+  firstVisibleMs?: number;
+  firstToolCallMs?: number;
+  completionMs?: number;
+  totalMs: number;
+  provider?: ProviderTimings;
+}
+/** Stream fragments are observations, not executable/authorized ToolCalls. */
+export interface ToolCallDelta {
+  index: number;
+  id?: string;
+  name?: string;
+  argumentsDelta?: string;
+}
+export interface PluginFailureEvidence {
+  finishReason?: string;
+  usage?: GenerationUsage;
+  timings?: ProviderTimings;
+  providerMetadata?: JsonRecord;
+}
+
 export interface PluginExecutionResult {
   text: string;
+  reasoning?: string;
   finishReason?: string;
-  usage?: { inputTokens?: number; outputTokens?: number };
+  usage?: GenerationUsage;
+  timings?: ProviderTimings;
   providerMetadata?: JsonRecord;
 }
 
@@ -79,9 +119,10 @@ export interface ToolCall {
 export type PluginStreamEvent =
   | { type: "text-delta"; text: string }
   | { type: "reasoning-delta"; text: string }
+  | { type: "tool-call-delta"; delta: ToolCallDelta }
   | { type: "tool-call"; toolCall: ToolCall }
   | { type: "progress"; message?: string }
-  | { type: "completed"; finishReason?: string; usage?: PluginExecutionResult["usage"]; providerMetadata?: JsonRecord };
+  | { type: "completed"; finishReason?: string; usage?: PluginExecutionResult["usage"]; timings?: ProviderTimings; providerMetadata?: JsonRecord };
 
 /** Legacy execute-only plugins are adapted to the same public stream contract. */
 export interface ModelPlugin {
@@ -105,6 +146,7 @@ export interface ExecutionLimits {
   maxTokens?: number;
   maxOutputBytes?: number;
   maxReasoningBytes?: number;
+  maxToolArgumentBytes?: number;
   maxToolCalls?: number;
   maxDiagnosticEvents?: number;
 }
@@ -128,6 +170,8 @@ export interface GenerateRequest {
   options?: GenerationOptions;
   providerOptions?: JsonRecord;
   diagnostics?: DiagnosticLevel;
+  /** Stream reasoning normally, but optionally omit its text from retained results. */
+  captureReasoning?: boolean;
   signal?: AbortSignal;
   /** Wall-clock liveness controls; omitted deadlines are disabled. */
   timers?: { heartbeatMs?: number; idleMs?: number; totalMs?: number };
@@ -147,6 +191,7 @@ export interface GenerateResult {
   reasoning?: string;
   finishReason?: string;
   usage?: PluginExecutionResult["usage"];
+  timings?: ExecutionTimings;
   providerMetadata?: JsonRecord;
   toolCalls?: ToolCall[];
   error?: { code: string; message: string };
@@ -158,6 +203,7 @@ export type ExecutionEvent =
   | { type: "started"; executionId: string; instance: string; model: string }
   | { type: "text-delta"; executionId: string; text: string }
   | { type: "reasoning-delta"; executionId: string; text: string }
+  | { type: "tool-call-delta"; executionId: string; delta: ToolCallDelta }
   | { type: "tool-call"; executionId: string; toolCall: ToolCall }
   | { type: "progress"; executionId: string; message?: string }
   | { type: "heartbeat"; executionId: string; elapsedMs: number; idleMs: number }

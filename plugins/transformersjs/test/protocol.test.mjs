@@ -45,7 +45,7 @@ test("portable profile prepares direct and tool invocations without host logic",
 
 test("profile parser preserves final output, reasoning separation and structured tool calls", () => {
   const parsed = parseModelOutput(candidate, '<think>reason</think>\n<tool_call>[{"name":"inspect_relay","arguments":{"id":"R-17"}}]</tool_call>');
-  assert.ok(parsed.reasoningTokens >= 1);
+  assert.equal(parsed.reasoningTokens, undefined, "text parsing cannot establish tokenizer usage");
   assert.deepEqual(parsed.turn, { type: "tool_call", call: { tool: "inspect_relay", args: { id: "R-17" } } });
 });
 

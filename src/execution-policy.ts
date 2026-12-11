@@ -1,12 +1,13 @@
 import type { ExecutionLimits, GenerateRequest, PluginInstance, GenerationOptions, PluginCapabilities } from "./types.js";
 
 const KEYS: ReadonlyArray<keyof ExecutionLimits> = [
-  "maxTokens", "maxOutputBytes", "maxReasoningBytes", "maxToolCalls", "maxDiagnosticEvents"
+  "maxTokens", "maxOutputBytes", "maxReasoningBytes", "maxToolArgumentBytes", "maxToolCalls", "maxDiagnosticEvents"
 ];
 const DEFAULTS: Required<Pick<ExecutionLimits,
-  "maxOutputBytes" | "maxReasoningBytes" | "maxToolCalls" | "maxDiagnosticEvents">> = {
+  "maxOutputBytes" | "maxReasoningBytes" | "maxToolArgumentBytes" | "maxToolCalls" | "maxDiagnosticEvents">> = {
   maxOutputBytes: 2 * 1024 * 1024,
   maxReasoningBytes: 512 * 1024,
+  maxToolArgumentBytes: 2 * 1024 * 1024,
   maxToolCalls: 128,
   maxDiagnosticEvents: 256
 };
