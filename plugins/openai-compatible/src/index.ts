@@ -62,7 +62,7 @@ function messagesToWire(messages: Message[]): unknown[] {
     };
   });
 }
-function bodyFor(request: PluginExecutionRequest): Record<string, unknown> {
+export function bodyFor(request: PluginExecutionRequest): Record<string, unknown> {
   const allowed = new Set(["tools", "tool_choice", "response_format", "seed", "stop", "frequency_penalty", "presence_penalty"]);
   const options: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(request.providerOptions)) {
@@ -160,6 +160,8 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
         const data = line.slice(5).trim();
         if (data === "[DONE]") { done = true; break; }
         const packet = parsePacket(data);
+        if (typeof packet.model === "string" && packet.model !== request.model)
+          throw new OpenAICompatibleError("MODEL_MISMATCH", "Response model differs from requested deployment");
         if (!Array.isArray(packet.choices)) {
           // Usage-only final chunk is permitted.
           if (record(packet.usage)) {
@@ -230,3 +232,5 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
     }
   };
 }
+
+export { inspectOpenAICompatibleRuntime, countLlamaCppInputTokens } from "./inspection.js";

@@ -50,3 +50,35 @@ test("missing profile is not silently replaced with defaults", () => {
     messages: [], workload: "direct", maxNewTokens: 8
   }), /execution\.profile/);
 });
+
+
+test("native preparation snapshots complete multi-turn history without positional reconstruction", () => {
+  const messages = [
+    { role: "system", content: "Rules" }, { role: "user", content: "Inspect" },
+    { role: "assistant", content: "", toolCalls: [{ id: "a", name: "inspect", arguments: { id: "17" } }] },
+    { role: "tool", name: "inspect", toolCallId: "a", content: "healthy" },
+    { role: "assistant", content: "Done" }, { role: "user", content: "Again" },
+    { role: "assistant", content: "", toolCalls: [{ id: "b", name: "inspect", arguments: { id: "18" } }] },
+    { role: "tool", name: "inspect", toolCallId: "b", content: "healthy" },
+    { role: "assistant", content: "Finished" }
+  ];
+  const expected = structuredClone(messages);
+  const invocation = prepareModelInvocationFromCard(card, { messages, workload: "tool", maxNewTokens: 64 });
+  assert.deepEqual(invocation.messages, expected);
+  messages[2].toolCalls[0].arguments.id = "mutated";
+  messages.push({ role: "user", content: "later" });
+  assert.deepEqual(invocation.messages, expected);
+});
+
+test("role and cardinality transformations own their resulting history", () => {
+  const folded = structuredClone(card);
+  folded.execution.profile.chat.promptPlacement = "user-only";
+  folded.execution.profile.chat.userOnlyFormatting = {
+    systemTemplate: "{{content}}", messageTemplate: "{{role}}: {{content}}",
+    toolTemplate: "{{name}}: {{content}}", separator: "\n"
+  };
+  const prepared = prepareModelInvocationFromCard(folded, { workload: "tool", maxNewTokens: 64,
+    messages: [{ role: "system", content: "Rules" }, { role: "user", content: "Inspect" },
+      { role: "tool", name: "inspect", toolCallId: "a", content: "healthy" }] });
+  assert.deepEqual(prepared.messages, [{ role: "user", content: "Rules\nUSER: Inspect\ninspect: healthy" }]);
+});

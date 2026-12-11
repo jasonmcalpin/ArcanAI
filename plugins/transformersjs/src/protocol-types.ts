@@ -1,3 +1,5 @@
+import type { ToolCall } from "arcanai";
+
 /** Portable declarative prompt, tool and reasoning profile contract.
  * This is owned by the Transformers.js provider, not by a benchmark host.
  */
@@ -26,6 +28,9 @@ export interface ProfileMessage {
   role: "system" | "user" | "assistant" | "tool";
   content: string;
   name?: string;
+  /** Native history is part of preparation, never reconstructed by position. */
+  toolCalls?: readonly ToolCall[];
+  toolCallId?: string;
 }
 export interface ModelToolDefinition {
   name: string;

@@ -80,7 +80,7 @@ export function prepareModelInvocation(candidate: ProfileCandidate, request: Pro
   const tools = request.tools ?? [];
   if (request.reasoningOverride !== undefined && profile.reasoning.control !== "enable_thinking")
     throw new Error("This model profile cannot override thinking mode.");
-  let messages: readonly ProfileMessage[] = request.messages;
+  let messages: readonly ProfileMessage[] = structuredClone(request.messages);
   let tokenizerEncodeOptions: Readonly<Record<string, unknown>> | undefined;
 
   if (request.workload === "tool") {
