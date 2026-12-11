@@ -62,7 +62,7 @@ function messagesToWire(messages: Message[]): unknown[] {
     };
   });
 }
-function bodyFor(request: PluginExecutionRequest): Record<string, unknown> {
+export function bodyFor(request: PluginExecutionRequest): Record<string, unknown> {
   const allowed = new Set(["tools", "tool_choice", "response_format", "seed", "stop", "frequency_penalty", "presence_penalty"]);
   const options: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(request.providerOptions)) {
@@ -230,3 +230,5 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
     }
   };
 }
+
+export { inspectOpenAICompatibleRuntime, countLlamaCppInputTokens } from "./inspection.js";
