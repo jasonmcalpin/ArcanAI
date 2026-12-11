@@ -1,5 +1,5 @@
 import type { ExecutionCard, JsonRecord, ModelPlugin } from "arcanai";
-import { transformersJsPlugin, TransformersPluginError, type TransformersModelRuntime } from "./index.js";
+import { transformersJsPlugin, TransformersPluginError, type TransformersModelRuntime, type TransformersMessage } from "./index.js";
 
 type SDK = typeof import("@huggingface/transformers");
 type Progress = (value: { status?: string; file?: string; loaded?: number }) => void;
@@ -7,7 +7,7 @@ type Progress = (value: { status?: string; file?: string; loaded?: number }) => 
 export interface LoadedTransformersRuntime extends TransformersModelRuntime {
   readonly tokenizer: unknown;
   readonly templateSource?: string;
-  renderPrompt(messages: readonly { role: string; content: string }[], tokenizerOptions?: Readonly<Record<string, unknown>>): string;
+  renderPrompt(messages: readonly TransformersMessage[], tokenizerOptions?: Readonly<Record<string, unknown>>): string;
   dispose(): Promise<void>;
 }
 
@@ -86,15 +86,25 @@ function source(tokenizer: any): string | undefined {
   if (value === undefined || value === null) return undefined;
   return typeof value === "string" ? value : JSON.stringify(value);
 }
-function template(tokenizer: any, messages: readonly { role: string; content: string }[],
+/** Native tokenizer history is serialized here for every runtime and evidence render. */
+function tokenizerMessages(messages: readonly TransformersMessage[]) {
+  return messages.map(message => ({ role: message.role, content: message.content,
+    ...(message.name ? { name: message.name } : {}),
+    ...(message.toolCallId ? { tool_call_id: message.toolCallId } : {}),
+    ...(message.toolCalls ? { tool_calls: message.toolCalls.map(call => ({
+      id: call.id, type: "function", function: { name: call.name, arguments: call.arguments },
+    })) } : {}),
+  }));
+}
+function template(tokenizer: any, messages: readonly TransformersMessage[],
   extra: Readonly<Record<string, unknown>> = {}): string {
   if (typeof tokenizer?.apply_chat_template !== "function") {
     throw new TransformersPluginError("UNSUPPORTED_RUNTIME", "tokenizer has no apply_chat_template");
   }
-  const value = tokenizer.apply_chat_template(messages, { ...extra, add_generation_prompt: true, tokenize: false });
+  const value = tokenizer.apply_chat_template(tokenizerMessages(messages), { ...extra, add_generation_prompt: true, tokenize: false });
   return typeof value === "string" ? value : JSON.stringify(value);
 }
-function formatted(messages: readonly { role: string; content: string }[], format: Record<string, string>): string {
+function formatted(messages: readonly TransformersMessage[], format: Record<string, string>): string {
   const values: string[] = [];
   if (format.defaultSystemMessage) values.push((format.systemPrefix ?? "") + format.defaultSystemMessage);
   for (const message of messages) {
@@ -132,7 +142,7 @@ export async function loadTransformersJsInstance(
       tokenizer: pipeline.tokenizer,
       get templateSource() { return source(pipeline.tokenizer); },
       renderPrompt(messages, tokenizerOptions) { return template(pipeline.tokenizer, messages, tokenizerOptions); },
-      generate(messages, generationOptions) { return pipeline(messages, generationOptions); },
+      generate(messages, generationOptions) { return pipeline(tokenizerMessages(messages), generationOptions); },
       dispose() { return pipeline.dispose(); }
     };
   } else if (config.modelClass === "AutoModelForCausalLM" && config.renderer === "message-format") {
@@ -163,11 +173,11 @@ export async function loadTransformersJsInstance(
       tokenizer: processor.tokenizer,
       get templateSource() { return source(processor.tokenizer); },
       renderPrompt(messages, tokenizerOptions) {
-        const result = processor.apply_chat_template(messages, { ...tokenizerOptions, add_generation_prompt: true, tokenize: false });
+        const result = processor.apply_chat_template(tokenizerMessages(messages), { ...tokenizerOptions, add_generation_prompt: true, tokenize: false });
         return typeof result === "string" ? result : JSON.stringify(result);
       },
       async generate(messages, generationOptions) {
-        const formattedText = processor.apply_chat_template(messages, { add_generation_prompt: true });
+        const formattedText = processor.apply_chat_template(tokenizerMessages(messages), { add_generation_prompt: true });
         const inputs = await processor(formattedText);
         return model.generate({ ...inputs, ...generationOptions });
       },

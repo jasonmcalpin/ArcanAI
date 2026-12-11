@@ -1,12 +1,19 @@
-import type { JsonRecord, ModelPlugin, PluginExecutionRequest } from "arcanai";
+import type { JsonRecord, ModelPlugin, PluginExecutionRequest, ToolCall } from "arcanai";
 
 /**
  * Port exposed by a previously initialized Transformers.js model runtime.
  * It deliberately supports BML's pipeline and direct-model implementations
  * without importing BML or knowing individual model families.
  */
+export interface TransformersMessage {
+  role: string;
+  content: string;
+  toolCalls?: ToolCall[];
+  toolCallId?: string;
+  name?: string;
+}
 export interface TransformersModelRuntime {
-  generate(messages: readonly { role: string; content: string }[], options: Record<string, unknown>): Promise<unknown>;
+  generate(messages: readonly TransformersMessage[], options: Record<string, unknown>): Promise<unknown>;
   generateVision?(imageUrl: string, prompt: string, options: Record<string, unknown>): Promise<unknown>;
 }
 
@@ -73,11 +80,15 @@ export function transformersGenerationOptions(request: PluginExecutionRequest): 
  * The initial Transformers.js vision capability accepts one user image and prompt.
  */
 function invocationInput(request: PluginExecutionRequest):
-  | { kind: "text"; messages: { role: string; content: string }[] }
+  | { kind: "text"; messages: TransformersMessage[] }
   | { kind: "vision"; imageUrl: string; prompt: string } {
   const images: Array<{ imageUrl: string; prompt: string }> = [];
   const messages = request.messages.map(message => {
-    if (typeof message.content === "string") return { role: message.role, content: message.content };
+    if (typeof message.content === "string") return { role: message.role, content: message.content,
+      ...(message.toolCalls ? { toolCalls: structuredClone(message.toolCalls) } : {}),
+      ...(message.toolCallId ? { toolCallId: message.toolCallId } : {}),
+      ...(message.toolName ? { name: message.toolName } : {}),
+    };
     const text = message.content.filter(part => part.type === "text").map(part => part.text).join("");
     const imageParts = message.content.filter(part => part.type === "image");
     if (imageParts.length) {

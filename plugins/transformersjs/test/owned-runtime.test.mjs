@@ -161,3 +161,33 @@ test("headless Node CPU path uses card-owned runtime settings and disposes after
   } finally { await loaded.dispose(); }
   assert.equal(disposed, true);
 });
+
+test("native history reaches tokenizer evidence and generation with the same roles, IDs and arguments", async () => {
+  let generated, rendered;
+  const sdk = { InterruptableStoppingCriteria: Criteria, TextStreamer: streamerConfig(),
+    async pipeline() {
+      const fn = async (messages, options) => { generated = messages; options.streamer.settings.callback_function("Done"); };
+      fn.tokenizer = { apply_chat_template: messages => { rendered = messages; return "prompt"; } };
+      fn.dispose = async () => {};
+      return fn;
+    },
+  };
+  const model = card();
+  const instance = await loadTransformersJsInstance(model, { sdk });
+  const messages = [
+    { role: "user", content: "Inspect" },
+    { role: "assistant", content: "", toolCalls: [{ id: "a", name: "inspect", arguments: { id: "17" } }] },
+    { role: "tool", content: "healthy", toolName: "inspect", toolCallId: "a" },
+    { role: "assistant", content: "Done" },
+  ];
+  instance.runtime.renderPrompt(messages.map(({toolName, ...message}) => ({...message, ...(toolName ? {name:toolName} : {})})));
+  const engine = createArcanAI();
+  engine.register({ id: "mac", plugin: instance.plugin });
+  assert.equal((await engine.generate({ card: model, messages })).status, "success");
+  assert.deepEqual(generated, rendered);
+  assert.deepEqual(generated[1].tool_calls, [{ id: "a", type: "function", function: { name: "inspect", arguments: { id: "17" } } }]);
+  assert.equal(generated[2].tool_call_id, "a");
+  assert.equal(generated[2].name, "inspect");
+  assert.equal(generated[3].content, "Done");
+  await instance.dispose();
+});
