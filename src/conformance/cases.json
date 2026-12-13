@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1",
+  "revision": "provider-conformance-v1",
+  "cases": [
+    {
+      "id": "context-allocation",
+      "capability": "text",
+      "status": "unavailable",
+      "errorCode": "UNSUPPORTED_CAPABILITY",
+      "dispatch": false
+    },
+    {
+      "id": "output-allocation",
+      "capability": "text",
+      "status": "unavailable",
+      "errorCode": "UNSUPPORTED_CAPABILITY",
+      "dispatch": false
+    },
+    {
+      "id": "unsupported-requirement",
+      "capability": "text",
+      "status": "unavailable",
+      "errorCode": "UNSUPPORTED_CAPABILITY",
+      "dispatch": false
+    },
+    {
+      "id": "malformed-id",
+      "capability": "toolCalls",
+      "status": "error"
+    },
+    {
+      "id": "text",
+      "capability": "text",
+      "text": "hello world",
+      "status": "success"
+    },
+    {
+      "id": "stream-parity",
+      "capability": "streaming",
+      "text": "hello world",
+      "status": "success"
+    },
+    {
+      "id": "reasoning",
+      "capability": "reasoning",
+      "text": "answer",
+      "reasoning": "reported reasoning",
+      "status": "success"
+    },
+    {
+      "id": "reasoning-only",
+      "capability": "reasoning",
+      "text": "",
+      "reasoning": "reported reasoning",
+      "status": "success"
+    },
+    {
+      "id": "reasoning-private",
+      "capability": "reasoning",
+      "text": "answer",
+      "status": "success",
+      "captureReasoning": false
+    },
+    {
+      "id": "usage",
+      "capability": "usage",
+      "text": "answer",
+      "status": "success",
+      "outputTokens": 7
+    },
+    {
+      "id": "single-call",
+      "capability": "toolCalls",
+      "status": "success",
+      "calls": 1
+    },
+    {
+      "id": "batch",
+      "capability": "toolCallBatches",
+      "status": "success",
+      "calls": 2
+    },
+    {
+      "id": "visible-call",
+      "capability": "toolCalls",
+      "text": "checking",
+      "status": "success",
+      "calls": 1
+    },
+    {
+      "id": "fragmented-call",
+      "capability": "toolCalls",
+      "status": "success",
+      "calls": 1
+    },
+    {
+      "id": "duplicate-call",
+      "capability": "toolCalls",
+      "status": "error"
+    },
+    {
+      "id": "invalid-arguments",
+      "capability": "toolCalls",
+      "status": "error"
+    },
+    {
+      "id": "continuation",
+      "capability": "toolContinuation",
+      "text": "answer",
+      "status": "success"
+    },
+    {
+      "id": "orphan-receipt",
+      "capability": "toolContinuation",
+      "status": "error",
+      "errorCode": "INVALID_TOOL_HISTORY",
+      "dispatch": false
+    },
+    {
+      "id": "empty",
+      "capability": "text",
+      "status": "error"
+    },
+    {
+      "id": "malformed",
+      "capability": "text",
+      "status": "error"
+    },
+    {
+      "id": "disconnect",
+      "capability": "text",
+      "status": "error",
+      "text": "partial"
+    },
+    {
+      "id": "http-400",
+      "capability": "text",
+      "status": "error",
+      "errorCode": "HTTP_400"
+    },
+    {
+      "id": "http-401",
+      "capability": "text",
+      "status": "error",
+      "errorCode": "HTTP_401"
+    },
+    {
+      "id": "http-403",
+      "capability": "text",
+      "status": "error",
+      "errorCode": "HTTP_403"
+    },
+    {
+      "id": "http-404",
+      "capability": "text",
+      "status": "error",
+      "errorCode": "HTTP_404"
+    },
+    {
+      "id": "http-429",
+      "capability": "text",
+      "status": "error",
+      "errorCode": "HTTP_429"
+    },
+    {
+      "id": "http-500",
+      "capability": "text",
+      "status": "error",
+      "errorCode": "HTTP_500"
+    },
+    {
+      "id": "http-507",
+      "capability": "text",
+      "status": "error",
+      "errorCode": "HTTP_507"
+    },
+    {
+      "id": "transport",
+      "capability": "text",
+      "status": "error"
+    },
+    {
+      "id": "pre-cancel",
+      "capability": "cancellation",
+      "status": "cancelled",
+      "dispatch": false
+    },
+    {
+      "id": "stream-cancel",
+      "capability": "streaming",
+      "status": "cancelled",
+      "text": "partial",
+      "recover": true
+    },
+    {
+      "id": "idle-timeout",
+      "capability": "cancellation",
+      "status": "timeout",
+      "errorCode": "IDLE_TIMEOUT",
+      "recover": true
+    },
+    {
+      "id": "total-timeout",
+      "capability": "cancellation",
+      "status": "timeout",
+      "errorCode": "EXECUTION_TIMEOUT",
+      "recover": true
+    },
+    {
+      "id": "text-limit",
+      "capability": "text",
+      "status": "error",
+      "errorCode": "OUTPUT_LIMIT",
+      "recover": true
+    },
+    {
+      "id": "call-limit",
+      "capability": "toolCallBatches",
+      "status": "error",
+      "errorCode": "TOOL_CALL_LIMIT",
+      "recover": true
+    },
+    {
+      "id": "unknown-option",
+      "capability": "text",
+      "status": "error",
+      "dispatch": false
+    },
+    {
+      "id": "json-mode",
+      "capability": "jsonMode",
+      "text": "{\"ok\":true}",
+      "status": "success"
+    },
+    {
+      "id": "json-schema",
+      "capability": "jsonSchema",
+      "text": "{\"ok\":true}",
+      "status": "success"
+    },
+    {
+      "id": "optional-image",
+      "capability": "image",
+      "evaluation": "not-evaluated"
+    },
+    {
+      "id": "optional-imageOutput",
+      "capability": "imageOutput",
+      "evaluation": "not-evaluated"
+    },
+    {
+      "id": "optional-embeddings",
+      "capability": "embeddings",
+      "evaluation": "not-evaluated"
+    },
+    {
+      "id": "optional-tokenCounting",
+      "capability": "tokenCounting",
+      "evaluation": "not-evaluated"
+    },
+    {
+      "id": "optional-runtimeInspection",
+      "capability": "runtimeInspection",
+      "evaluation": "not-evaluated"
+    },
+    {
+      "id": "optional-loading",
+      "capability": "loading",
+      "evaluation": "not-evaluated"
+    },
+    {
+      "id": "optional-unloading",
+      "capability": "unloading",
+      "evaluation": "not-evaluated"
+    },
+    {
+      "id": "optional-readiness",
+      "capability": "readiness",
+      "evaluation": "not-evaluated"
+    }
+  ]
+}

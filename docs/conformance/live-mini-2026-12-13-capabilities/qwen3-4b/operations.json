@@ -1,0 +1,313 @@
+{
+  "startedAt": "2026-12-13T22:30:12.671023+00:00",
+  "configurations": [
+    {
+      "key": "qwen3-4b",
+      "label": "qwen3-4b-ctx4096-smoke",
+      "plans": [
+        {
+          "plan": "integration-smoke",
+          "exit": 0,
+          "wallSeconds": 4.067192760005128
+        }
+      ],
+      "preflight": {
+        "context": 4096,
+        "meminfo": "MemTotal:       29571156 kB\nMemFree:         4460196 kB\nMemAvailable:   24332792 kB\nBuffers:             304 kB\nCached:         20199668 kB\nSwapCached:         1580 kB\nActive:          5730148 kB\nInactive:       14967816 kB\nActive(anon):     247124 kB\nInactive(anon):   301492 kB\nActive(file):    5483024 kB\nInactive(file): 14666324 kB\nUnevictable:        6064 kB\nMlocked:            6064 kB\nSwapTotal:       8388604 kB\nSwapFree:        6398092 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              2100 kB\nWriteback:             0 kB\nAnonPages:        503236 kB\nMapped:           307580 kB\nShmem:             47876 kB\nKReclaimable:     136804 kB\nSlab:             449288 kB\nSReclaimable:     136804 kB\nSUnreclaim:       312484 kB\nKernelStack:       22216 kB\nPageTables:        72888 kB\nSecPageTables:      4172 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    23174180 kB\nCommitted_AS:   11062440 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      123856 kB\nVmallocChunk:          0 kB\nPercpu:            25024 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:       2714188 kB\nGPUReclaim:         2452 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     9395912 kB\nDirectMap2M:    19789824 kB\nDirectMap1G:     2097152 kB\n",
+        "swaps": "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n/dev/zram0                              partition\t8388604\t\t1990512\t\t100\n",
+        "disk": "Filesystem        1B-blocks        Used    Available Use% Mounted on\n/dev/nvme0n1p3 998500204544 84767522816 907963088896   9% /home\n",
+        "conservativeAdditionalContextBytes": 1073741824
+      },
+      "serverLogOffset": 17482990,
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/.cache/huggingface/hub/models--Qwen--Qwen3-4B-GGUF/snapshots/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+        "--alias",
+        "qwen3-4b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8085",
+        "-c",
+        "4096",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:4173"
+      ],
+      "startExit": 0,
+      "launchToReadySeconds": 2.121858622005675,
+      "pid": 721776,
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/.cache/huggingface/hub/models--Qwen--Qwen3-4B-GGUF/snapshots/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+        "--alias",
+        "qwen3-4b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8085",
+        "-c",
+        "4096",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:4173"
+      ],
+      "profileControlVerification": {
+        "--load-mode": {
+          "declared": "mmap",
+          "observed": "mmap",
+          "matched": true
+        },
+        "--lazy-mode": {
+          "declared": "on",
+          "observed": "on",
+          "matched": true
+        },
+        "--cors-origins": {
+          "declared": "http://127.0.0.1:4173",
+          "observed": "http://127.0.0.1:4173",
+          "matched": true
+        },
+        "-c": {
+          "declared": "4096",
+          "observed": "4096",
+          "matched": true
+        },
+        "-np": {
+          "declared": "1",
+          "observed": "1",
+          "matched": true
+        },
+        "-t": {
+          "declared": "8",
+          "observed": "8",
+          "matched": true
+        },
+        "-b": {
+          "declared": "128",
+          "observed": "128",
+          "matched": true
+        },
+        "-ub": {
+          "declared": "128",
+          "observed": "128",
+          "matched": true
+        },
+        "-ngl": {
+          "declared": "99",
+          "observed": "99",
+          "matched": true
+        },
+        "--fit": {
+          "declared": "off",
+          "observed": "off",
+          "matched": true
+        },
+        "-fa": {
+          "declared": "on",
+          "observed": "on",
+          "matched": true
+        },
+        "--reasoning": {
+          "declared": "off",
+          "observed": "off",
+          "matched": true
+        },
+        "--spec-type": {
+          "declared": "none",
+          "observed": "none",
+          "matched": true
+        },
+        "--temp": {
+          "declared": "0",
+          "observed": "0",
+          "matched": true
+        },
+        "--top-p": {
+          "declared": "1",
+          "observed": "1",
+          "matched": true
+        },
+        "--top-k": {
+          "declared": "0",
+          "observed": "0",
+          "matched": true
+        },
+        "--min-p": {
+          "declared": "0",
+          "observed": "0",
+          "matched": true
+        },
+        "--alias": {
+          "declared": "qwen3-4b",
+          "observed": "qwen3-4b",
+          "matched": true
+        }
+      },
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 4096
+        },
+        "total_slots": 1,
+        "model_alias": "qwen3-4b",
+        "model_ftype": "Q4_K - Medium",
+        "model_path": "/home/jasonmcalpin/.cache/huggingface/hub/models--Qwen--Qwen3-4B-GGUF/snapshots/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_BEx8otAseeEtDQim3OAFW0hzYCqvWoVX__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for index in range(ns.last_query_index, -1, -1) %}\n    {%- set message = messages[index] %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and not('<tool_response>' in message.content and '</tool_response>' in message.content) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set content = message.content %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in message.content %}\n                {%- set content = message.content.split('</think>')[-1].lstrip('\\n') %}\n                {%- set reasoning_content = message.content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": false,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": "<|endoftext|>",
+        "eos_token": "<|im_end|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      }
+    }
+  ],
+  "finishedAt": "2026-12-13T22:30:19.103951+00:00"
+}

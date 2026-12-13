@@ -1,4 +1,4 @@
-import type { ExecutionLimits, GenerateRequest, PluginInstance, GenerationOptions, PluginCapabilities } from "./types.js";
+import type { ExecutionLimits, GenerateRequest, PluginInstance, GenerationOptions } from "./types.js";
 
 const KEYS: ReadonlyArray<keyof ExecutionLimits> = [
   "maxTokens", "maxOutputBytes", "maxReasoningBytes", "maxToolArgumentBytes", "maxToolCalls", "maxDiagnosticEvents"
@@ -32,27 +32,7 @@ export function executionLimits(instance: PluginInstance, request: GenerateReque
   }
   return result;
 }
-export function requireCapabilities(instance: PluginInstance, request: GenerateRequest): string | null {
-  const requested = request.requiredCapabilities ?? [];
-  if (!Array.isArray(requested) || requested.some(x =>
-    !["text", "image", "streaming", "toolCalls"].includes(x))) {
-    throw new TypeError("Unknown required model capability");
-  }
-  if (!requested.length) return null;
-  const value = instance.capabilities;
-  if (!value || value.schemaVersion !== "1" || !Array.isArray(value.modalities)
-    || typeof value.streaming !== "boolean" || typeof value.toolCalls !== "boolean") {
-    return "Capability declaration unavailable for registered plugin instance";
-  }
-  const cap: PluginCapabilities = value;
-  for (const item of requested) {
-    const supported = item === "streaming" ? cap.streaming
-      : item === "toolCalls" ? cap.toolCalls
-      : cap.modalities.includes(item);
-    if (!supported) return `Unsupported required capability: ${item}`;
-  }
-  return null;
-}
+export { capabilityFailure as requireCapabilities } from "./capabilities.js";
 export function enforceTokenLimit(options: GenerationOptions, limits: ExecutionLimits): void {
   if (limits.maxTokens !== undefined && options.maxTokens !== undefined
     && options.maxTokens > limits.maxTokens) {

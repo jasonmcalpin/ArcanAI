@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "1",
+  "suiteRevision": "provider-conformance-v1",
+  "plugin": "example/reference",
+  "model": "deterministic-fixture",
+  "evidenceLevel": "deterministic-contract",
+  "environment": {
+    "example": "reference"
+  },
+  "checks": [
+    {
+      "id": "context-allocation",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "output-allocation",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "unsupported-requirement",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "malformed-id",
+      "capability": "toolCalls",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "text",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "text-delta",
+          "completed"
+        ],
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "stream-parity",
+      "capability": "streaming",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "text-delta",
+          "completed"
+        ],
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "reasoning",
+      "capability": "reasoning",
+      "status": "unsupported"
+    },
+    {
+      "id": "reasoning-only",
+      "capability": "reasoning",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "reasoning-private",
+      "capability": "reasoning",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "usage",
+      "capability": "usage",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "single-call",
+      "capability": "toolCalls",
+      "status": "unsupported"
+    },
+    {
+      "id": "batch",
+      "capability": "toolCallBatches",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "visible-call",
+      "capability": "toolCalls",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "fragmented-call",
+      "capability": "toolCalls",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "duplicate-call",
+      "capability": "toolCalls",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "invalid-arguments",
+      "capability": "toolCalls",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "continuation",
+      "capability": "toolContinuation",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "orphan-receipt",
+      "capability": "toolContinuation",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "empty",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "malformed",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "disconnect",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "http-400",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "http-401",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "http-403",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "http-404",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "http-429",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "http-500",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "http-507",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "transport",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "pre-cancel",
+      "capability": "cancellation",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "stream-cancel",
+      "capability": "streaming",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "idle-timeout",
+      "capability": "cancellation",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "total-timeout",
+      "capability": "cancellation",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "text-limit",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "call-limit",
+      "capability": "toolCallBatches",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "unknown-option",
+      "capability": "text",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "json-mode",
+      "capability": "jsonMode",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "json-schema",
+      "capability": "jsonSchema",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "optional-image",
+      "capability": "image",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "optional-imageOutput",
+      "capability": "imageOutput",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "optional-embeddings",
+      "capability": "embeddings",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "optional-tokenCounting",
+      "capability": "tokenCounting",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "optional-runtimeInspection",
+      "capability": "runtimeInspection",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "optional-loading",
+      "capability": "loading",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "optional-unloading",
+      "capability": "unloading",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    },
+    {
+      "id": "optional-readiness",
+      "capability": "readiness",
+      "status": "not-evaluated",
+      "detail": "Not selected"
+    }
+  ]
+}

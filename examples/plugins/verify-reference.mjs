@@ -1,0 +1,10 @@
+import { createArcanAI, parseModelCard } from 'arcanai';
+import { runPluginConformance } from 'arcanai/conformance';
+import { referencePlugin } from './reference-plugin.mjs';
+const plugin=referencePlugin();const engine=createArcanAI('off');engine.register({id:'reference',plugin});
+const card=parseModelCard({schemaVersion:'1.0',id:'reference',execution:{plugin:plugin.id,instance:'reference',model:'deterministic-fixture',options:{maxTokens:32}}});
+const result=await engine.generate({card,messages:[{role:'user',content:'Hello'}],requiredCapabilities:['text','streaming']});
+if(result.text!=='hello world')throw Error('Reference generation failed');
+const report=await runPluginConformance({plugin:plugin.id,model:card.execution.model,environment:{example:'reference'},evidenceLevel:'deterministic-contract',caseIds:['text','stream-parity','reasoning','single-call'],bind(){return {instance:{id:'reference',plugin:referencePlugin()}};}});
+if(report.checks.some(c=>c.status==='failed'||c.status==='blocked'))throw Error('Reference conformance failed');
+console.log(JSON.stringify(report,null,2));

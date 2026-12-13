@@ -1,0 +1,98 @@
+TAP version 13
+# Subtest: current Anthropic version rejects removed sampling controls without dispatch
+not ok 1 - current Anthropic version rejects removed sampling controls without dispatch
+  ---
+  duration_ms: 36.726194
+  type: 'test'
+  location: '/tmp/arcanai-provider-before/plugins/anthropic/test/conformance-regression.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/arcanai-provider-before/plugins/anthropic/test/conformance-regression.test.mjs:8:114)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Anthropic batches receipts in one user block, omits empty assistant text, rejects orphan receipts
+not ok 2 - Anthropic batches receipts in one user block, omits empty assistant text, rejects orphan receipts
+  ---
+  duration_ms: 1.549254
+  type: 'test'
+  location: '/tmp/arcanai-provider-before/plugins/anthropic/test/conformance-regression.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/arcanai-provider-before/plugins/anthropic/test/conformance-regression.test.mjs:15:42)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Responses retains reasoning summary, exact reported usage and length termination
+not ok 3 - Responses retains reasoning summary, exact reported usage and length termination
+  ---
+  duration_ms: 36.797757
+  type: 'test'
+  location: '/tmp/arcanai-provider-before/plugins/openai/test/conformance-regression.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'error' !== 'success'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'success'
+  actual: 'error'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/arcanai-provider-before/plugins/openai/test/conformance-regression.test.mjs:15:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Responses rejects overwritten item identifiers and unmatched tool receipts before dispatch
+not ok 4 - Responses rejects overwritten item identifiers and unmatched tool receipts before dispatch
+  ---
+  duration_ms: 1.24073
+  type: 'test'
+  location: '/tmp/arcanai-provider-before/plugins/openai/test/conformance-regression.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'success' !== 'error'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'error'
+  actual: 'success'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/arcanai-provider-before/plugins/openai/test/conformance-regression.test.mjs:22:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 144.034574

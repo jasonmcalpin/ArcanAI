@@ -82,7 +82,10 @@ npm run build
 npm test
 ```
 
-- [Architecture and roadmap](docs/ARCHITECTURE.md)
+- [Authoritative ArcanAI / BML development roadmap](docs/DEVELOPMENT-ROADMAP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Provider inventory and verification scope](docs/PROVIDER-INVENTORY.md)
+- [Plugin authoring and conformance](docs/PLUGIN-AUTHORING.md)
 - [Public and plugin contracts](docs/CONTRACTS.md)
 - [Accepted decisions](docs/DECISIONS.md)
 - [Implemented vs planned capabilities](docs/IMPLEMENTATION-STATUS.md)

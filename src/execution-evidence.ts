@@ -12,6 +12,7 @@ export class ExecutionEvidence {
   private readonly encoder=new TextEncoder();
   private outputBytes=0;
   private toolArgumentBytes=0;
+  private toolDeltaBytes=0;
   private reasoningBytes=0;
   private preparedMs: number | undefined;
   private firstReasoningMs: number | undefined;
@@ -26,8 +27,14 @@ export class ExecutionEvidence {
     private readonly started: number,private readonly captureReasoning=true) {}
   private elapsed(){return performance.now()-this.started;}
   prepared(){this.preparedMs=this.elapsed();}
+  reserveCallIds(ids: readonly string[]){for(const id of ids)this.ids.add(id);}
   private reject(code: string,message: string): never {throw Object.assign(new Error(message),{code});}
   observe(part: PluginStreamEvent): void {
+    if(!part||typeof part!=='object')this.reject('INVALID_RESPONSE','Plugin event must be an object');
+    if(part.type==='progress'&&part.message!==undefined&&typeof part.message!=='string')
+      this.reject('INVALID_RESPONSE','Plugin progress messages must be strings');
+    if((part.type==='text-delta'||part.type==='reasoning-delta')&&typeof part.text!=='string')
+      this.reject('INVALID_RESPONSE','Plugin output deltas must contain strings');
     if(part.type==='text-delta') {
       if(!part.text)return;
       this.firstVisibleMs??=this.elapsed();
@@ -42,6 +49,12 @@ export class ExecutionEvidence {
       this.reasoningBytes+=bytes;if(this.captureReasoning)this.reasoning.push(part.text);
     } else if(part.type==='tool-call-delta') {
       if(!Number.isSafeInteger(part.delta.index)||part.delta.index<0)this.reject('INVALID_TOOL_CALL','Invalid tool-call delta index');
+      for(const key of ['id','name','argumentsDelta'] as const) {
+        const value=part.delta[key];
+        if(value!==undefined&&typeof value!=='string')this.reject('INVALID_TOOL_CALL','Invalid tool-call fragment');
+        if(value!==undefined)this.toolDeltaBytes+=this.encoder.encode(value).byteLength;
+      }
+      if(this.toolDeltaBytes>this.limits.maxToolArgumentBytes!)this.reject('TOOL_ARGUMENT_LIMIT','Streamed tool arguments exceed the host capture limit');
       this.deltaIndices.add(part.delta.index);
       if(this.deltaIndices.size>this.limits.maxToolCalls!)this.reject('TOOL_CALL_LIMIT','Tool calls exceed the host capture limit');
       this.firstToolCallMs??=this.elapsed();
@@ -59,8 +72,12 @@ export class ExecutionEvidence {
     }
   }
   private providerFields(part: PluginFailureEvidence): void {
-    if(part.finishReason!==undefined)this.finishReason=part.finishReason;
+    if(part.finishReason!==undefined) {
+      if(typeof part.finishReason!=='string')this.reject('INVALID_RESPONSE','Provider termination reason must be a string');
+      this.finishReason=part.finishReason;
+    }
     if(part.usage!==undefined) {
+      if(!part.usage||typeof part.usage!=='object'||Array.isArray(part.usage))this.reject('INVALID_USAGE','Provider usage must be an object');
       const usage: GenerationUsage={};
       for(const key of ['inputTokens','outputTokens','totalTokens','cachedInputTokens','reasoningTokens','visibleOutputTokens'] as const) {
         const value=part.usage[key];if(value===undefined)continue;
@@ -68,9 +85,12 @@ export class ExecutionEvidence {
         usage[key]=value;
       }
       if(usage.outputTokens!==undefined&&[usage.reasoningTokens,usage.visibleOutputTokens].some(n=>n!==undefined&&n>usage.outputTokens!))this.reject('INVALID_USAGE','Reported split exceeds aggregate output usage');
+      if(usage.outputTokens!==undefined&&usage.reasoningTokens!==undefined&&usage.visibleOutputTokens!==undefined&&
+        usage.reasoningTokens+usage.visibleOutputTokens>usage.outputTokens)this.reject('INVALID_USAGE','Reported token splits exceed aggregate output');
       this.usage=usage;
     }
     if(part.timings!==undefined) {
+      if(!part.timings||typeof part.timings!=='object'||Array.isArray(part.timings))this.reject('INVALID_TIMINGS','Provider timings must be an object');
       const timings: ProviderTimings={};
       for(const key of ['inputProcessingMs','outputGenerationMs','outputTokensPerSecond'] as const) {
         const value=part.timings[key];if(value===undefined)continue;

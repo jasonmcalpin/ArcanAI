@@ -41,3 +41,15 @@
 9. **Distribution:** Versioned npm publication and historical BML card compatibility/migrations remain future release work.
 
 The next decision point is **actual target-environment evidence** rather than another general-purpose provider abstraction. The current provider plugin boundaries should remain independent.
+
+
+## WP1 provider conformance update
+
+Optional built-in plugin descriptors, scoped capability discovery/negotiation,
+additive safe error classifications and the public `arcanai/conformance` runner
+are implemented. The [inventory](PROVIDER-INVENTORY.md) distinguishes existing
+capabilities, corrections and provider exclusions. [Executed evidence](worklog/2026-12-13-provider-conformance.md)
+separates deterministic fixtures, BML loopback integration and limited Mini live
+smokes. Hosted providers and fresh Mac/WebGPU hardware are not live-qualified by
+these changes. The [roadmap](DEVELOPMENT-ROADMAP.md) identifies WP2 as next; WPs2–8
+are not implemented in this delivery.

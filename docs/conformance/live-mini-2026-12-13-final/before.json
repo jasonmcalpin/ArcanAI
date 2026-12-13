@@ -1,0 +1,9 @@
+{
+  "files": {
+    "/home/jasonmcalpin/ai/browser-model-lab/experiments/qwen4-mini/runtime-hybrid.json": "5efbfc43f68a0b2e8f426b21d20c87631f98e1038a8d617819096ef097f55235",
+    "/home/jasonmcalpin/ai/experiments/qwen4-mini/launch.py": "4b83969fe4628b6f68ea0359f5f16bf9ff9c023c958aa14a02e2f3e8b6eb64c8",
+    "/home/jasonmcalpin/ai/experiments/qwen4-mini/selected-profile": "3f67929e07d991f1b2e904c720c776e76760db43680216df676fbce7ad63bd5a"
+  },
+  "services": "inactive\ninactive\ninactive\n",
+  "production": "   1272 /usr/local/bin/llama-server -hf Qwen/Qwen3-4B-GGUF:Q4_K_M -ngl 99 -c 16384 --alias local-fast --host 127.0.0.1 --port 8080\n   1395 /usr/local/bin/ollama serve\n"
+}

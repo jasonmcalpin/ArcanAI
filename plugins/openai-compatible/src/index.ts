@@ -1,3 +1,6 @@
+import descriptorData from "./descriptor.json" with { type: "json" };
+import { validateToolHistory } from "../../../dist/src/tool-history.js";
+import { validatePluginDescriptor } from "../../../dist/src/capabilities.js";
 import type {
   GenerationUsage, ProviderTimings, PluginFailureEvidence, JsonRecord, Message, ModelPlugin, PluginExecutionRequest, PluginStreamEvent, ToolCall,
 } from "arcanai";
@@ -40,8 +43,7 @@ function content(message: Message): string {
   return message.content.map(part => part.type === "text" ? part.text : "").join("");
 }
 function messagesToWire(messages: Message[]): unknown[] {
-  const pending=new Map<string,string>();
-  const used=new Set<string>();
+  validateToolHistory(messages);
   const wire=messages.map(message => {
     if (message.role === "tool") {
       if (typeof message.toolCallId !== "string" || !message.toolCallId ||
@@ -49,16 +51,7 @@ function messagesToWire(messages: Message[]): unknown[] {
         throw new OpenAICompatibleError("INVALID_TOOL_HISTORY",
           "Tool receipts require the original call ID and name");
       }
-      if(!pending.has(message.toolCallId)||pending.get(message.toolCallId)!==message.toolName)
-        throw new OpenAICompatibleError("INVALID_TOOL_HISTORY","Receipt does not match an outstanding originating call");
-      pending.delete(message.toolCallId);
       return { role: "tool", tool_call_id: message.toolCallId, content: content(message) };
-    }
-    if(pending.size)throw new OpenAICompatibleError("INVALID_TOOL_HISTORY","Native assistant batch is missing tool receipts");
-    for(const call of message.toolCalls??[]) {
-      if(!validId(call.id)||used.has(call.id)||typeof call.name!=="string"||!call.name.trim()||!record(call.arguments))
-        throw new OpenAICompatibleError("INVALID_TOOL_HISTORY","Malformed or duplicate originating native call");
-      used.add(call.id);pending.set(call.id,call.name);
     }
     if (message.toolCallId || message.toolName) {
       throw new OpenAICompatibleError("INVALID_TOOL_HISTORY",
@@ -76,7 +69,6 @@ function messagesToWire(messages: Message[]): unknown[] {
       })) } : {}),
     };
   });
-  if(pending.size)throw new OpenAICompatibleError("INVALID_TOOL_HISTORY","Native assistant batch is missing tool receipts");
   return wire;
 }
 export function bodyFor(request: PluginExecutionRequest): Record<string, unknown> {
@@ -152,6 +144,7 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
   const client = config.fetch ?? fetch;
   return {
     id: "@arcanai/plugin-openai-compatible",
+    descriptor: validatePluginDescriptor(descriptorData),
     async *stream(request, context): AsyncIterable<PluginStreamEvent> {
       const body = bodyFor(request);
       if (context.signal.aborted) throw new OpenAICompatibleError("CANCELLED", "Execution cancelled");
@@ -241,6 +234,7 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
       }
       if (!done) throw new OpenAICompatibleError("STREAM_INCOMPLETE",
         "Provider disconnected without terminal [DONE] event");
+      if(!finish)throw new OpenAICompatibleError("INVALID_RESPONSE","Provider omitted the choice termination reason");
       const ids=new Set(request.messages.flatMap(message => (message.toolCalls ?? []).map(call => call.id)));
       for (const [index, entry] of [...tools].sort(([a], [b]) => a - b)) {
         if (!validId(entry.id) || ids.has(entry.id) || !entry.name?.trim())

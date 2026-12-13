@@ -28,7 +28,11 @@ OpenAI-compatible HTTP, direct OpenAI Responses and direct Anthropic Messages pl
 
 The overarching invariant is **one inference invocation, replaceable provider implementation, one canonical execution-card meaning** across Aether, BML and other hosts. Multi-turn agent control, host tool execution and completion decisions remain outside ArcanAI.
 
-## Architectural delivery order
+## Original delivery rationale (historical)
+
+Active sequencing is now owned by the [development roadmap](DEVELOPMENT-ROADMAP.md).
+The following preserves the original implementation rationale, not a second active
+work plan. Some items are already implemented; use the inventory for current status.
 
 1. Validate and harden existing contracts: instance lifecycle and cancellation, capability declarations, host limits, aggregate output/diagnostic budgets and browser-neutral packaging.
 2. Qualify small Transformers.js models running headless under Node on macOS, with reproducible model/revision/device settings and explicit cleanup; keep Ollama acceptance as a separate service integration.
@@ -40,7 +44,7 @@ The overarching invariant is **one inference invocation, replaceable provider im
 
 **Retain:** the canonical `src/cards.ts` and `src/types.ts`, the `src/core.ts` registration and `generate()/stream()` contract, the separate Ollama and Transformers.js plugin workspaces, and the Node-only card-catalog subpath.
 
-**Extend within existing owners:** provider capabilities/compatibility checks, bounded output and diagnostics, operational lifecycle and explicit host ceilings. Current core collects streaming text/reasoning and diagnostic arrays; treat collection bounds as an identified gap, not a previously implemented guarantee.
+**Extend within existing owners:** provider capabilities/compatibility checks, bounded output and diagnostics, operational lifecycle and explicit host ceilings. Current core enforces bounded streaming text/reasoning, tool arguments and diagnostic record counts. Provider-owned memory and arbitrary third-party log sanitization are separate limits.
 
 **Refactor when extending:** split execution-supervision or capability logic only when concrete provider additions force incompatible responsibilities into core. Never replace a working plugin abstraction with speculative generic providers or a second orchestration engine.
 
@@ -152,3 +156,15 @@ The provider plugin must own its model runtime adapter, initialization, tokenize
 The first Transformers.js plugin supports a declarative runtime specification (`kind`, `modelClass`, `processorClass`, `dtype`, `revision`, `device`, and optional image preprocessing settings). Configuration is validated as card data; no model-name-specific source switches are allowed. The optional injected runtime port remains for migration/testing; production hosts should use `loadTransformersJsInstance(card)`.
 
 The current multimodal contract supports typed text and image URL parts; the Transformers.js plugin validates a single image/user prompt until richer combinations are explicitly supported. Other plugins must reject unsupported inputs rather than flattening images into text.
+
+
+## Development roadmap and provider conformance
+
+The [cross-repository roadmap](DEVELOPMENT-ROADMAP.md) is the authoritative sequence
+for ArcanAI/BML work packages. Architectural direction in this document is not a
+second work tracker. WP1 extends the existing plugin boundary with declarative
+integration descriptors, model/runtime-scoped capability evidence, read-only
+discovery and a public conformance suite. Provider parsers remain plugin-owned;
+controlled call-history association and execution capture are shared contracts.
+No provider dispatch switch, second inference engine or model qualification catalog
+is added. See [inventory](PROVIDER-INVENTORY.md) and [authoring](PLUGIN-AUTHORING.md).

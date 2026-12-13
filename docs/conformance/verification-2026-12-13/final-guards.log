@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: discovery is side-effect free, scoped and does not promote plugin support to model/runtime proof
+ok 1 - discovery is side-effect free, scoped and does not promote plugin support to model/runtime proof
+  ---
+  duration_ms: 1.859532
+  type: 'test'
+  ...
+# Subtest: requirements reject unknown, unsupported and incompatible sampling before dispatch
+ok 2 - requirements reject unknown, unsupported and incompatible sampling before dispatch
+  ---
+  duration_ms: 6.152432
+  type: 'test'
+  ...
+# Subtest: model and runtime claims are both required, denials veto, and evidence snapshots remain independent
+ok 3 - model and runtime claims are both required, denials veto, and evidence snapshots remain independent
+  ---
+  duration_ms: 2.07932
+  type: 'test'
+  ...
+# Subtest: model-bound observations do not leak across models; unknown is distinct from unsupported
+ok 4 - model-bound observations do not leak across models; unknown is distinct from unsupported
+  ---
+  duration_ms: 0.213267
+  type: 'test'
+  ...
+# Subtest: exact context accounting enforces input plus reservation without truncation or budget mutation
+ok 5 - exact context accounting enforces input plus reservation without truncation or budget mutation
+  ---
+  duration_ms: 1.855343
+  type: 'test'
+  ...
+# Subtest: descriptor/evidence validation rejects unknown features, invalid limits, mismatched model and unreferenced verification
+ok 6 - descriptor/evidence validation rejects unknown features, invalid limits, mismatched model and unreferenced verification
+  ---
+  duration_ms: 0.376912
+  type: 'test'
+  ...
+# Subtest: legacy four-capability declarations remain usable and cannot override plugin denials
+ok 7 - legacy four-capability declarations remain usable and cannot override plugin denials
+  ---
+  duration_ms: 1.043122
+  type: 'test'
+  ...
+# Subtest: optional runtime helper support requires selected-runtime evidence rather than a generic endpoint assumption
+ok 8 - optional runtime helper support requires selected-runtime evidence rather than a generic endpoint assumption
+  ---
+  duration_ms: 0.339673
+  type: 'test'
+  ...
+# Subtest: malformed legacy declarations cannot be coerced into supported capabilities
+ok 9 - malformed legacy declarations cannot be coerced into supported capabilities
+  ---
+  duration_ms: 0.416595
+  type: 'test'
+  ...
+# Subtest: stream and generate share the same text and terminal semantics
+ok 10 - stream and generate share the same text and terminal semantics
+  ---
+  duration_ms: 9.467584
+  type: 'test'
+  ...
+# Subtest: tool calls are preserved as structured outputs, not executed
+ok 11 - tool calls are preserved as structured outputs, not executed
+  ---
+  duration_ms: 0.84345
+  type: 'test'
+  ...
+# Subtest: stream without completion returns a single terminal failure
+ok 12 - stream without completion returns a single terminal failure
+  ---
+  duration_ms: 0.825087
+  type: 'test'
+  ...
+# Subtest: events after provider completion are rejected without double-terminal output
+ok 13 - events after provider completion are rejected without double-terminal output
+  ---
+  duration_ms: 1.27308
+  type: 'test'
+  ...
+# Subtest: caller cancellation suppresses late completion
+ok 14 - caller cancellation suppresses late completion
+  ---
+  duration_ms: 0.906567
+  type: 'test'
+  ...
+# Subtest: abandoning a public stream aborts its plugin signal
+ok 15 - abandoning a public stream aborts its plugin signal
+  ---
+  duration_ms: 0.413791
+  type: 'test'
+  ...
+# Subtest: execute-only plugins are wrapped into the same stream protocol
+ok 16 - execute-only plugins are wrapped into the same stream protocol
+  ---
+  duration_ms: 0.550886
+  type: 'test'
+  ...
+# Subtest: host token ceilings reject request/card values before any provider call
+ok 17 - host token ceilings reject request/card values before any provider call
+  ---
+  duration_ms: 0.380438
+  type: 'test'
+  ...
+# Subtest: required capabilities fail without a truthful adapter declaration
+ok 18 - required capabilities fail without a truthful adapter declaration
+  ---
+  duration_ms: 0.883434
+  type: 'test'
+  ...
+# Subtest: streamed text, reasoning and tool receipts are bounded independently
+ok 19 - streamed text, reasoning and tool receipts are bounded independently
+  ---
+  duration_ms: 1.281325
+  type: 'test'
+  ...
+# Subtest: request and streamed native call snapshots cannot be mutated through observers
+ok 20 - request and streamed native call snapshots cannot be mutated through observers
+  ---
+  duration_ms: 1.215423
+  type: 'test'
+  ...
+# Subtest: tool argument capture is independently bounded and does not poison another request
+ok 21 - tool argument capture is independently bounded and does not poison another request
+  ---
+  duration_ms: 0.850984
+  type: 'test'
+  ...
+# Subtest: tool argument fragments obey host capture limits before final assembly
+ok 22 - tool argument fragments obey host capture limits before final assembly
+  ---
+  duration_ms: 0.46721
+  type: 'test'
+  ...
+# Subtest: reported reasoning and visible usage cannot exceed aggregate usage when combined
+ok 23 - reported reasoning and visible usage cannot exceed aggregate usage when combined
+  ---
+  duration_ms: 0.423248
+  type: 'test'
+  ...
+# Subtest: native output cannot reuse an originating identifier from supplied history
+ok 24 - native output cannot reuse an originating identifier from supplied history
+  ---
+  duration_ms: 0.497996
+  type: 'test'
+  ...
+# Subtest: malformed plugin values produce one terminal failure without poisoning retained evidence
+ok 25 - malformed plugin values produce one terminal failure without poisoning retained evidence
+  ---
+  duration_ms: 1.886602
+  type: 'test'
+  ...
+# Subtest: current execution guards preserve successful retained live observations (normalization replay, not live inference)
+ok 26 - current execution guards preserve successful retained live observations (normalization replay, not live inference)
+  ---
+  duration_ms: 16.338734
+  type: 'test'
+  ...
+# Subtest: openai sanitizes configured credentials in transport errors and recovers
+ok 27 - openai sanitizes configured credentials in transport errors and recovers
+  ---
+  duration_ms: 37.879832
+  type: 'test'
+  ...
+# Subtest: anthropic sanitizes configured credentials in transport errors and recovers
+ok 28 - anthropic sanitizes configured credentials in transport errors and recovers
+  ---
+  duration_ms: 1.363238
+  type: 'test'
+  ...
+# Subtest: ollama sanitizes configured credentials in transport errors and recovers
+ok 29 - ollama sanitizes configured credentials in transport errors and recovers
+  ---
+  duration_ms: 2.053102
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.301824

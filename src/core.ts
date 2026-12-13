@@ -1,3 +1,5 @@
+import { discoverCapabilities, validatePluginDescriptor, validateCapabilityEvidence, validateLegacyCapabilities } from "./capabilities.js";
+import { errorDetails } from "./errors.js";
 import { ExecutionEvidence } from "./execution-evidence.js";
 import { parseModelCard, validateOptions, validateProviderOptions } from "./cards.js";
 import { ExecutionTimeoutError, supervise, validateTimers } from "./supervision.js";
@@ -40,11 +42,22 @@ export class ArcanAI {
       throw new Error("plugin must implement stream() or execute()");
     }
     if (this.instances.has(instance.id)) throw new Error(`duplicate instance ID: ${instance.id}`);
-    this.instances.set(instance.id, instance);
+    if (instance.capabilities!==undefined) validateLegacyCapabilities(instance.capabilities);
+    if (instance.plugin.descriptor) validatePluginDescriptor(instance.plugin.descriptor);
+    for (const item of instance.capabilityEvidence ?? []) validateCapabilityEvidence(item);
+    this.instances.set(instance.id, { ...instance, ...(instance.capabilityEvidence ? { capabilityEvidence: structuredClone(instance.capabilityEvidence) } : {}) });
   }
 
   listInstances(): ReadonlyArray<{ id: string; plugin: string }> {
     return [...this.instances.values()].map(x => ({ id: x.id, plugin: x.plugin.id }));
+  }
+
+  /** Read-only discovery; never loads a model or probes an endpoint. */
+  capabilities(cardInput: unknown, instanceId?: string) {
+    const card = parseModelCard(cardInput);
+    const instance = this.instances.get(instanceId ?? card.execution.instance ?? '');
+    if (!instance || instance.plugin.id !== card.execution.plugin) throw new Error('Matching plugin instance is not registered');
+    return discoverCapabilities(instance,card);
   }
 
   /** generate and stream both use this single underlying execution path. */
@@ -80,7 +93,7 @@ export class ArcanAI {
     const fail = (status: GenerateResult["status"], code: string, message: string, cause?: unknown): GenerateResult => {
       log("error", "arcanai", message);
       evidence?.failure(cause);
-      return { ...(evidence?.result(status,{code,message}) ?? { executionId,status,error:{code,message} }),
+      return { ...(evidence?.result(status,{code,message,...errorDetails(code,cause)}) ?? { executionId,status,error:{code,message} }),
         ...(level !== "off" ? { diagnostics:structuredClone(diagnostics) } : {}) };
     };
 
@@ -101,12 +114,6 @@ export class ArcanAI {
     const limits = executionLimits(instance, request);
     diagnosticLimit = limits.maxDiagnosticEvents!;
     evidence = new ExecutionEvidence(executionId,limits,startedAt,request.captureReasoning!==false);
-    const capabilityFailure = requireCapabilities(instance, request);
-    if (capabilityFailure) {
-      yield { type: "failed", executionId,
-        result: fail("unavailable", "UNSUPPORTED_CAPABILITY", capabilityFailure) };
-      return;
-    }
 
     const controller = new AbortController();
     const abort = () => controller.abort(request.signal?.reason);
@@ -168,6 +175,12 @@ export class ArcanAI {
         ...validateProviderOptions(card.execution.providerOptions),
         ...validateProviderOptions(request.providerOptions)
       };
+      const negotiation = requireCapabilities(instance, { ...request, card }, options);
+      if (negotiation) {
+        yield { type: "failed", executionId, result: fail("unavailable", "UNSUPPORTED_CAPABILITY", negotiation) };
+        return;
+      }
+      evidence.reserveCallIds(messages.flatMap(message=>(message.toolCalls??[]).map(call=>call.id)));
       evidence.prepared();
       log("info", "arcanai", "request accepted");
       log("debug", instance.plugin.id, "request prepared", { model: card.execution.model });

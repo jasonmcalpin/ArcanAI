@@ -1,0 +1,1 @@
+{"model":"qwen3-4b","checks":[["text","passed"],["cancel-during-generation","passed"],["recovery","passed"],["native-calls","passed"],["native-batch-observation","passed"],["receipt-continuation","passed"],["reasoning-observation","not-evaluated"]]}

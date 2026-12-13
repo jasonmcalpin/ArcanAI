@@ -37,6 +37,8 @@ export interface ExecutionCard {
     runtime?: JsonRecord;
     /** Shared declarative prompt, tool, reasoning and generation profile. */
     profile?: JsonRecord;
+    /** Model-scoped claims, separate from plugin support and runtime observations. */
+    capabilities?: CapabilityEvidence;
   };
 }
 
@@ -127,6 +129,7 @@ export type PluginStreamEvent =
 /** Legacy execute-only plugins are adapted to the same public stream contract. */
 export interface ModelPlugin {
   readonly id: string;
+  readonly descriptor?: PluginDescriptor;
   execute?(request: PluginExecutionRequest, context: PluginExecutionContext): Promise<PluginExecutionResult>;
   stream?(request: PluginExecutionRequest, context: PluginExecutionContext): AsyncIterable<PluginStreamEvent>;
   start?(): Promise<void>;
@@ -156,6 +159,8 @@ export interface PluginInstance {
   plugin: ModelPlugin;
   /** Optional adapter capability declaration; unknown is not proof of support. */
   capabilities?: PluginCapabilities;
+  /** Host-supplied, model-bound observations. Registration performs no discovery I/O. */
+  capabilityEvidence?: CapabilityEvidence[];
   defaults?: {
     options?: GenerationOptions;
     providerOptions?: JsonRecord;
@@ -177,7 +182,9 @@ export interface GenerateRequest {
   timers?: { heartbeatMs?: number; idleMs?: number; totalMs?: number };
   onDiagnostic?: (event: DiagnosticEvent) => void;
   /** Optional explicit requirements; unsupported or undeclared capabilities fail before provider invocation. */
-  requiredCapabilities?: Array<"text" | "image" | "streaming" | "toolCalls">;
+  requiredCapabilities?: CapabilityName[];
+  /** Exact prepared-token count supplied by the host/provider helper, never estimated by core. */
+  context?: { preparedInputTokens: number; reservedOutputTokens: number };
   /** Optional request-local tightening of instance limits, never widening. */
   limits?: ExecutionLimits;
 }
@@ -194,7 +201,7 @@ export interface GenerateResult {
   timings?: ExecutionTimings;
   providerMetadata?: JsonRecord;
   toolCalls?: ToolCall[];
-  error?: { code: string; message: string };
+  error?: { code: string; message: string; category?: ErrorCategory; retryable?: boolean; httpStatus?: number };
   diagnostics?: DiagnosticEvent[];
 }
 
@@ -209,3 +216,47 @@ export type ExecutionEvent =
   | { type: "heartbeat"; executionId: string; elapsedMs: number; idleMs: number }
   | { type: "completed"; executionId: string; result: GenerateResult }
   | { type: "failed"; executionId: string; result: GenerateResult };
+
+/** Execution integration features, not model-quality qualifications. Missing means unknown. */
+export type CapabilityName = "text" | "image" | "textOutput" | "imageOutput" |
+  "streaming" | "reasoning" | "toolCalls" | "toolCallBatches" | "toolContinuation" |
+  "structuredOutput" | "jsonMode" | "jsonSchema" | "embeddings" | "tokenCounting" |
+  "runtimeInspection" | "cancellation" | "reasoningControl" | "usage" | "timing" |
+  "readiness" | "loading" | "unloading";
+export type CapabilitySupport = "supported" | "unsupported" | "unknown";
+export interface CapabilityLimits {
+  advertisedContext?: number;
+  allocatedContext?: number;
+  maxOutputTokens?: number;
+  concurrency?: number;
+}
+export interface PluginDescriptor {
+  schemaVersion: "1";
+  features: Partial<Record<CapabilityName, CapabilitySupport>>;
+  samplingControls?: Array<keyof GenerationOptions>;
+}
+export interface CapabilityEvidence {
+  schemaVersion: "1";
+  scope: "model" | "runtime";
+  source: "model-declared" | "provider-advertised" | "runtime-observed" | "conformance-verified";
+  model: string;
+  features?: Partial<Record<CapabilityName, CapabilitySupport>>;
+  limits?: CapabilityLimits;
+  samplingControls?: Array<keyof GenerationOptions>;
+  reference?: string;
+}
+export interface CapabilityDiscovery {
+  schemaVersion: "1";
+  instance: string;
+  plugin: string;
+  model: string;
+  features: Record<CapabilityName, {
+    integration: CapabilitySupport;
+    effective: CapabilitySupport;
+  }>;
+  evidence: Array<{ source: "plugin-declared" | "host-declared"; descriptor: PluginDescriptor } | CapabilityEvidence>;
+  limits: CapabilityLimits;
+}
+export type ErrorCategory = "invalid-request" | "unsupported" | "authentication" |
+  "authorization" | "rate-limit" | "resource" | "unavailable" | "transport" |
+  "malformed-response" | "context-limit" | "cancelled" | "timeout" | "provider";

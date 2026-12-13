@@ -1,0 +1,21 @@
+
+> browser-model-lab@0.1.0 build /tmp/bml-provider-compat
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 235 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 0.48 kB │ gzip:     0.31 kB
+dist/assets/benchmark.worker-3GO88bpr.js                    1,246.03 kB
+dist/assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm  26,861.77 kB │ gzip: 6,762.79 kB
+dist/assets/index-DjILM0Ru.css                                  9.04 kB │ gzip:     2.23 kB
+dist/assets/index-DsrxKOHP.js                               1,136.51 kB │ gzip:   248.32 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 731ms
