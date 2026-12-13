@@ -2,7 +2,7 @@
 
 Implementation against ArcanAI main `adbcaafcb2202f0d8161fe2f5c4d8a10ed40bcc1`;
 representative consumer BML main `ba80c341145d04fbb9e5a4ea4e749343b16fd7f3`.
-Final implementation PR: recorded after creation. The PR is not automatically merged.
+Final implementation PR: [ArcanAI #27](https://github.com/jasonmcalpin/ArcanAI/pull/27). The PR is not automatically merged.
 The [authoritative roadmap](../DEVELOPMENT-ROADMAP.md) identifies BML's comparison
 and capability dashboard as the next package; no later package is implemented here.
 

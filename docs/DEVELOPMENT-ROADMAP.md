@@ -46,9 +46,9 @@ public imports/builds and focused BML compatibility pass; live evidence is
 separate and opt-in. No required credentials, paid calls, automatic retries or
 service/routing changes. No unrelated consumer upgrade.
 
-**PR/status:** final PR against ArcanAI main is the implementation review boundary;
-it remains unmerged. Its URL and executed evidence are recorded in the engineering
-report. No BML dependency change is needed for compatibility verification.
+**PR/status:** [ArcanAI PR #27](https://github.com/jasonmcalpin/ArcanAI/pull/27)
+is the implementation review boundary and remains unmerged. Executed evidence is
+recorded in the engineering report. No BML dependency change is needed for compatibility verification.
 
 **Limitations:** hosted live access, Mac CPU/WebGPU hardware acceptance, opaque
 reasoning continuation, canonical structured-output enforcement, automatic runtime
