@@ -1,3 +1,7 @@
+import { sanitizeProviderError } from "../../../dist/src/errors.js";
+import descriptorData from "./descriptor.json" with { type: "json" };
+import { validatePluginDescriptor } from "../../../dist/src/capabilities.js";
+import { validateToolHistory } from "../../../dist/src/tool-history.js";
 import type { JsonRecord, Message, ModelPlugin, PluginExecutionRequest, PluginStreamEvent } from "arcanai";
 
 export interface AnthropicPluginConfig {
@@ -26,6 +30,7 @@ function textOf(message: Message): string {
   return message.content.map(part => part.type === "text" ? part.text : "").join("");
 }
 function requestBody(request: PluginExecutionRequest) {
+  validateToolHistory(request.messages);
   const allowed = new Set(["tools", "tool_choice", "thinking", "stop_sequences"]);
   const extra: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(request.providerOptions)) {
@@ -47,9 +52,11 @@ function requestBody(request: PluginExecutionRequest) {
     if (message.role === "tool") {
       if (!message.toolCallId) throw new AnthropicPluginError("INVALID_TOOL_HISTORY",
         "Tool results must include call ID");
-      messages.push({ role: "user", content: [{
-        type: "tool_result", tool_use_id: message.toolCallId, content: textOf(message)
-      }] });
+      const block={type:"tool_result",tool_use_id:message.toolCallId,content:textOf(message)};
+      const previous=messages.at(-1) as {role:string;content:unknown[]} | undefined;
+      if(previous?.role==="user" && Array.isArray(previous.content) && previous.content.every(x=>object(x)&&x.type==="tool_result"))
+        previous.content.push(block);
+      else messages.push({role:"user",content:[block]});
       continue;
     }
     if (message.toolName || message.toolCallId)
@@ -58,7 +65,7 @@ function requestBody(request: PluginExecutionRequest) {
       throw new AnthropicPluginError("INVALID_TOOL_HISTORY", "Only assistant messages carry tool calls");
     if (message.toolCalls?.length) {
       messages.push({ role: "assistant", content: [
-        { type: "text", text: textOf(message) },
+        ...(textOf(message) ? [{ type: "text", text: textOf(message) }] : []),
         ...message.toolCalls.map(call => ({ type: "tool_use", id: call.id, name: call.name, input: call.arguments }))
       ] });
     } else messages.push({ role: message.role, content: textOf(message) });
@@ -110,7 +117,13 @@ export function anthropicMessagesPlugin(config: AnthropicPluginConfig): ModelPlu
   const client = config.fetch ?? fetch;
   return {
     id: "@arcanai/plugin-anthropic",
+    descriptor: validatePluginDescriptor({ ...descriptorData, samplingControls: config.version==="2023-06-01" ? ["temperature","topP","maxTokens"] : ["maxTokens"] }),
     async *stream(req, ctx): AsyncIterable<PluginStreamEvent> {
+      try {
+      if((config.version??"2026-10-21")==="2026-10-21" && (req.options.temperature!==undefined||req.options.topP!==undefined))
+        throw new AnthropicPluginError("UNSUPPORTED_OPTION","Anthropic API 2026-10-21 removes temperature and top_p");
+      if(req.providerOptions.thinking!==undefined&&req.messages.some(m=>m.role==='tool'||m.toolCalls?.length))
+        throw new AnthropicPluginError("UNSUPPORTED_CAPABILITY","Reasoning tool continuation requires provider state not represented by this adapter");
       const body = requestBody(req);
       const response = await client(endpoint, {
         method: "POST", signal: ctx.signal,
@@ -130,6 +143,7 @@ export function anthropicMessagesPlugin(config: AnthropicPluginConfig): ModelPlu
       const usage: { inputTokens?: number; outputTokens?: number } = {};
       for await (const event of packets(response.body)) {
         if (ctx.signal.aborted) return;
+        if(done) throw new AnthropicPluginError("INVALID_RESPONSE","Event follows message_stop");
         if (event.type === "error") throw new AnthropicPluginError("PROVIDER_ERROR",
           object(event.error) ? String(event.error.message ?? "Anthropic stream error").slice(0, 300)
             : "Anthropic stream error");
@@ -144,11 +158,14 @@ export function anthropicMessagesPlugin(config: AnthropicPluginConfig): ModelPlu
           if (block.type === "tool_use") {
             if (typeof block.id !== "string" || typeof block.name !== "string")
               throw new AnthropicPluginError("INVALID_RESPONSE", "Incomplete tool use block");
+            if(pending.has(event.index as number)||[...pending.values()].some(call=>call.id===block.id))
+              throw new AnthropicPluginError("INVALID_RESPONSE","Duplicate tool use identity");
             pending.set(event.index as number, {
               id: block.id, name: block.name,
               args: object(block.input) && Object.keys(block.input).length
                 ? JSON.stringify(block.input) : "",
             });
+            yield {type:"tool-call-delta",delta:{index:event.index as number,id:block.id,name:block.name}};
           } else if (!["text", "thinking", "redacted_thinking"].includes(String(block.type))) {
             throw new AnthropicPluginError("UNSUPPORTED_CONTENT",
               "Anthropic returned a content block unsupported by this adapter");
@@ -165,6 +182,7 @@ export function anthropicMessagesPlugin(config: AnthropicPluginConfig): ModelPlu
               throw new AnthropicPluginError("INVALID_RESPONSE", "Unmatched tool argument stream");
             const call = pending.get(event.index as number)!;
             call.args += delta.partial_json;
+            yield {type:"tool-call-delta",delta:{index:event.index as number,argumentsDelta:delta.partial_json}};
             if (call.args.length > 65536)
               throw new AnthropicPluginError("INVALID_RESPONSE", "Tool argument stream exceeds bound");
           }
@@ -177,7 +195,7 @@ export function anthropicMessagesPlugin(config: AnthropicPluginConfig): ModelPlu
       }
       if (!done) throw new AnthropicPluginError("STREAM_INCOMPLETE",
         "Anthropic stream disconnected without message_stop");
-      for (const call of pending.values()) {
+      for (const [,call] of [...pending].sort(([a],[b])=>a-b)) {
         let args: unknown;
         try { args = JSON.parse(call.args || "{}"); } catch {
           throw new AnthropicPluginError("INVALID_RESPONSE", "Malformed tool arguments");
@@ -189,6 +207,7 @@ export function anthropicMessagesPlugin(config: AnthropicPluginConfig): ModelPlu
         } };
       }
       yield { type: "completed", finishReason: finish, usage };
+      } catch(error) { throw sanitizeProviderError(error,[config.apiKey]); }
     }
   };
 }

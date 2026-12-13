@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1",
+  "features": {
+    "text": "supported",
+    "textOutput": "supported",
+    "imageOutput": "unsupported",
+    "embeddings": "unsupported",
+    "cancellation": "supported",
+    "image": "unknown",
+    "streaming": "unsupported",
+    "reasoning": "unsupported",
+    "toolCalls": "unsupported",
+    "toolCallBatches": "unsupported",
+    "toolContinuation": "unknown",
+    "structuredOutput": "unsupported",
+    "jsonMode": "unsupported",
+    "jsonSchema": "unsupported",
+    "reasoningControl": "unknown",
+    "usage": "supported",
+    "timing": "supported",
+    "tokenCounting": "unknown",
+    "runtimeInspection": "unsupported",
+    "loading": "unknown",
+    "unloading": "unknown",
+    "readiness": "unsupported"
+  },
+  "samplingControls": [
+    "temperature",
+    "topP",
+    "maxTokens"
+  ]
+}

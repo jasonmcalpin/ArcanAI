@@ -198,3 +198,32 @@ test('tool argument capture is independently bounded and does not poison another
   }}});
   const failed=await runtime.generate({card,messages:[]});assert.equal(failed.error?.code,'TOOL_ARGUMENT_LIMIT');oversized=false;assert.equal((await runtime.generate({card,messages:[]})).text,'READY');
 });
+
+test('tool argument fragments obey host capture limits before final assembly',async()=>{
+ const runtime=createArcanAI();runtime.register({id:'local',plugin:{id:'test/stream',async *stream(){
+  yield {type:'tool-call-delta',delta:{index:0,argumentsDelta:'x'.repeat(100)}} as const;
+  yield {type:'completed'} as const;
+ }}});
+ const r=await runtime.generate({card,messages:[],limits:{maxToolArgumentBytes:32}});
+ assert.equal(r.error?.code,'TOOL_ARGUMENT_LIMIT');
+});
+test('reported reasoning and visible usage cannot exceed aggregate usage when combined',async()=>{
+ const runtime=createArcanAI();runtime.register({id:'local',plugin:{id:'test/stream',async execute(){return {text:'ok',usage:{outputTokens:10,reasoningTokens:8,visibleOutputTokens:5}};}}});
+ assert.equal((await runtime.generate({card,messages:[]})).error?.code,'INVALID_USAGE');
+});
+test('native output cannot reuse an originating identifier from supplied history',async()=>{
+ const runtime=createArcanAI();runtime.register({id:'local',plugin:{id:'test/stream',async *stream(){yield {type:'tool-call',toolCall:{id:'used',name:'read',arguments:{}}} as const;yield {type:'completed'} as const;}}});
+ const r=await runtime.generate({card,messages:[{role:'assistant',content:'',toolCalls:[{id:'used',name:'read',arguments:{}}]},{role:'tool',content:'done',toolCallId:'used',toolName:'read'}]});
+ assert.equal(r.error?.code,'INVALID_TOOL_CALL');
+});
+
+test('malformed plugin values produce one terminal failure without poisoning retained evidence',async()=>{
+ for(const event of [{type:'text-delta',text:42},{type:'completed',finishReason:()=>null},{type:'completed',usage:[]},{type:'completed',timings:42},{type:'progress',message:()=>null}]) {
+  const runtime=createArcanAI();runtime.register({id:'local',plugin:{id:'test/stream',async *stream(){yield {type:'text-delta',text:'prefix'} as const;yield event as unknown as PluginStreamEvent;}}});
+  const events=[];for await(const value of runtime.stream({card,messages:[]}))events.push(value);
+  assert.equal(events.filter(x=>x.type==='failed'||x.type==='completed').length,1);
+  const final=events.at(-1);assert.equal(final?.type,'failed');assert.equal(final?.type==='failed'&&final.result.text,'prefix');
+  const expected='usage' in event?'INVALID_USAGE':'timings' in event?'INVALID_TIMINGS':'INVALID_RESPONSE';
+  assert.equal(final?.type==='failed'&&final.result.error?.code,expected);
+ }
+});

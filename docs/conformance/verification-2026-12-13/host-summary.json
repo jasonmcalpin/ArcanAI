@@ -1,0 +1,191 @@
+[
+  {
+    "directory": "docs/conformance/live-mini-2026-12-13/qwen3-4b",
+    "completed": true,
+    "samples": 6,
+    "minimumAvailableHostMemoryBytes": 21295607808,
+    "maximumHostSwapUsedBytes": 1273204736,
+    "maximumObservedProcessLifetimeVmHwmBytes": 2635751424,
+    "peakSampledProcessRssBytes": 479805440,
+    "sampledPeakCgroupMemoryBytes": 102928384,
+    "maximumSampledHwmonTemperatureC": 56.25,
+    "configurations": [
+      {
+        "key": "qwen3-4b",
+        "launchToReadySeconds": 1.0723604049999267,
+        "plans": [
+          {
+            "plan": "integration-smoke",
+            "exit": 0,
+            "wallSeconds": 4.072938058990985
+          }
+        ],
+        "failure": null,
+        "resourceGuard": null
+      }
+    ],
+    "attribution": "Process lifetime VmHWM differs from two-second sampled RSS and cgroup memory. Host swap, available memory and hwmon temperatures include other services. Sampling can miss peaks."
+  },
+  {
+    "directory": "docs/conformance/live-mini-2026-12-13/qwen4-thinking",
+    "completed": true,
+    "samples": 16,
+    "minimumAvailableHostMemoryBytes": 20465627136,
+    "maximumHostSwapUsedBytes": 2138562560,
+    "maximumObservedProcessLifetimeVmHwmBytes": 20510089216,
+    "peakSampledProcessRssBytes": 18415063040,
+    "sampledPeakCgroupMemoryBytes": 17894760448,
+    "maximumSampledHwmonTemperatureC": 74.25,
+    "configurations": [
+      {
+        "key": "qwen4-thinking",
+        "launchToReadySeconds": 9.600024782994296,
+        "plans": [
+          {
+            "plan": "integration-smoke",
+            "exit": 0,
+            "wallSeconds": 34.60346352000488
+          }
+        ],
+        "failure": null,
+        "resourceGuard": null
+      }
+    ],
+    "attribution": "Process lifetime VmHWM differs from two-second sampled RSS and cgroup memory. Host swap, available memory and hwmon temperatures include other services. Sampling can miss peaks."
+  },
+  {
+    "directory": "docs/conformance/live-mini-2026-12-13-capabilities/qwen3-4b",
+    "completed": true,
+    "samples": 7,
+    "minimumAvailableHostMemoryBytes": 21725995008,
+    "maximumHostSwapUsedBytes": 2038284288,
+    "maximumObservedProcessLifetimeVmHwmBytes": 2627493888,
+    "peakSampledProcessRssBytes": 2524139520,
+    "sampledPeakCgroupMemoryBytes": 2688028672,
+    "maximumSampledHwmonTemperatureC": 57.5,
+    "configurations": [
+      {
+        "key": "qwen3-4b",
+        "launchToReadySeconds": 2.121858622005675,
+        "plans": [
+          {
+            "plan": "integration-smoke",
+            "exit": 0,
+            "wallSeconds": 4.067192760005128
+          }
+        ],
+        "failure": null,
+        "resourceGuard": null
+      }
+    ],
+    "attribution": "Process lifetime VmHWM differs from two-second sampled RSS and cgroup memory. Host swap, available memory and hwmon temperatures include other services. Sampling can miss peaks."
+  },
+  {
+    "directory": "docs/conformance/live-mini-2026-12-13-capabilities/qwen4-thinking",
+    "completed": true,
+    "samples": 21,
+    "minimumAvailableHostMemoryBytes": 20455460864,
+    "maximumHostSwapUsedBytes": 2245574656,
+    "maximumObservedProcessLifetimeVmHwmBytes": 20692090880,
+    "peakSampledProcessRssBytes": 18305900544,
+    "sampledPeakCgroupMemoryBytes": 5548822528,
+    "maximumSampledHwmonTemperatureC": 69.75,
+    "configurations": [
+      {
+        "key": "qwen4-thinking",
+        "launchToReadySeconds": 7.597682747000363,
+        "plans": [
+          {
+            "plan": "integration-smoke",
+            "exit": 0,
+            "wallSeconds": 46.816868489957415
+          }
+        ],
+        "failure": null,
+        "resourceGuard": null
+      }
+    ],
+    "attribution": "Process lifetime VmHWM differs from two-second sampled RSS and cgroup memory. Host swap, available memory and hwmon temperatures include other services. Sampling can miss peaks."
+  },
+  {
+    "directory": "docs/conformance/live-mini-2026-12-13-final/qwen3-4b",
+    "completed": true,
+    "samples": 11,
+    "minimumAvailableHostMemoryBytes": 21228716032,
+    "maximumHostSwapUsedBytes": 1950515200,
+    "maximumObservedProcessLifetimeVmHwmBytes": 2625880064,
+    "peakSampledProcessRssBytes": 2401804288,
+    "sampledPeakCgroupMemoryBytes": 2836811776,
+    "maximumSampledHwmonTemperatureC": 63.0,
+    "configurations": [
+      {
+        "key": "qwen3-4b",
+        "launchToReadySeconds": 4.273705517000053,
+        "plans": [
+          {
+            "plan": "integration-smoke",
+            "exit": 0,
+            "wallSeconds": 8.149075269990135
+          }
+        ],
+        "failure": null,
+        "resourceGuard": null
+      }
+    ],
+    "attribution": "Process lifetime VmHWM differs from two-second sampled RSS and cgroup memory. Host swap, available memory and hwmon temperatures include other services. Sampling can miss peaks."
+  },
+  {
+    "directory": "docs/conformance/live-mini-2026-12-13-final/qwen4-thinking",
+    "completed": true,
+    "samples": 17,
+    "minimumAvailableHostMemoryBytes": 20379168768,
+    "maximumHostSwapUsedBytes": 2148122624,
+    "maximumObservedProcessLifetimeVmHwmBytes": 20689985536,
+    "peakSampledProcessRssBytes": 20305317888,
+    "sampledPeakCgroupMemoryBytes": 6530424832,
+    "maximumSampledHwmonTemperatureC": 81.5,
+    "configurations": [
+      {
+        "key": "qwen4-thinking",
+        "launchToReadySeconds": 6.869064541999251,
+        "plans": [
+          {
+            "plan": "integration-smoke",
+            "exit": 0,
+            "wallSeconds": 35.62141388200689
+          }
+        ],
+        "failure": null,
+        "resourceGuard": null
+      }
+    ],
+    "attribution": "Process lifetime VmHWM differs from two-second sampled RSS and cgroup memory. Host swap, available memory and hwmon temperatures include other services. Sampling can miss peaks."
+  },
+  {
+    "directory": "docs/conformance/live-mini-2026-12-13-release/qwen3-4b",
+    "completed": true,
+    "samples": 7,
+    "minimumAvailableHostMemoryBytes": 21627322368,
+    "maximumHostSwapUsedBytes": 1921650688,
+    "maximumObservedProcessLifetimeVmHwmBytes": 2627166208,
+    "peakSampledProcessRssBytes": 446181376,
+    "sampledPeakCgroupMemoryBytes": 649822208,
+    "maximumSampledHwmonTemperatureC": 60.625,
+    "configurations": [
+      {
+        "key": "qwen3-4b",
+        "launchToReadySeconds": 2.1297319179866463,
+        "plans": [
+          {
+            "plan": "integration-smoke",
+            "exit": 0,
+            "wallSeconds": 4.071574344998226
+          }
+        ],
+        "failure": null,
+        "resourceGuard": null
+      }
+    ],
+    "attribution": "Process lifetime VmHWM differs from two-second sampled RSS and cgroup memory. Host swap, available memory and hwmon temperatures include other services. Sampling can miss peaks."
+  }
+]

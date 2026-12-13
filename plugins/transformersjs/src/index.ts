@@ -1,3 +1,5 @@
+import descriptorData from "./descriptor.json" with { type: "json" };
+import { validatePluginDescriptor } from "../../../dist/src/capabilities.js";
 import type { JsonRecord, ModelPlugin, PluginExecutionRequest, ToolCall } from "arcanai";
 
 /**
@@ -117,6 +119,7 @@ export function transformersJsPlugin(config: TransformersPluginConfig): ModelPlu
   let active = false;
   return {
     id: "@arcanai/plugin-transformersjs",
+    descriptor: validatePluginDescriptor({ ...descriptorData, features: { ...descriptorData.features, image: config.runtime.generateVision ? 'supported' : 'unsupported' } }),
     async execute(request, context) {
       if (active) throw new TransformersPluginError("INSTANCE_BUSY", "Transformers.js instance is already executing");
       // Validate without mutating the shared runtime state.

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1",
+  "arcanaiBase": "adbcaafcb2202f0d8161fe2f5c4d8a10ed40bcc1",
+  "bmlRevision": "ba80c341145d04fbb9e5a4ea4e749343b16fd7f3",
+  "filesSha256": {
+    "arcanai-tests.log": "f0488b2129dafdd6e9424a70f09277c63145e3770295ef816eeb395160fc523a",
+    "bml-compat-build.log": "ed14010d5349746ee59366e8ed32d977d96b05c9eded7bae2e216bc80195d50a",
+    "bml-compat-final.log": "305ba0adb5addff33dabeb0095861f280ea2b812a56a903e25230dc55c7cf708",
+    "bml-compat-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bml-parity-contracts.log": "dddd0c9a27a7f6ef6e6b18c6913192ee948c14fcd833d79042949d3543b37e6f",
+    "ci-lock-validation.log": "1718fb6716a527f5407e4b4a7d83318d7759d6f673e4a59e8eba5d4a2aa1ff53",
+    "final-guards.log": "63c8f951c42ad70d2e5f40bf2dcb444643bad57141b8c386fce12f2025c745e4",
+    "host-summary.json": "75e79fc9287d6b95ac2c1769603f32164e918093df9d5f4015e438ce4903ee5c",
+    "package-consumer-result.json": "2c8f7800270d3b0ba0a3c3e57b7006b9dfcbddbac25641d9c3f41a8d16c1b764",
+    "project-host.py": "ee564b5ecd4ea7d704d91290bf06b55734ebfc99282ab42790ad8ef39554dcda",
+    "reference-example.json": "590ae41b9b718cd83c0d7f75433841c55f0d9b275cc15e496c6aa7ce0f74e2fd",
+    "regression-before.txt": "9229969f4b99dbf9f26f33e0024511ed9bee6c37dfd237f6ca6d6ffba9330977"
+  },
+  "candidateSourceSha256": "414264148e0d76f0d702d26e9a54b18976efb75d1e3b077092a4905a00d27dcf"
+}

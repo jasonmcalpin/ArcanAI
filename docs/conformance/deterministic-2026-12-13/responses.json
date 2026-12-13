@@ -1,0 +1,809 @@
+{
+  "schemaVersion": "1",
+  "suiteRevision": "provider-conformance-v1",
+  "plugin": "@arcanai/plugin-openai",
+  "model": "fixture-model",
+  "evidenceLevel": "deterministic-contract",
+  "environment": {
+    "node": "v22.22.2",
+    "protocol": "responses",
+    "providerVersion": "controlled-protocol-fixtures",
+    "pluginVersion": "0.0.0",
+    "provenanceRevision": "source-sha256-v1",
+    "candidateSourceSha256": "414264148e0d76f0d702d26e9a54b18976efb75d1e3b077092a4905a00d27dcf",
+    "dependencyLockSha256": "1cef30186ffab1c8b6063e98101ab8375b3d00ecd3cbbdf7b3b8dd8ecc1c5266"
+  },
+  "checks": [
+    {
+      "id": "context-allocation",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "unavailable",
+        "eventTypes": [
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "output-allocation",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "unavailable",
+        "eventTypes": [
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "unsupported-requirement",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "unavailable",
+        "eventTypes": [
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "malformed-id",
+      "capability": "toolCalls",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "failed"
+        ],
+        "timingFields": [
+          "firstToolCallMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "text",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "stream-parity",
+      "capability": "streaming",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "reasoning",
+      "capability": "reasoning",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "reasoning-delta",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstReasoningMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "reasoning-only",
+      "capability": "reasoning",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "reasoning-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstReasoningMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "reasoning-private",
+      "capability": "reasoning",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "reasoning-delta",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstReasoningMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "usage",
+      "capability": "usage",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "single-call",
+      "capability": "toolCalls",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "tool_calls",
+        "eventTypes": [
+          "started",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstToolCallMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "batch",
+      "capability": "toolCallBatches",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "tool_calls",
+        "eventTypes": [
+          "started",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call",
+          "tool-call",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstToolCallMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "visible-call",
+      "capability": "toolCalls",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "tool_calls",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstToolCallMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "fragmented-call",
+      "capability": "toolCalls",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "tool_calls",
+        "eventTypes": [
+          "started",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstToolCallMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "duplicate-call",
+      "capability": "toolCalls",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "failed"
+        ],
+        "timingFields": [
+          "firstToolCallMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "invalid-arguments",
+      "capability": "toolCalls",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "failed"
+        ],
+        "timingFields": [
+          "firstToolCallMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "continuation",
+      "capability": "toolContinuation",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "orphan-receipt",
+      "capability": "toolContinuation",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "malformed",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "disconnect",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "failed"
+        ],
+        "timingFields": [
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "http-400",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "http-401",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "http-403",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "http-404",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "http-429",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "http-500",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "http-507",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "transport",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "pre-cancel",
+      "capability": "cancellation",
+      "status": "passed",
+      "observations": {
+        "status": "cancelled",
+        "eventTypes": [
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "stream-cancel",
+      "capability": "streaming",
+      "status": "passed",
+      "observations": {
+        "status": "cancelled",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "failed"
+        ],
+        "timingFields": [
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "idle-timeout",
+      "capability": "cancellation",
+      "status": "passed",
+      "observations": {
+        "status": "timeout",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "total-timeout",
+      "capability": "cancellation",
+      "status": "passed",
+      "observations": {
+        "status": "timeout",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "text-limit",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "call-limit",
+      "capability": "toolCallBatches",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "failed"
+        ],
+        "timingFields": [
+          "firstToolCallMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "unknown-option",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "json-mode",
+      "capability": "jsonMode",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "json-schema",
+      "capability": "jsonSchema",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "stop",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 9,
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "optional-image",
+      "capability": "image",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-imageOutput",
+      "capability": "imageOutput",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-embeddings",
+      "capability": "embeddings",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-tokenCounting",
+      "capability": "tokenCounting",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-runtimeInspection",
+      "capability": "runtimeInspection",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-loading",
+      "capability": "loading",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-unloading",
+      "capability": "unloading",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-readiness",
+      "capability": "readiness",
+      "status": "unsupported"
+    }
+  ]
+}

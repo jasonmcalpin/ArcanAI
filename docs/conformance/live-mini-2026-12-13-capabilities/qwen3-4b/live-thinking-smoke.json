@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "1",
+  "suiteRevision": "provider-live-smoke-v1",
+  "plugin": "@arcanai/plugin-openai-compatible",
+  "model": "qwen3-4b",
+  "evidenceLevel": "live-provider",
+  "environment": {
+    "node": "v22.22.2",
+    "provenanceRevision": "source-sha256-v1",
+    "candidateSourceSha256": "e9b67cfab043796474bbc3205a0289d5aa785732292c8fa0c772e1dc1f243002",
+    "dependencyLockSha256": "1cef30186ffab1c8b6063e98101ab8375b3d00ecd3cbbdf7b3b8dd8ecc1c5266",
+    "runtimeBuild": "b13178-42db93ea2",
+    "profileSha256": "8fa614c31117a3f590a8daf08cd84e1bbb38a291f7a64668f1cab39cea13997e"
+  },
+  "checks": [
+    {
+      "id": "text",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 19,
+          "outputTokens": 2,
+          "totalTokens": 21,
+          "cachedInputTokens": 0
+        },
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs",
+          "firstVisibleMs",
+          "completionMs",
+          "provider"
+        ]
+      }
+    },
+    {
+      "id": "cancel-during-generation",
+      "capability": "cancellation",
+      "status": "passed",
+      "observations": {
+        "status": "cancelled",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs",
+          "firstVisibleMs"
+        ]
+      }
+    },
+    {
+      "id": "recovery",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 19,
+          "outputTokens": 2,
+          "totalTokens": 21,
+          "cachedInputTokens": 18
+        },
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs",
+          "firstVisibleMs",
+          "completionMs",
+          "provider"
+        ]
+      }
+    },
+    {
+      "id": "native-calls",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "eventTypes": [
+          "started",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "heartbeat",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call-delta",
+          "tool-call",
+          "tool-call",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 195,
+          "outputTokens": 38,
+          "totalTokens": 233,
+          "cachedInputTokens": 1
+        },
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs",
+          "firstToolCallMs",
+          "completionMs",
+          "provider"
+        ]
+      }
+    },
+    {
+      "id": "native-batch-observation",
+      "capability": "toolCallBatches",
+      "status": "passed"
+    },
+    {
+      "id": "receipt-continuation",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "text-delta",
+          "heartbeat",
+          "text-delta",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "inputTokens": 287,
+          "outputTokens": 27,
+          "totalTokens": 314,
+          "cachedInputTokens": 191
+        },
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs",
+          "firstVisibleMs",
+          "completionMs",
+          "provider"
+        ]
+      }
+    },
+    {
+      "id": "reasoning-observation",
+      "capability": "reasoning",
+      "status": "not-evaluated",
+      "detail": "Runtime did not emit a reasoning event"
+    }
+  ],
+  "inspection": {
+    "model": "qwen3-4b",
+    "source": "models,props",
+    "attributes": {
+      "context": 4096,
+      "runtimeCommit": "42db93ea2",
+      "quantization": "Q4_K - Medium",
+      "specType": "none",
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "model": "qwen3-4b",
+      "runtimeBuild": "b13178-42db93ea2",
+      "parallel": 1,
+      "sampling": {
+        "seed": 4294967295,
+        "temperature": 0,
+        "dynatemp_range": 0,
+        "dynatemp_exponent": 1,
+        "top_k": 0,
+        "top_p": 1,
+        "min_p": 0,
+        "top_n_sigma": -1,
+        "xtc_probability": 0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "dry_multiplier": 0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      }
+    }
+  },
+  "generations": [
+    {
+      "id": "text",
+      "preparedInputTokens": 19,
+      "preflightMs": 2.58058299999999,
+      "reservedOutputTokens": 256,
+      "eventTypes": [
+        "started",
+        "text-delta",
+        "completed"
+      ],
+      "result": {
+        "executionId": "c644013a-7d24-483f-819b-152fd7f3ed67",
+        "status": "success",
+        "text": "READY",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 19,
+          "outputTokens": 2,
+          "totalTokens": 21,
+          "cachedInputTokens": 0
+        },
+        "timings": {
+          "requestPreparationMs": 1.092503999999991,
+          "totalMs": 207.92111699999998,
+          "firstVisibleMs": 171.924731,
+          "completionMs": 207.48904299999998,
+          "provider": {
+            "inputProcessingMs": 167.699,
+            "outputGenerationMs": 35.2,
+            "outputTokensPerSecond": 28.409090909090907
+          }
+        }
+      }
+    },
+    {
+      "id": "cancel-during-generation",
+      "preparedInputTokens": 27,
+      "preflightMs": 3.378858999999977,
+      "reservedOutputTokens": 256,
+      "eventTypes": [
+        "started",
+        "text-delta",
+        "failed"
+      ],
+      "result": {
+        "executionId": "6c58ef47-03d7-4d10-b174-369a3b1daad5",
+        "status": "cancelled",
+        "text": "Here",
+        "timings": {
+          "requestPreparationMs": 0.2988560000000007,
+          "totalMs": 109.814235,
+          "firstVisibleMs": 107.782984
+        },
+        "error": {
+          "code": "CANCELLED",
+          "message": "request cancelled",
+          "category": "cancelled"
+        }
+      }
+    },
+    {
+      "id": "recovery",
+      "preparedInputTokens": 19,
+      "preflightMs": 3.0455899999999474,
+      "reservedOutputTokens": 256,
+      "eventTypes": [
+        "started",
+        "text-delta",
+        "completed"
+      ],
+      "result": {
+        "executionId": "a14bd958-8f5f-4da4-9310-9360df21abd4",
+        "status": "success",
+        "text": "READY",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 19,
+          "outputTokens": 2,
+          "totalTokens": 21,
+          "cachedInputTokens": 18
+        },
+        "timings": {
+          "requestPreparationMs": 0.20858899999996083,
+          "totalMs": 86.02964099999997,
+          "firstVisibleMs": 47.78699400000005,
+          "completionMs": 85.93949299999997,
+          "provider": {
+            "inputProcessingMs": 41.363,
+            "outputGenerationMs": 37.592,
+            "outputTokensPerSecond": 26.60140455416046
+          }
+        }
+      }
+    },
+    {
+      "id": "native-calls",
+      "preparedInputTokens": 195,
+      "preflightMs": 2.3899089999999887,
+      "reservedOutputTokens": 256,
+      "eventTypes": [
+        "started",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "heartbeat",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call-delta",
+        "tool-call",
+        "tool-call",
+        "completed"
+      ],
+      "result": {
+        "executionId": "a425991b-57fe-4f04-91a8-fc72d4a79ac3",
+        "status": "success",
+        "text": "",
+        "toolCalls": [
+          {
+            "id": "Tw3WEFrRcRwjhDKFQ3GCNyIgsOJv3UDq",
+            "name": "inspect",
+            "arguments": {
+              "key": "A"
+            }
+          },
+          {
+            "id": "sxAWfa2FbgIdhrZpAJUK09N7Fu5qIFGy",
+            "name": "inspect",
+            "arguments": {
+              "key": "B"
+            }
+          }
+        ],
+        "finishReason": "tool_calls",
+        "usage": {
+          "inputTokens": 195,
+          "outputTokens": 38,
+          "totalTokens": 233,
+          "cachedInputTokens": 1
+        },
+        "timings": {
+          "requestPreparationMs": 0.2278239999999414,
+          "totalMs": 1676.656307,
+          "firstToolCallMs": 658.5879540000001,
+          "completionMs": 1676.605633,
+          "provider": {
+            "inputProcessingMs": 415.934,
+            "outputGenerationMs": 1256.878,
+            "outputTokensPerSecond": 29.438020237445482
+          }
+        }
+      }
+    },
+    {
+      "id": "receipt-continuation",
+      "preparedInputTokens": 287,
+      "preflightMs": 2.586443999999574,
+      "reservedOutputTokens": 256,
+      "eventTypes": [
+        "started",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "text-delta",
+        "heartbeat",
+        "text-delta",
+        "text-delta",
+        "completed"
+      ],
+      "result": {
+        "executionId": "7847d403-958e-4d2b-b453-56fa536f82c1",
+        "status": "success",
+        "text": "The inspection for key A was successful, returning the value \"fixture\", while the inspection for key B resulted in a controlled denial.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 287,
+          "outputTokens": 27,
+          "totalTokens": 314,
+          "cachedInputTokens": 191
+        },
+        "timings": {
+          "requestPreparationMs": 0.3706790000001092,
+          "totalMs": 1073.1412719999998,
+          "firstVisibleMs": 184.6406509999997,
+          "completionMs": 1072.9508379999997,
+          "provider": {
+            "inputProcessingMs": 182.337,
+            "outputGenerationMs": 888.114,
+            "outputTokensPerSecond": 29.275520935375415
+          }
+        }
+      }
+    }
+  ],
+  "helperProbe": {
+    "preparedInputTokens": 17,
+    "source": "server apply-template/tokenize"
+  }
+}

@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /tmp/bml-provider-compat
+
+ ✓ src/benchmark/arcanaiCardBridge.test.ts (6 tests) 5ms
+ ✓ src/benchmark/arcanaiExecution.test.ts (3 tests) 10ms
+ ✓ src/benchmark/externalRuntimeClient.test.ts (10 tests) 192ms
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  17:41:14
+   Duration  1.02s (transform 275ms, setup 0ms, collect 675ms, tests 208ms, environment 0ms, prepare 202ms)
+

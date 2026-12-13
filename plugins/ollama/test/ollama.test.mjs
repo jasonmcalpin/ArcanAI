@@ -139,11 +139,11 @@ test("native Ollama continuation preserves assistant tool_calls and named tool r
   assert.equal(result.status, "success");
   assert.deepEqual(sent.messages[1], {
     role: "assistant", content: "I'll inspect it.",
-    tool_calls: [{ function: { name: "workspace.read_text",
+    tool_calls: [{ id: "call-1", function: { name: "workspace.read_text",
       arguments: { path: "relay-status.txt" } } }]
   });
   assert.deepEqual(sent.messages[2], {
-    role: "tool", tool_name: "workspace.read_text",
+    role: "tool", tool_name: "workspace.read_text", tool_call_id: "call-1",
     content: '{"ok":true,"value":{"text":"healthy"}}'
   });
 });
@@ -161,4 +161,14 @@ test("non-assistant tool call history is rejected", async () => {
   ] });
   assert.equal(result.status, "error");
   assert.match(result.error.message, /toolCalls must be nonempty structured assistant tool calls/);
+});
+
+test('Ollama preserves provider IDs and generates collision-free fallback IDs across histories',async()=>{
+ const runtime=createArcanAI('off');let sent;
+ runtime.register({id:'mini',plugin:ollamaPlugin({endpoint:'http://localhost:11434',fetch:async(_,init)=>{
+ sent=JSON.parse(init.body);return responseLines({message:{tool_calls:[{id:'native',function:{name:'read',arguments:{}}},{function:{name:'read',arguments:{}}}]},done:true});
+ }})});
+ const r=await runtime.generate({card,messages:[{role:'assistant',content:'',toolCalls:[{id:'ollama-call-1',name:'read',arguments:{}}]},{role:'tool',toolCallId:'ollama-call-1',toolName:'read',content:'receipt'}]});
+ assert.equal(r.status,'success');assert.deepEqual(r.toolCalls.map(c=>c.id),['native','ollama-call-2']);
+ assert.equal(sent.messages[1].tool_call_id,'ollama-call-1');
 });

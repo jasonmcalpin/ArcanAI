@@ -38,7 +38,7 @@ The code implements v1.0 cards, explicit named registration, a common async even
 
 The following decisions remain open at the implementation-contract level:
 
-1. Move beyond implemented adapter-declared capability requirements to observed model-specific BML qualification and provider feature-level compatibility evidence.
+1. Consume effective execution capabilities alongside independently owned BML qualifications in authorized hosts. Scoped execution evidence and conformance reporting now exist; application selection remains outside ArcanAI.
 2. The implemented host token/capture ceilings require broader provider-budget conformance; comprehensive sanitization of arbitrary provider errors and plugin logs is still outstanding.
 3. Cross-provider initialization/concurrency/stop/dispose protocol and safe failure recovery without assuming in-process plugins are isolated.
 4. Semver/release contracts, historical BML card migration, and real provider/model/device parity.

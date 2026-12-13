@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1",
+  "suiteRevision": "provider-conformance-v1",
+  "plugin": "@arcanai/plugin-transformersjs",
+  "model": "fixture-model",
+  "evidenceLevel": "deterministic-contract",
+  "environment": {
+    "node": "v22.22.2",
+    "protocol": "transformers",
+    "providerVersion": "controlled-protocol-fixtures",
+    "pluginVersion": "0.0.0",
+    "provenanceRevision": "source-sha256-v1",
+    "candidateSourceSha256": "414264148e0d76f0d702d26e9a54b18976efb75d1e3b077092a4905a00d27dcf",
+    "dependencyLockSha256": "1cef30186ffab1c8b6063e98101ab8375b3d00ecd3cbbdf7b3b8dd8ecc1c5266"
+  },
+  "checks": [
+    {
+      "id": "context-allocation",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "unavailable",
+        "eventTypes": [
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "output-allocation",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "unavailable",
+        "eventTypes": [
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "unsupported-requirement",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "unavailable",
+        "eventTypes": [
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "malformed-id",
+      "capability": "toolCalls",
+      "status": "unsupported"
+    },
+    {
+      "id": "text",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "UNKNOWN",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "stream-parity",
+      "capability": "streaming",
+      "status": "unsupported"
+    },
+    {
+      "id": "reasoning",
+      "capability": "reasoning",
+      "status": "unsupported"
+    },
+    {
+      "id": "reasoning-only",
+      "capability": "reasoning",
+      "status": "unsupported"
+    },
+    {
+      "id": "reasoning-private",
+      "capability": "reasoning",
+      "status": "unsupported"
+    },
+    {
+      "id": "usage",
+      "capability": "usage",
+      "status": "passed",
+      "observations": {
+        "status": "success",
+        "finishReason": "UNKNOWN",
+        "eventTypes": [
+          "started",
+          "text-delta",
+          "completed"
+        ],
+        "usage": {
+          "outputTokens": 7
+        },
+        "timingFields": [
+          "completionMs",
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "single-call",
+      "capability": "toolCalls",
+      "status": "unsupported"
+    },
+    {
+      "id": "batch",
+      "capability": "toolCallBatches",
+      "status": "unsupported"
+    },
+    {
+      "id": "visible-call",
+      "capability": "toolCalls",
+      "status": "unsupported"
+    },
+    {
+      "id": "fragmented-call",
+      "capability": "toolCalls",
+      "status": "unsupported"
+    },
+    {
+      "id": "duplicate-call",
+      "capability": "toolCalls",
+      "status": "unsupported"
+    },
+    {
+      "id": "invalid-arguments",
+      "capability": "toolCalls",
+      "status": "unsupported"
+    },
+    {
+      "id": "continuation",
+      "capability": "toolContinuation",
+      "status": "not-evaluated",
+      "detail": "No applicable controlled fixture or integration support unknown"
+    },
+    {
+      "id": "orphan-receipt",
+      "capability": "toolContinuation",
+      "status": "not-evaluated",
+      "detail": "No applicable controlled fixture or integration support unknown"
+    },
+    {
+      "id": "empty",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "malformed",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "disconnect",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "http-400",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "http-401",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "http-403",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "http-404",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "http-429",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "http-500",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "http-507",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "transport",
+      "capability": "text",
+      "status": "not-applicable",
+      "detail": "Embedded runtime port has no HTTP response framing or status codes"
+    },
+    {
+      "id": "pre-cancel",
+      "capability": "cancellation",
+      "status": "passed",
+      "observations": {
+        "status": "cancelled",
+        "eventTypes": [
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "stream-cancel",
+      "capability": "streaming",
+      "status": "unsupported"
+    },
+    {
+      "id": "idle-timeout",
+      "capability": "cancellation",
+      "status": "passed",
+      "observations": {
+        "status": "timeout",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "total-timeout",
+      "capability": "cancellation",
+      "status": "passed",
+      "observations": {
+        "status": "timeout",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "text-limit",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "firstVisibleMs",
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "call-limit",
+      "capability": "toolCallBatches",
+      "status": "unsupported"
+    },
+    {
+      "id": "unknown-option",
+      "capability": "text",
+      "status": "passed",
+      "observations": {
+        "status": "error",
+        "eventTypes": [
+          "started",
+          "failed"
+        ],
+        "timingFields": [
+          "requestPreparationMs",
+          "totalMs"
+        ]
+      }
+    },
+    {
+      "id": "json-mode",
+      "capability": "jsonMode",
+      "status": "unsupported"
+    },
+    {
+      "id": "json-schema",
+      "capability": "jsonSchema",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-image",
+      "capability": "image",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-imageOutput",
+      "capability": "imageOutput",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-embeddings",
+      "capability": "embeddings",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-tokenCounting",
+      "capability": "tokenCounting",
+      "status": "not-evaluated",
+      "detail": "No applicable controlled fixture or integration support unknown"
+    },
+    {
+      "id": "optional-runtimeInspection",
+      "capability": "runtimeInspection",
+      "status": "unsupported"
+    },
+    {
+      "id": "optional-loading",
+      "capability": "loading",
+      "status": "not-evaluated",
+      "detail": "No applicable controlled fixture or integration support unknown"
+    },
+    {
+      "id": "optional-unloading",
+      "capability": "unloading",
+      "status": "not-evaluated",
+      "detail": "No applicable controlled fixture or integration support unknown"
+    },
+    {
+      "id": "optional-readiness",
+      "capability": "readiness",
+      "status": "unsupported"
+    }
+  ]
+}

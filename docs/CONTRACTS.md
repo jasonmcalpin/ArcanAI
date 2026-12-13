@@ -77,7 +77,7 @@ Requested, resolved and *provider-confirmed* options must remain distinguishable
 
 ### Actual implementation versus deferred host policy
 
-Current core merges **instance defaults → card → request** for supported common options and JSON `providerOptions`; plugin defaults are provider-owned rather than a global core merge layer. `GenerateRequest` does not yet expose a fully enforced, non-overridable host ceiling contract. Provider adapters validate recognized protocol options, but forwarding an option is not proof that the provider honored it. Host policy, compatibility negotiation and feature declarations are future changes requiring tests and explicit API/version decisions.
+Current core merges **instance defaults → card → request** for supported common options and JSON `providerOptions`; plugin defaults are provider-owned rather than a global core merge layer. `PluginInstance.limits` supplies enforced host token/capture ceilings; request-local ceilings may only tighten them. Provider adapters validate recognized protocol options, but forwarding an option is not proof that the provider honored it. Read-only capability discovery and explicit requirements are implemented; see [the current discovery contract](PLUGIN-AUTHORING.md#feature-discovery-and-provenance). Provider-side enforcement still requires separate evidence.
 
 Node hosts use `readModelCards({ root, path })` from `arcanai/node/cards`; browser hosts supply card objects from their own asset-loading boundary. No global model directory is assumed.
 
@@ -111,7 +111,7 @@ This is a **semantic sketch**; the final interface should use one canonical exec
 
 An instance is registered explicitly and may have independently owned resources. Registration must not contact providers. `start` initializes optional resources; `stop` drains/cancels in-flight requests according to host policy and releases owned resources. Startup/stop idempotence, concurrency and error behavior must be verified. No package scanning, activation from card content, or installation.
 
-**Current TypeScript interface:** `ModelPlugin` has an `id` and at least one of `stream(request, context)` or `execute(request, context)`, with optional `start()`/`stop()`; `ArcanAI.register({ id, plugin, defaults? })` accepts it without a manifest or automatic lifecycle activation. The following manifest-rich sketch is a **future capability/compatibility proposal**, not a currently required plugin shape. Explicit lifecycle negotiation and portable capability declarations are unimplemented.
+**Current TypeScript interface:** `ModelPlugin` has an `id` and at least one of `stream(request, context)` or `execute(request, context)`, with optional `start()`/`stop()`; `ArcanAI.register({ id, plugin, defaults? })` accepts it without a manifest or automatic lifecycle activation. The following manifest-rich sketch is a **future capability/compatibility proposal**, not a currently required plugin shape. Optional finite descriptors and scoped capability evidence are implemented. Automatic lifecycle activation and a manifest-rich compatibility negotiation protocol remain deferred.
 
 ## Execution result and event semantics
 
@@ -236,3 +236,16 @@ appropriate controlled diagnostics. No credential-bearing headers are captured.
 Normalized usage, timing and stream completion metadata remain available without
 payload capture. Results and invocation inputs are independent snapshots of
 caller, provider and diagnostic observer objects.
+
+
+## Provider conformance (WP1)
+
+The implemented descriptor, scoped evidence, discovery, negotiation, provider error
+and public conformance contracts are documented in [PLUGIN-AUTHORING.md](PLUGIN-AUTHORING.md).
+The original four capability requirements retain adapter-level semantics. New
+conditional requirements distinguish model/runtime evidence from plugin support.
+Native HTTP histories use shared call/receipt association checks; no tool is
+authorized or executed by the SDK. Responses output-limit completion retains its
+provider reason and reported usage. Anthropic's default API version removes common
+temperature/top-p settings, so they fail before dispatch. Full opaque reasoning
+continuation is explicitly unsupported in the direct hosted adapters.

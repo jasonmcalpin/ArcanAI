@@ -1,0 +1,109 @@
+// Trusted protocol fixture bindings. Shared assertions and report semantics live in the public suite.
+import assert from 'node:assert/strict';
+import { openAICompatiblePlugin } from '../../plugins/openai-compatible/dist/index.js';
+import { openAIResponsesPlugin } from '../../plugins/openai/dist/index.js';
+import { anthropicMessagesPlugin } from '../../plugins/anthropic/dist/index.js';
+import { ollamaPlugin } from '../../plugins/ollama/dist/index.js';
+import { transformersJsPlugin } from '../../plugins/transformersjs/dist/index.js';
+
+const encode = new TextEncoder();
+const sse=packets=>packets.map(x=>'data: '+(typeof x==='string'?x:JSON.stringify(x))+'\n\n');
+function exchanges(protocol,scenario,recover) {
+ const id=recover?'text':scenario.id;
+ const calls=['single-call','fragmented-call','visible-call','batch','duplicate-call','invalid-arguments','malformed-id','call-limit'].includes(id)
+  ? Array.from({length:['batch','duplicate-call','call-limit'].includes(id)?2:1},(_,i)=>({id:id==='duplicate-call'?'duplicate':id==='malformed-id'?'bad\nid':`call-${i}`,name:'inspect',args:id==='invalid-arguments'?'invalid-json':JSON.stringify({key:String.fromCharCode(65+i)})})):[];
+ let text=id==='disconnect'||id==='stream-cancel'?'partial':scenario.text??'';
+ if(recover)text='hello world';
+ if(id==='text-limit')text='exceeds the bound';
+ const reasoning=id.startsWith('reasoning')?'reported reasoning':undefined;
+ const usage={input_tokens:9,output_tokens:7};
+ if(protocol==='compatible')return sse([
+ ...(reasoning?[{choices:[{delta:{reasoning_content:reasoning}}]}]:[]),
+ ...(text?[{choices:[{delta:{content:text}}]}]:[]),
+ ...calls.flatMap((c,index)=>[{choices:[{delta:{tool_calls:[{index,id:c.id,function:{name:c.name,arguments:c.args.slice(0,5)}}]}}]},
+ {choices:[{delta:{tool_calls:[{index,function:{arguments:c.args.slice(5)}}]}}]}]),
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{choices:[{delta:{},finish_reason:calls.length?'tool_calls':'stop'}],usage:{prompt_tokens:9,completion_tokens:7}},'[DONE]'])]);
+ if(protocol==='responses')return sse([
+ ...(reasoning?[{type:'response.reasoning_summary_text.delta',delta:reasoning}]:[]),
+ ...(text?[{type:'response.output_text.delta',delta:text}]:[]),
+ ...calls.flatMap((c,i)=>[{type:'response.output_item.added',item:{type:'function_call',id:'item-'+i,call_id:c.id,name:c.name}},
+ {type:'response.function_call_arguments.delta',item_id:'item-'+i,delta:c.args.slice(0,5)},
+ {type:'response.function_call_arguments.delta',item_id:'item-'+i,delta:c.args.slice(5)}]),
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{type:'response.completed',response:{status:'completed',usage}}])]);
+ if(protocol==='anthropic')return sse([
+ {type:'message_start',message:{usage:{input_tokens:9}}},
+ ...(reasoning?[{type:'content_block_delta',index:0,delta:{type:'thinking_delta',thinking:reasoning}}]:[]),
+ ...(text?[{type:'content_block_delta',index:0,delta:{type:'text_delta',text}}]:[]),
+ ...calls.flatMap((c,i)=>[{type:'content_block_start',index:i+1,content_block:{type:'tool_use',id:c.id,name:c.name,input:{}}},
+ {type:'content_block_delta',index:i+1,delta:{type:'input_json_delta',partial_json:c.args.slice(0,5)}},
+ {type:'content_block_delta',index:i+1,delta:{type:'input_json_delta',partial_json:c.args.slice(5)}}]),
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{type:'message_delta',delta:{stop_reason:calls.length?'tool_use':'end_turn'},usage:{output_tokens:7}},{type:'message_stop'}])]);
+ return [
+ ...(text||reasoning||calls.length?[{message:{content:text,...(reasoning?{thinking:reasoning}:{}),...(calls.length?{tool_calls:calls.map(c=>({id:c.id,function:{name:c.name,arguments:id==='invalid-arguments'?'invalid':JSON.parse(c.args)}}))}:{})},done:false}]:[]),
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{done:true,done_reason:calls.length?'tool_calls':'stop',prompt_eval_count:9,eval_count:7}])
+ ].map(x=>JSON.stringify(x)+'\n');
+}
+const factories={compatible:openAICompatiblePlugin,responses:openAIResponsesPlugin,anthropic:anthropicMessagesPlugin,ollama:ollamaPlugin};
+const configs={compatible:{baseUrl:'http://127.0.0.1:9/v1/'},responses:{apiKey:'fixture-secret'},anthropic:{apiKey:'fixture-secret'},ollama:{endpoint:'http://127.0.0.1:9/'}};
+const plugins={compatible:'@arcanai/plugin-openai-compatible',responses:'@arcanai/plugin-openai',anthropic:'@arcanai/plugin-anthropic',ollama:'@arcanai/plugin-ollama',transformers:'@arcanai/plugin-transformersjs'};
+export function fixtureHarness(protocol) {
+ return {plugin:plugins[protocol],model:'fixture-model',environment:{node:process.version,protocol,providerVersion:'controlled-protocol-fixtures',pluginVersion:'0.0.0'},evidenceLevel:'deterministic-contract',
+ async bind(scenario) {
+  let dispatches=0,cancelled=0;
+  const streams=[];
+  const options={};
+  if(scenario.id==='json-mode')Object.assign(options,protocol==='responses'?{text:{format:{type:'json_object'}}}:protocol==='ollama'?{format:'json'}:{response_format:{type:'json_object'}});
+  if(scenario.id==='json-schema')Object.assign(options,protocol==='responses'?{text:{format:{type:'json_schema',name:'result',schema:{type:'object'}}}}:protocol==='ollama'?{format:{type:'object'}}:{response_format:{type:'json_schema',json_schema:{name:'result',schema:{type:'object'}}}});
+  if(protocol==='transformers') {
+   let active=false,unblock;
+   const plugin=transformersJsPlugin({runtime:{async generate(messages,{streamer}){
+    active=true;dispatches++;
+    try {if(scenario.id==='unknown-option')throw Error('unexpected dispatch');
+    if(scenario.id==='idle-timeout'||scenario.id==='total-timeout') {
+      if(dispatches===1)await new Promise(resolve=>{unblock=resolve;});
+    }
+    const text=scenario.id==='text-limit'&&dispatches===1?'too long':scenario.text??'hello world';
+    streamer.onText(text);for(let n=0;n<7;n++)streamer.onToken();
+    } finally {active=false;}
+   }},createStreamer:c=>c,stoppingCriteria:{reset(){},interrupt(){cancelled++;unblock?.();}}});
+   return {instance:{id:'fixture',plugin},providerOptions:options,
+     ...(['empty','malformed','disconnect','transport'].includes(scenario.id)||scenario.id.startsWith('http-')?{notApplicable:'Embedded runtime port has no HTTP response framing or status codes'}:{}),
+     settle:()=>new Promise(resolve=>setImmediate(resolve)),async verify(){
+     // Timeout is bounded best effort; wait for the deliberately delayed runtime to drain.
+     if(active)await new Promise(resolve=>setTimeout(resolve,50));assert.equal(active,false);
+     if(scenario.dispatch===false)assert.equal(dispatches,0);
+   }};
+  }
+  const transport=async(_url,init)=>{
+   dispatches++;
+   const body=JSON.parse(init.body);assert.equal(body.model,'fixture-model');assert.equal(body.stream,true);
+   const serialized=JSON.stringify(body);
+   if(scenario.id==='continuation') {
+    assert.match(serialized,/earlier-a/);assert.match(serialized,/earlier-b/);assert.match(serialized,/successful receipt/);assert.match(serialized,/denied receipt/);
+   }
+   if(scenario.id==='json-mode'||scenario.id==='json-schema') {
+    if(protocol==='ollama')assert.deepEqual(body.format,options.format);
+    else if(protocol==='responses')assert.deepEqual(body.text,options.text);
+    else assert.deepEqual(body.response_format,options.response_format);
+   }
+   if(scenario.id.startsWith('http-'))return new Response(null,{status:Number(scenario.id.slice(5))});
+   if(scenario.id==='transport')throw Error('controlled transport failure');
+   if(scenario.id==='empty')return new Response('');
+   if(scenario.id==='malformed')return new Response(protocol==='ollama'?'not-json\n':'data: not-json\n\n');
+   let pending=scenario.recover&&dispatches>1?exchanges(protocol,scenario,true):exchanges(protocol,scenario,false);
+   const hung=dispatches===1&&['stream-cancel','idle-timeout','total-timeout'].includes(scenario.id);
+   if(hung&&scenario.id!=='stream-cancel')pending=[];
+   const stream=new ReadableStream({
+    start(c){for(const chunk of pending)c.enqueue(encode.encode(chunk));if(!hung)c.close();
+      if(hung)init.signal.addEventListener('abort',()=>{try{c.error(new Error('aborted'));}catch{}},{once:true});
+    },cancel(){cancelled++;}
+   });streams.push(stream);return new Response(stream);
+  };
+  return {instance:{id:'fixture',plugin:factories[protocol]({...configs[protocol],fetch:transport})},providerOptions:options,settle:()=>new Promise(resolve=>setImmediate(resolve)),verify(){
+   if(scenario.dispatch===false)assert.equal(dispatches,0,'Unexpected provider dispatch');
+   if(scenario.id==='stream-cancel')assert.ok(streams.every(s=>!s.locked),'Streaming reader lock was not released');
+  }};
+ }
+ };
+}
+export const fixtureProtocols=Object.freeze(Object.keys(plugins));

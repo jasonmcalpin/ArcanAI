@@ -1,3 +1,8 @@
+import { sanitizeProviderError } from "../../../dist/src/errors.js";
+import supportedOptions from "./options.json" with { type: "json" };
+import descriptorData from "./descriptor.json" with { type: "json" };
+import { validatePluginDescriptor } from "../../../dist/src/capabilities.js";
+import { validateToolHistory } from "../../../dist/src/tool-history.js";
 import type { JsonRecord, ModelPlugin, PluginExecutionRequest, PluginStreamEvent } from "arcanai";
 
 export interface OllamaPluginConfig {
@@ -19,6 +24,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function makeBody(request: PluginExecutionRequest): Record<string, unknown> {
+  validateToolHistory(request.messages);
   const options: JsonRecord = {};
   const root: Record<string, unknown> = {};
   const reserved = new Set(["model", "messages", "stream", "options"]);
@@ -27,7 +33,8 @@ function makeBody(request: PluginExecutionRequest): Record<string, unknown> {
   for (const [key, value] of Object.entries(request.providerOptions)) {
     if (reserved.has(key)) throw new OllamaPluginError("INVALID_OPTIONS", `providerOptions.${key} is reserved`);
     if (topLevel.has(key)) root[key] = value;
-    else options[key] = value;
+    else if (supportedOptions.names.includes(key)) options[key] = value;
+    else throw new OllamaPluginError("UNSUPPORTED_OPTION", `Unsupported Ollama option: ${key}`);
   }
   const mappings: Array<[keyof typeof request.options, string]> = [
     ["temperature", "temperature"], ["topP", "top_p"], ["maxTokens", "num_predict"]
@@ -63,9 +70,10 @@ function makeBody(request: PluginExecutionRequest): Record<string, unknown> {
       role: message.role,
       content,
       ...(message.toolCalls?.length ? { tool_calls: message.toolCalls.map(call => ({
-        function: { name: call.name, arguments: call.arguments }
+        id:call.id, function: { name: call.name, arguments: call.arguments }
       })) } : {}),
-      ...(message.toolName ? { tool_name: message.toolName } : {})
+      ...(message.toolName ? { tool_name: message.toolName } : {}),
+      ...(message.toolCallId ? { tool_call_id: message.toolCallId } : {})
     };
   });
   return { model: request.model, messages, stream: true, ...root, options };
@@ -98,6 +106,7 @@ async function* lines(body: ReadableStream<Uint8Array>): AsyncIterable<string> {
       }
     }
   } finally {
+    await reader.cancel().catch(() => {});
     reader.releaseLock();
   }
 }
@@ -125,7 +134,7 @@ function toolCalls(value: unknown, nextId: () => string): PluginStreamEvent[] {
     const args = item.function.arguments as JsonRecord;
     return {
       type: "tool-call" as const,
-      toolCall: { id: nextId(), name: item.function.name, arguments: args }
+      toolCall: { id: typeof item.id === "string" ? item.id : nextId(), name: item.function.name, arguments: args }
     };
   });
 }
@@ -144,7 +153,9 @@ export function ollamaPlugin(config: OllamaPluginConfig): ModelPlugin {
 
   return {
     id: "@arcanai/plugin-ollama",
+    descriptor: validatePluginDescriptor(descriptorData),
     async *stream(request, context): AsyncIterable<PluginStreamEvent> {
+      try {
       const body = makeBody(request);
       context.log("debug", "request prepared", { model: request.model, operation: "chat" });
       const response = await client(path, {
@@ -160,6 +171,8 @@ export function ollamaPlugin(config: OllamaPluginConfig): ModelPlugin {
       if (!response.body) throw new OllamaPluginError("INVALID_RESPONSE", "Ollama returned no response body");
 
       let id = 0;
+      const used=new Set(request.messages.flatMap(m=>(m.toolCalls??[]).map(c=>c.id)));
+      const nextId=()=>{let candidate;do{candidate=`ollama-call-${++id}`;}while(used.has(candidate));used.add(candidate);return candidate;};
       let completed = false;
       for await (const line of lines(response.body)) {
         if (context.signal.aborted) return;
@@ -170,13 +183,16 @@ export function ollamaPlugin(config: OllamaPluginConfig): ModelPlugin {
         if (isRecord(message)) {
           if (typeof message.content === "string" && message.content) yield { type: "text-delta", text: message.content };
           if (typeof message.thinking === "string" && message.thinking) yield { type: "reasoning-delta", text: message.thinking };
-          for (const call of toolCalls(message.tool_calls, () => `ollama-call-${++id}`)) yield call;
+          if(Array.isArray(message.tool_calls))for(const item of message.tool_calls)
+            if(isRecord(item)&&typeof item.id==="string")used.add(item.id);
+          for (const call of toolCalls(message.tool_calls, nextId)) yield call;
         }
         if (packet.done === true) {
           completed = true;
           const usage = {
             inputTokens: tokenCount(packet.prompt_eval_count),
-            outputTokens: tokenCount(packet.eval_count)
+            outputTokens: tokenCount(packet.eval_count),
+            ...(tokenCount(packet.prompt_eval_cached_count)===undefined?{}:{cachedInputTokens:tokenCount(packet.prompt_eval_cached_count)})
           };
           const providerMetadata: JsonRecord = {};
           for (const key of ["total_duration", "load_duration", "prompt_eval_duration", "eval_duration"]) {
@@ -188,12 +204,17 @@ export function ollamaPlugin(config: OllamaPluginConfig): ModelPlugin {
             type: "completed",
             finishReason: typeof packet.done_reason === "string" ? packet.done_reason : undefined,
             usage,
-            providerMetadata
+            providerMetadata,
+            timings: {
+              ...(tokenCount(packet.prompt_eval_duration)===undefined?{}:{inputProcessingMs:(packet.prompt_eval_duration as number)/1e6}),
+              ...(tokenCount(packet.eval_duration)===undefined?{}:{outputGenerationMs:(packet.eval_duration as number)/1e6})
+            }
           };
           break;
         }
       }
       if (!completed) throw new OllamaPluginError("STREAM_INCOMPLETE", "Ollama closed its stream without a done event");
+      } catch(error) { throw sanitizeProviderError(error,Object.values(config.headers??{})); }
     }
   };
 }

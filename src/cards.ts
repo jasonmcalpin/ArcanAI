@@ -1,3 +1,4 @@
+import { validateCapabilityEvidence } from "./capabilities.js";
 import type { ExecutionCard, GenerationOptions, JsonRecord, JsonValue } from "./types.js";
 
 export class CardValidationError extends Error {
@@ -79,6 +80,7 @@ export function parseModelCard(input: unknown): ExecutionCard {
       model,
       options: validateOptions(spec.options, "card.execution.options"),
       providerOptions: validateProviderOptions(spec.providerOptions, "card.execution.providerOptions"),
+      ...(spec.capabilities === undefined ? {} : { capabilities: validateCapabilityEvidence(spec.capabilities, model, "model") }),
       ...(spec.runtime === undefined ? {} : { runtime: validateProviderOptions(spec.runtime, "card.execution.runtime") }),
       ...(spec.profile === undefined ? {} : { profile: validateProviderOptions(spec.profile, "card.execution.profile") })
     }

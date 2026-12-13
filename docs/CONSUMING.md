@@ -119,3 +119,13 @@ The plugin defaults to the provider's currently documented Messages API
 version `2026-10-21`. Real API authorization, pricing/model availability,
 capability scope and streaming acceptance are operator-owned, not CI proofs.
 Claude consumer subscriptions do not provide API credentials.
+
+
+## Provider discovery and conformance
+
+Use `runtime.capabilities(card)` without loading/probing a model, and import the
+shared `runPluginConformance` runner from `arcanai/conformance` for plugin contract
+testing. Optional execution-card model claims and instance runtime observations do
+not establish BML qualification. Legacy capability flags remain compatible; see
+[PLUGIN-AUTHORING.md](PLUGIN-AUTHORING.md) for effective support, exact context
+accounting, known provider combinations and report reproduction.

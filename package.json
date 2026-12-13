@@ -8,9 +8,10 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && npm run build --workspace=@arcanai/plugin-ollama && npm run build --workspace=@arcanai/plugin-transformersjs && npm run build --workspace=@arcanai/plugin-openai-compatible && npm run build --workspace=@arcanai/plugin-openai && npm run build --workspace=@arcanai/plugin-anthropic",
-    "test": "npm run build && node --test dist/test/*.test.js plugins/ollama/test/*.test.mjs plugins/openai-compatible/test/*.test.mjs plugins/openai/test/*.test.mjs plugins/anthropic/test/*.test.mjs plugins/transformersjs/test/*.test.mjs test/consumer-import.test.mjs",
+    "test": "npm run build && node --test dist/test/*.test.js plugins/ollama/test/*.test.mjs plugins/openai-compatible/test/*.test.mjs plugins/openai/test/*.test.mjs plugins/anthropic/test/*.test.mjs plugins/transformersjs/test/*.test.mjs test/consumer-import.test.mjs test/provider-errors.test.mjs test/provider-conformance.test.mjs test/live-evidence.test.mjs",
     "prepare": "npm run build",
-    "smoke:node:transformers": "npm run build && node scripts/smoke-headless-transformers.mjs"
+    "smoke:node:transformers": "npm run build && node scripts/smoke-headless-transformers.mjs",
+    "conformance": "npm run build && node scripts/provider-conformance.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -48,6 +49,10 @@
     "./plugins/anthropic": {
       "types": "./plugins/anthropic/dist/index.d.ts",
       "default": "./plugins/anthropic/dist/index.js"
+    },
+    "./conformance": {
+      "types": "./dist/src/conformance/index.d.ts",
+      "default": "./dist/src/conformance/index.js"
     }
   },
   "types": "./dist/src/index.d.ts",

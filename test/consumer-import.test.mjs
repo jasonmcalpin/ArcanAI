@@ -44,3 +44,13 @@ test("all provider subpath exports load from the public npm-style package bounda
     "local-api", "openai", "anthropic"
   ]);
 });
+
+
+test("public conformance subpath and working plugin example run without internal imports", async () => {
+  const { runPluginConformance }=await import('arcanai/conformance');
+  const { referencePlugin }=await import('../examples/plugins/reference-plugin.mjs');
+  assert.equal(typeof runPluginConformance,'function');
+  const engine=createArcanAI('off');const plugin=referencePlugin();engine.register({id:'example',plugin});
+  const result=await engine.generate({card:{schemaVersion:'1.0',id:'example',execution:{plugin:plugin.id,instance:'example',model:'fixture'}},messages:[]});
+  assert.equal(result.text,'hello world');
+});
