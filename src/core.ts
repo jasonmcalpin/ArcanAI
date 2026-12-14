@@ -76,7 +76,12 @@ export class ArcanAI {
     const startedAt = performance.now();
     let evidence: ExecutionEvidence | undefined;
     let structured: StructuredOutputValidator | undefined;
-    const finish=(r:GenerateResult):GenerateResult=>structured?{...r,structuredOutput:structuredOutputResult(structured,r)}:r;
+    const finish=(r:GenerateResult):GenerateResult=>{
+      if(!structured)return r;
+      const start=performance.now(),output=structuredOutputResult(structured,r);
+      if(['valid','invalid-json','schema-mismatch'].includes(output.status))output.validationMs=performance.now()-start;
+      return {...r,structuredOutput:output,...(r.timings?{timings:{...r.timings,totalMs:performance.now()-startedAt}}:{})};
+    };
     const executionId = crypto.randomUUID();
     const card = parseModelCard(request.card);
     const timers = validateTimers(request.timers);

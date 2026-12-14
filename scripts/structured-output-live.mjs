@@ -8,7 +8,7 @@ import{execFileSync}from'node:child_process';
 const [url,model,file]=process.argv.slice(2);
 if(!url||!model||!file||!/^http:\/\/127\.0\.0\.1:\d+\/v1\/$/.test(url))throw Error('Usage: structured-output-live.mjs LOOPBACK_V1_URL MODEL NEW_REPORT.json');
 const sourceRevision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const observation=await inspectOpenAICompatibleRuntime({baseUrl:url},model,'llama-cpp');
+const observation=await inspectOpenAICompatibleRuntime({baseUrl:url},model,AbortSignal.timeout(30000),'llama-cpp');
 const a=createArcanAI('off');
 const declaration=scope=>({schemaVersion:'1',scope,source:scope==='model'?'model-declared':'provider-advertised',model,features:{jsonSchema:'supported',jsonMode:'supported'},reference:'Explicit opt-in conformance target; native capability advertised in selected llama.cpp server documentation. This is not a pre-existing verified outcome.'});
 a.register({id:'live',plugin:openAICompatiblePlugin({baseUrl:url}),limits:{maxTokens:128,maxOutputBytes:8192,maxReasoningBytes:32768},capabilityEvidence:[declaration('model'),declaration('runtime')]});

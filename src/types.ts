@@ -10,6 +10,8 @@ export interface StructuredOutputRequest {
   name?: string;
 }
 export interface StructuredOutputResult {
+  /** SDK-local JSON parsing and validation, separate from provider generation. */
+  validationMs?: number;
   schema?: JsonRecord;
   name?: string;
   revision: string;
