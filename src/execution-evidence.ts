@@ -5,6 +5,8 @@ import type {ExecutionLimits,ExecutionStatus,GenerateResult,GenerationUsage,Json
 /** Bounded capture shared by success, cancellation, provider error and host limits. */
 export class ExecutionEvidence {
   private readonly text: string[]=[];
+  private readonly refusals:string[]=[];
+  private outputStatus:GenerateResult["outputStatus"];
   private readonly reasoning: string[]=[];
   private readonly calls: ToolCall[]=[];
   private readonly ids=new Set<string>();
@@ -33,7 +35,7 @@ export class ExecutionEvidence {
     if(!part||typeof part!=='object')this.reject('INVALID_RESPONSE','Plugin event must be an object');
     if(part.type==='progress'&&part.message!==undefined&&typeof part.message!=='string')
       this.reject('INVALID_RESPONSE','Plugin progress messages must be strings');
-    if((part.type==='text-delta'||part.type==='reasoning-delta')&&typeof part.text!=='string')
+    if((part.type==='text-delta'||part.type==='reasoning-delta'||part.type==='refusal-delta')&&typeof part.text!=='string')
       this.reject('INVALID_RESPONSE','Plugin output deltas must contain strings');
     if(part.type==='text-delta') {
       if(!part.text)return;
@@ -41,6 +43,10 @@ export class ExecutionEvidence {
       const bytes=this.encoder.encode(part.text).byteLength;
       if(this.outputBytes+bytes>this.limits.maxOutputBytes!)this.reject('OUTPUT_LIMIT','Streamed text exceeds the host capture limit');
       this.outputBytes+=bytes;this.text.push(part.text);
+    } else if(part.type==='refusal-delta') {
+      const bytes=this.encoder.encode(part.text).byteLength;
+      if(this.outputBytes+bytes>this.limits.maxOutputBytes!)this.reject('OUTPUT_LIMIT','Refusal exceeds host capture limit');
+      this.outputBytes+=bytes;this.refusals.push(part.text);
     } else if(part.type==='reasoning-delta') {
       if(!part.text)return;
       this.firstReasoningMs??=this.elapsed();
@@ -76,6 +82,7 @@ export class ExecutionEvidence {
       if(typeof part.finishReason!=='string')this.reject('INVALID_RESPONSE','Provider termination reason must be a string');
       this.finishReason=part.finishReason;
     }
+    if(part.outputStatus!==undefined){if(!['complete','incomplete','refused'].includes(part.outputStatus))this.reject('INVALID_RESPONSE','Invalid normalized output status');this.outputStatus=part.outputStatus;}
     if(part.usage!==undefined) {
       if(!part.usage||typeof part.usage!=='object'||Array.isArray(part.usage))this.reject('INVALID_USAGE','Provider usage must be an object');
       const usage: GenerationUsage={};
@@ -110,6 +117,8 @@ export class ExecutionEvidence {
     const totalMs=this.elapsed();
     return structuredClone({executionId:this.executionId,status,
       ...(status==='success'||this.text.length?{text:this.text.join('')} : {}),
+      ...(this.refusals.length?{refusal:this.refusals.join('')} : {}),
+      ...(this.outputStatus?{outputStatus:this.outputStatus}:{}),
       ...(this.reasoning.length?{reasoning:this.reasoning.join('')} : {}),
       ...(this.calls.length?{toolCalls:this.calls}:{}),
       ...(this.finishReason===undefined?{}:{finishReason:this.finishReason}),

@@ -1,3 +1,4 @@
+import {validateStructuredOutput} from "./structured-output/index.js";
 import { validateCapabilityEvidence } from "./capabilities.js";
 import type { ExecutionCard, GenerationOptions, JsonRecord, JsonValue } from "./types.js";
 
@@ -64,20 +65,26 @@ export function validateProviderOptions(value: unknown, path = "providerOptions"
 
 export function parseModelCard(input: unknown): ExecutionCard {
   if (!object(input)) throw new CardValidationError("card must be an object");
-  if (input.schemaVersion !== "1.0") throw new CardValidationError("unsupported card schemaVersion");
+  if (input.schemaVersion !== "1.0" && input.schemaVersion !== "1.1") throw new CardValidationError("unsupported card schemaVersion");
   const id = string(input.id, "card.id");
   if (!object(input.execution)) throw new CardValidationError("card.execution must be an object");
   const spec = input.execution;
+  if(input.schemaVersion==='1.1'){
+    for(const k of Object.keys(input))if(!['schemaVersion','id','execution'].includes(k))throw new CardValidationError('Unknown 1.1 card field: '+k);
+    for(const k of Object.keys(spec))if(!['plugin','instance','model','options','providerOptions','runtime','profile','capabilities','structuredOutput'].includes(k))throw new CardValidationError('Unknown 1.1 execution field: '+k);
+  }
+  if(spec.structuredOutput!==undefined&&input.schemaVersion!=="1.1")throw new CardValidationError("structuredOutput defaults require card schemaVersion 1.1; older SDKs must reject this contract");
   const plugin = string(spec.plugin, "card.execution.plugin");
   const model = string(spec.model, "card.execution.model");
   const instance = spec.instance === undefined ? undefined : string(spec.instance, "card.execution.instance");
   return {
-    schemaVersion: "1.0",
+    schemaVersion: input.schemaVersion,
     id,
     execution: {
       plugin,
       ...(instance === undefined ? {} : { instance }),
       model,
+      ...(spec.structuredOutput===undefined?{}:{structuredOutput:validateStructuredOutput(spec.structuredOutput)}),
       options: validateOptions(spec.options, "card.execution.options"),
       providerOptions: validateProviderOptions(spec.providerOptions, "card.execution.providerOptions"),
       ...(spec.capabilities === undefined ? {} : { capabilities: validateCapabilityEvidence(spec.capabilities, model, "model") }),

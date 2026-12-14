@@ -17,19 +17,22 @@ function exchanges(protocol,scenario,recover) {
  if(id==='text-limit')text='exceeds the bound';
  const reasoning=id.startsWith('reasoning')?'reported reasoning':undefined;
  const usage={input_tokens:9,output_tokens:7};
+ const incomplete=scenario.outputStatus==='incomplete';
  if(protocol==='compatible')return sse([
  ...(reasoning?[{choices:[{delta:{reasoning_content:reasoning}}]}]:[]),
+ ...(scenario.refusal?[{choices:[{delta:{refusal:scenario.refusal}}]}]:[]),
  ...(text?[{choices:[{delta:{content:text}}]}]:[]),
  ...calls.flatMap((c,index)=>[{choices:[{delta:{tool_calls:[{index,id:c.id,function:{name:c.name,arguments:c.args.slice(0,5)}}]}}]},
  {choices:[{delta:{tool_calls:[{index,function:{arguments:c.args.slice(5)}}]}}]}]),
- ...(id==='disconnect'||id==='stream-cancel'?[]:[{choices:[{delta:{},finish_reason:calls.length?'tool_calls':'stop'}],usage:{prompt_tokens:9,completion_tokens:7}},'[DONE]'])]);
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{choices:[{delta:{},finish_reason:incomplete?'length':calls.length?'tool_calls':'stop'}],usage:{prompt_tokens:9,completion_tokens:7}},'[DONE]'])]);
  if(protocol==='responses')return sse([
  ...(reasoning?[{type:'response.reasoning_summary_text.delta',delta:reasoning}]:[]),
+ ...(scenario.refusal?[{type:'response.refusal.delta',delta:scenario.refusal}]:[]),
  ...(text?[{type:'response.output_text.delta',delta:text}]:[]),
  ...calls.flatMap((c,i)=>[{type:'response.output_item.added',item:{type:'function_call',id:'item-'+i,call_id:c.id,name:c.name}},
  {type:'response.function_call_arguments.delta',item_id:'item-'+i,delta:c.args.slice(0,5)},
  {type:'response.function_call_arguments.delta',item_id:'item-'+i,delta:c.args.slice(5)}]),
- ...(id==='disconnect'||id==='stream-cancel'?[]:[{type:'response.completed',response:{status:'completed',usage}}])]);
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{type:incomplete?'response.incomplete':'response.completed',response:{status:incomplete?'incomplete':'completed',...(incomplete?{incomplete_details:{reason:'max_output_tokens'}}:{}),usage}}])]);
  if(protocol==='anthropic')return sse([
  {type:'message_start',message:{usage:{input_tokens:9}}},
  ...(reasoning?[{type:'content_block_delta',index:0,delta:{type:'thinking_delta',thinking:reasoning}}]:[]),
@@ -37,10 +40,10 @@ function exchanges(protocol,scenario,recover) {
  ...calls.flatMap((c,i)=>[{type:'content_block_start',index:i+1,content_block:{type:'tool_use',id:c.id,name:c.name,input:{}}},
  {type:'content_block_delta',index:i+1,delta:{type:'input_json_delta',partial_json:c.args.slice(0,5)}},
  {type:'content_block_delta',index:i+1,delta:{type:'input_json_delta',partial_json:c.args.slice(5)}}]),
- ...(id==='disconnect'||id==='stream-cancel'?[]:[{type:'message_delta',delta:{stop_reason:calls.length?'tool_use':'end_turn'},usage:{output_tokens:7}},{type:'message_stop'}])]);
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{type:'message_delta',delta:{stop_reason:scenario.refusal?'refusal':incomplete?'max_tokens':calls.length?'tool_use':'end_turn'},usage:{output_tokens:7}},{type:'message_stop'}])]);
  return [
  ...(text||reasoning||calls.length?[{message:{content:text,...(reasoning?{thinking:reasoning}:{}),...(calls.length?{tool_calls:calls.map(c=>({id:c.id,function:{name:c.name,arguments:id==='invalid-arguments'?'invalid':JSON.parse(c.args)}}))}:{})},done:false}]:[]),
- ...(id==='disconnect'||id==='stream-cancel'?[]:[{done:true,done_reason:calls.length?'tool_calls':'stop',prompt_eval_count:9,eval_count:7}])
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{done:true,done_reason:incomplete?'length':'stop',prompt_eval_count:9,eval_count:7}])
  ].map(x=>JSON.stringify(x)+'\n');
 }
 const factories={compatible:openAICompatiblePlugin,responses:openAIResponsesPlugin,anthropic:anthropicMessagesPlugin,ollama:ollamaPlugin};
@@ -52,8 +55,6 @@ export function fixtureHarness(protocol) {
   let dispatches=0,cancelled=0;
   const streams=[];
   const options={};
-  if(scenario.id==='json-mode')Object.assign(options,protocol==='responses'?{text:{format:{type:'json_object'}}}:protocol==='ollama'?{format:'json'}:{response_format:{type:'json_object'}});
-  if(scenario.id==='json-schema')Object.assign(options,protocol==='responses'?{text:{format:{type:'json_schema',name:'result',schema:{type:'object'}}}}:protocol==='ollama'?{format:{type:'object'}}:{response_format:{type:'json_schema',json_schema:{name:'result',schema:{type:'object'}}}});
   if(protocol==='transformers') {
    let active=false,unblock;
    const plugin=transformersJsPlugin({runtime:{async generate(messages,{streamer}){
@@ -81,10 +82,13 @@ export function fixtureHarness(protocol) {
    if(scenario.id==='continuation') {
     assert.match(serialized,/earlier-a/);assert.match(serialized,/earlier-b/);assert.match(serialized,/successful receipt/);assert.match(serialized,/denied receipt/);
    }
-   if(scenario.id==='json-mode'||scenario.id==='json-schema') {
-    if(protocol==='ollama')assert.deepEqual(body.format,options.format);
-    else if(protocol==='responses')assert.deepEqual(body.text,options.text);
-    else assert.deepEqual(body.response_format,options.response_format);
+   if(scenario.structuredOutput){
+    const spec=scenario.structuredOutput;
+    const expected=spec.mode==='native-json'?{type:'json_object'}:{type:'json_schema',json_schema:{name:'result',strict:true,schema:spec.schema}};
+    if(protocol==='ollama')assert.deepEqual(body.format,spec.mode==='native-json'?'json':spec.schema);
+    else if(protocol==='responses')assert.deepEqual(body.text.format,spec.mode==='native-json'?{type:'json_object'}:{type:'json_schema',name:'result',strict:true,schema:spec.schema});
+    else if(protocol==='anthropic')assert.deepEqual(body.output_config,{format:{type:'json_schema',schema:spec.schema}});
+    else assert.deepEqual(body.response_format,expected);
    }
    if(scenario.id.startsWith('http-'))return new Response(null,{status:Number(scenario.id.slice(5))});
    if(scenario.id==='transport')throw Error('controlled transport failure');
@@ -99,7 +103,7 @@ export function fixtureHarness(protocol) {
     },cancel(){cancelled++;}
    });streams.push(stream);return new Response(stream);
   };
-  return {instance:{id:'fixture',plugin:factories[protocol]({...configs[protocol],fetch:transport})},providerOptions:options,settle:()=>new Promise(resolve=>setImmediate(resolve)),verify(){
+  return {...(protocol==='ollama'&&scenario.refusal?{notApplicable:'Ollama has no explicit refusal field in the tested protocol'}:{}),instance:{id:'fixture',capabilityEvidence:scenario.structuredOutput?['model','runtime'].map(scope=>({schemaVersion:'1',scope,source:scope==='model'?'model-declared':'runtime-observed',model:'fixture-model',features:{jsonMode:'supported',jsonSchema:'supported'}})):[],plugin:factories[protocol]({...configs[protocol],fetch:transport})},providerOptions:options,settle:()=>new Promise(resolve=>setImmediate(resolve)),verify(){
    if(scenario.dispatch===false)assert.equal(dispatches,0,'Unexpected provider dispatch');
    if(scenario.id==='stream-cancel')assert.ok(streams.every(s=>!s.locked),'Streaming reader lock was not released');
   }};

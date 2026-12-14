@@ -1,3 +1,4 @@
+import {rejectStructuredOutputConflict} from "arcanai";
 import { sanitizeProviderError } from "../../../dist/src/errors.js";
 import descriptorData from "./descriptor.json" with { type: "json" };
 import { validatePluginDescriptor } from "../../../dist/src/capabilities.js";
@@ -60,6 +61,7 @@ function inputOf(messages: Message[]): unknown[] {
   return items;
 }
 function requestBody(req: PluginExecutionRequest): Record<string, unknown> {
+  const structured=rejectStructuredOutputConflict(req,["text"]);
   const allowed = new Set(["tools", "tool_choice", "reasoning", "text", "parallel_tool_calls"]);
   const extra: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(req.providerOptions)) {
@@ -79,6 +81,7 @@ function requestBody(req: PluginExecutionRequest): Record<string, unknown> {
     ...(req.options.temperature === undefined ? {} : { temperature: req.options.temperature }),
     ...(req.options.topP === undefined ? {} : { top_p: req.options.topP }),
     ...extra,
+    ...(structured?.mode==='native-json'?{text:{format:{type:'json_object'}}}:structured?.mode==='native-schema'?{text:{format:{type:'json_schema',name:structured.name??'result',strict:true,schema:structured.schema}}}:{}),
   };
 }
 async function* dataLines(stream: ReadableStream<Uint8Array>) {
@@ -138,7 +141,7 @@ export function openAIResponsesPlugin(config: OpenAIPluginConfig): ModelPlugin {
         "OpenAI Responses returned HTTP " + res.status);
       if (!res.body) throw new OpenAIPluginError("INVALID_RESPONSE", "Responses returned no streaming body");
       const calls = new Map<string, PendingCall>();
-      let completed = false, finishReason = "stop";
+      let completed = false, finishReason = "stop", refusal="";
       const usage: GenerationUsage = {};
       let terminalStatus: string | undefined;
       for await (const raw of dataLines(res.body)) {
@@ -146,7 +149,8 @@ export function openAIResponsesPlugin(config: OpenAIPluginConfig): ModelPlugin {
         if (!raw || raw === "[DONE]") continue;
         const event = eventObject(raw);
         if (completed) throw new OpenAIPluginError("INVALID_RESPONSE", "Event follows terminal response");
-        if (event.type === "response.reasoning_summary_text.delta" && typeof event.delta === "string") {
+        if(event.type==="response.refusal.delta"&&typeof event.delta==="string"){refusal+=event.delta;yield {type:"refusal-delta",text:event.delta};}
+        else if (event.type === "response.reasoning_summary_text.delta" && typeof event.delta === "string") {
           yield { type: "reasoning-delta", text: event.delta };
         } else if (event.type === "response.output_text.delta" && typeof event.delta === "string") {
           yield { type: "text-delta", text: event.delta };
@@ -221,7 +225,7 @@ export function openAIResponsesPlugin(config: OpenAIPluginConfig): ModelPlugin {
           arguments: parsed as JsonRecord } };
       }
       if (calls.size && terminalStatus!=="incomplete") finishReason = "tool_calls";
-      yield { type: "completed", finishReason, usage, providerMetadata:{status:terminalStatus??"completed"} };
+      yield { type: "completed", finishReason, usage, outputStatus:refusal||finishReason==="content_filter"?"refused":terminalStatus==="incomplete"?"incomplete":"complete", providerMetadata:{status:terminalStatus??"completed"} };
       } catch(error) { throw sanitizeProviderError(error,[config.apiKey,...Object.values(config.headers??{})]); }
     }
   };

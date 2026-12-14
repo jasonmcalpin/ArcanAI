@@ -1,3 +1,5 @@
+import {validateMessagesSchema} from "./structured-output.js";
+import {rejectStructuredOutputConflict} from "arcanai";
 import { sanitizeProviderError } from "../../../dist/src/errors.js";
 import descriptorData from "./descriptor.json" with { type: "json" };
 import { validatePluginDescriptor } from "../../../dist/src/capabilities.js";
@@ -30,8 +32,11 @@ function textOf(message: Message): string {
   return message.content.map(part => part.type === "text" ? part.text : "").join("");
 }
 function requestBody(request: PluginExecutionRequest) {
+  const structured=rejectStructuredOutputConflict(request,["output_config"]);
+  if(structured?.mode==="native-json")throw new AnthropicPluginError("UNSUPPORTED_CAPABILITY","Messages supports schema output, not a portable native JSON mode");
+  if(structured?.mode==="native-schema")validateMessagesSchema(structured.schema!);
   validateToolHistory(request.messages);
-  const allowed = new Set(["tools", "tool_choice", "thinking", "stop_sequences"]);
+  const allowed = new Set(["tools", "tool_choice", "thinking", "output_config", "stop_sequences"]);
   const extra: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(request.providerOptions)) {
     if (!allowed.has(key)) throw new AnthropicPluginError("UNSUPPORTED_OPTION",
@@ -77,6 +82,7 @@ function requestBody(request: PluginExecutionRequest) {
     ...(request.options.temperature === undefined ? {} : { temperature: request.options.temperature }),
     ...(request.options.topP === undefined ? {} : { top_p: request.options.topP }),
     ...extra,
+    ...(structured?.mode==="native-schema"?{output_config:{format:{type:"json_schema",schema:structured.schema}}}:{}),
   };
 }
 async function* packets(stream: ReadableStream<Uint8Array>) {
@@ -206,7 +212,7 @@ export function anthropicMessagesPlugin(config: AnthropicPluginConfig): ModelPlu
           id: call.id, name: call.name, arguments: args as JsonRecord
         } };
       }
-      yield { type: "completed", finishReason: finish, usage };
+      yield { type: "completed", finishReason: finish, usage,...(finish==="refusal"?{outputStatus:"refused" as const}:finish==="max_tokens"||finish==="model_context_window_exceeded"?{outputStatus:"incomplete" as const}:finish==="end_turn"||finish==="tool_use"||finish==="stop_sequence"?{outputStatus:"complete" as const}:{}) };
       } catch(error) { throw sanitizeProviderError(error,[config.apiKey]); }
     }
   };
