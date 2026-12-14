@@ -4,14 +4,16 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on ArcanAI `adbcaaf` and BML `ba80c34`, plus the WP1 changes in this
-branch. These are implementation findings, not universal runtime qualifications.
+status is based on merged ArcanAI `1130b6e` and BML `ba80c34`, plus the reviewed
+implementation boundaries linked below. WP2 is implemented and locally verified
+in BML PR38, awaiting review and merge. These are implementation findings, not
+universal runtime qualifications.
 
 | Order | Work package | Owner | Status | Dependency |
 | --- | --- | --- | --- | --- |
-| 1 | Provider conformance and capability discovery | ArcanAI | Implemented and verified; final PR remains open | Existing provider/card contracts |
-| 2 | Model comparison and capability dashboard | BML | Next; implementation not started | Existing immutable catalog and identity contracts; WP1 metadata where useful |
-| 3 | Knowledge curation gauntlet | BML | Planned | Test inventory, generators and deterministic scorer contracts |
+| 1 | Provider conformance and capability discovery | ArcanAI | Merged and verified (PR27) | Existing provider/card contracts |
+| 2 | Model comparison and capability dashboard | BML | Implemented and verified; BML PR38 awaiting review | Existing immutable catalog and identity contracts; WP1 metadata where useful |
+| 3 | Knowledge curation gauntlet | BML | Next; not started | Test inventory, generators and deterministic scorer contracts |
 | 4 | Structured output interoperability | ArcanAI | Planned | WP1 capability provenance and conformance baseline |
 | 5 | Statistical reliability | BML | Planned | Versioned fixture populations and evidence identity |
 | 6 | Provider ecosystem expansion | ArcanAI | Planned | WP1 conformance; demonstrated consumer requirements |
@@ -47,8 +49,10 @@ separate and opt-in. No required credentials, paid calls, automatic retries or
 service/routing changes. No unrelated consumer upgrade.
 
 **PR/status:** [ArcanAI PR #27](https://github.com/jasonmcalpin/ArcanAI/pull/27)
-is the implementation review boundary and remains unmerged. Executed evidence is
-recorded in the engineering report. No BML dependency change is needed for compatibility verification.
+merged as `1130b6ea1a6306a88e022657c9477c7015a22718`. Its
+[post-merge CI run](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49178624551)
+passed. Executed contract evidence is recorded in the engineering report. No BML
+dependency change was needed for compatibility verification.
 
 **Limitations:** hosted live access, Mac CPU/WebGPU hardware acceptance, opaque
 reasoning continuation, canonical structured-output enforcement, automatic runtime
@@ -62,18 +66,52 @@ report for finer provider-specific limits.
 versioned capability catalog and declarative test inventory. A new dashboard must
 reuse these authorities rather than create a second evidence store.
 
-**Changes:** compare model/runtime/hardware, category/difficulty, budget/context,
-reasoning mode, latency/throughput/resources, provenance and historical/current
-contracts; expose unmeasured and partial evidence clearly. Review actual UI and
-catalog projections before deciding what needs a new component.
+**Delivered changes:** lazy read-only model comparison view in the existing BML
+application, using the authoritative catalog and schema. Search/filter by
+model/runtime configuration, quantization, protocol, hardware, responsibility,
+category/difficulty, budget/context/input target, reasoning mode, purpose and
+historical/current evidence. Compare up to four recorded observations with explicit
+incompatibility warnings and inspect qualifications, provenance, failures, partial
+results and source-native metrics. Import/export uses the same catalog format;
+imports are bounded and visibly unverified. Default evaluation and Test Builder
+remain available independently.
 
-**Acceptance:** an operator can inspect the evidence behind comparisons and filter
-incompatible conditions; no aggregate rank substitutes for responsibility evidence.
-**Verification:** deterministic projections, identity/filter tests, accessible UI
-flows and representative evidence fixtures. **Dependencies:** catalog schema and
-historical comparability. **PRs:** BML PR34–37 establish foundations; no WP2 PR.
-**Limitations/status:** not implemented by WP1; resource measurements are optional
-and cannot be invented for older runs.
+Catalog generator v9 adds only presentation projections of recorded measurements,
+source digests, completion/failures, immutable test metadata and recorded score
+scales. No new scores, qualification rules, evidence store, provider parser or
+runtime policy. All 230 profile identities and current qualifications, declarations,
+active scorers and 283 historical raw artifacts remain unchanged. No benchmark
+campaign rerun, inference request, ArcanAI dependency upgrade or service/routing
+change was required.
+
+**Acceptance and executed verification:** operators can inspect the evidence behind
+comparisons and filter incompatible conditions; no aggregate rank substitutes for
+responsibility evidence. Passed 69 Node tests, 199 Vitest tests, typecheck, build,
+test-definition/documentation freshness, exact catalog reproduction and preservation
+replay. Twenty-one production-browser checks passed in Chromium on the Mini,
+including desktop/mobile layout, keyboard focus, source links, historical/budget
+conditions, imports, error recovery and absence of inference/model/provider
+requests. Catalog freshness is now a CI check. See the
+[BML engineering report](https://github.com/jasonmcalpin/browser-model-lab/blob/9981221edce5fea8567db0b96c51ac66d87d04a2/docs/worklog/2026-12-13-capability-dashboard.md)
+and [machine-readable proof and screenshots](https://github.com/jasonmcalpin/browser-model-lab/tree/9981221edce5fea8567db0b96c51ac66d87d04a2/docs/benchmarks/verification/capability-dashboard-2026-12-13).
+
+**Dependencies and status:** existing catalog schema, immutable raw evidence and
+historical identity contracts. [BML PR38](https://github.com/jasonmcalpin/browser-model-lab/pull/38)
+contains the complete implementation and verification; awaiting review and merge.
+No ArcanAI execution or dependency-integration PR is required. WP2 implementation
+is complete; final PRs are not automatically merged.
+
+**Remaining limitations:** the catalog has no linked process RAM, thermal or SSD
+consumption telemetry; these are unavailable, distinct from declared host capacity
+and cache storage. Sparse trials, legacy metadata/methodology gaps and observed-only
+deployment identity limit comparability. The approximately 8.1 MiB catalog is one
+lazy static snapshot, not a live availability probe; raw links need repository
+access. Chromium and keyboard workflow verification do not establish cross-browser
+or complete accessibility conformance. No statistical confidence or downstream
+autonomous responsibility is inferred.
+
+**Next:** WP3 knowledge curation, with its independent coverage/requirements review.
+It has not begun. No later work package was implemented as part of WP2.
 
 ## 3. Knowledge curation gauntlet
 
