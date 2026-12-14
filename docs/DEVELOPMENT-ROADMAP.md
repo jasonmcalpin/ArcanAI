@@ -4,7 +4,7 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on merged ArcanAI `1f8023b` and BML `22e5faa`, plus the reviewed
+status is based on merged ArcanAI `60a9b21` and BML `1030672`, plus the reviewed
 implementation boundaries linked below. These are implementation findings, not
 universal runtime qualifications. All prior roadmap sections and main-branch
 security/registration boundaries are retained.
@@ -14,9 +14,9 @@ security/registration boundaries are retained.
 | 1 | Provider conformance and capability discovery | ArcanAI | Merged and verified (PR27) | Existing provider/card contracts |
 | 2 | Model comparison and capability dashboard | BML | Merged and verified (BML PR38; ArcanAI PR28) | Existing immutable catalog and identity contracts; WP1 metadata where useful |
 | 3 | Knowledge curation gauntlet | BML | Merged and verified (BML PR39; ArcanAI PR29) | Test inventory, generators and deterministic scorer contracts |
-| 4 | Structured output interoperability | ArcanAI + BML | SDK merged; integration/comparison implemented and verified in BML PR40, awaiting review | WP1 capability provenance and conformance baseline |
-| 5 | Statistical reliability | BML | Next planned package; not started | Versioned fixture populations and evidence identity |
-| 6 | Provider ecosystem expansion | ArcanAI | Planned | WP1 conformance; demonstrated consumer requirements |
+| 4 | Structured output interoperability | ArcanAI + BML | Merged and verified (ArcanAI PR30/31; BML PR40) | WP1 capability provenance and conformance baseline |
+| 5 | Statistical reliability | BML | Implemented and verified in BML PR41; awaiting review | Versioned fixture populations and evidence identity |
+| 6 | Provider ecosystem expansion | ArcanAI | Next planned package; not started | WP1 conformance; demonstrated consumer requirements |
 | 7 | Software engineering and agent execution gauntlets | BML | Planned | Test cards, controlled tools and evidence lifecycle |
 | 8 | Evidence-informed selection | Authorized consumers, with ArcanAI/BML interfaces | Design only; separate consumer review required | Mature execution and qualification evidence; consumer-specific architecture review |
 
@@ -223,10 +223,14 @@ merged with explicit approval as `1f8023b2d701567dedc5a878de241c9b890f6ce8`.
 passed on `f5b6dd560151d81c2952d64c3f7436c8fd8369aa` before merging;
 [post-merge CI](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49205947127)
 passed on the exact merge. [BML PR40](https://github.com/jasonmcalpin/browser-model-lab/pull/40)
-pins that approved revision and remains **open and unmerged for review**. The
-implementation, live targeted comparison, preservation replay and documentation
-are complete; they are proposed BML changes, not a claim of merged deployment.
-This roadmap outcome PR also remains unmerged for review.
+pins that approved revision and merged with approval as
+`1030672d1c2629ccc3321b605fc3ac9dcb125d59` before WP5 began;
+[post-merge verification](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49213217994)
+passed. The [ArcanAI PR31 roadmap outcome](https://github.com/jasonmcalpin/ArcanAI/pull/31)
+then merged as `60a9b213002eb7be9c1e4fb37e3e365743bd9b97`, with
+[passing post-merge CI](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49213233447).
+Both prerequisite merges preceded WP5 implementation. Original WP4 raw evidence,
+semantic scoring, SDK pin and authorization boundaries remain preserved.
 
 **BML integration:** declarative plan-selected mode and public per-test shape
 schemas; public SDK capability negotiation/serialization/assessment; immutable
@@ -291,22 +295,129 @@ truth or authorization. This BML campaign live verifies only Qwen4 nonthinking o
 the recorded local llama.cpp deployment. Hosted parity, browser-native enforcement,
 statistical reliability, full curation and autonomous competence remain unqualified.
 Observed metadata and matched argv do not attest model weights or deployment identity.
-WP5 statistical reliability is next after review/merge of the WP4 outcome; it has
-not started. No later work package was implemented.
+WP5 statistical reliability follows below. No later work package was implemented
+as part of WP4.
 
 ## 5. Statistical reliability
 
-**Objective:** evidence beyond isolated successful examples. **Existing:** BML
-trial policies, seeded finite generators, development/held-out variants, aggregation
-and immutable per-trial observations. **Changes:** independent populations,
-repeated trials, distributions and justified confidence intervals with declared
-sampling assumptions. **Acceptance:** population/trial identities and uncertainty
-are visible; repeated copies of one fixture do not masquerade as independent cases.
-**Verification:** deterministic statistical reference calculations, partial/missing
-trials, seeded reproduction and catalog identity checks. **Dependencies:** fixture
-populations and trial evidence contracts. **PRs/status:** BML PR34–37 foundations;
-no WP5 PR; planned. **Limitations:** small or biased samples cannot support general
-reliability estimates.
+**Objective:** evidence beyond isolated successful examples, with repeated execution
+consistency distinguished from generalization across sampled fixture instances.
+BML owns population/test definitions, study selection, deterministic scoring,
+evidence and statistics. ArcanAI continues owning model execution and protocols;
+consumers retain authorization and routing. No provider SDK change is needed.
+
+**Existing capabilities confirmed:** deterministic/sampled per-card trial policy,
+seeded finite reasoning generators, independently checked oracle witnesses,
+declarative cards and plans, durable journals/partial evidence, exact prepared-input
+accounting, output-mode contracts, runtime guards and authoritative catalog. These
+are reused rather than replaced. A repeated fixture is not an independent new
+problem, and distinct cosmetic identifiers do not establish structural diversity.
+
+**Implemented changes:** explicit plan job/repetition identity in raw evidence;
+reviewed materialization of finite scheduling populations with structural
+deduplication, recorded seed frames, frozen uniform sampling without replacement
+and ordinary test-card snapshots; schema-validated study selections; exact
+finite-population interval inversion; descriptive execution consistency and score
+projections in the existing capability catalog. Finite reasoning requests also
+carry the existing SDK output contract through preflight and generation. Semantic
+scorers, prompts, task constraints, model trial policy and qualifications remain
+unchanged. A shared raw-artifact loader was extracted at its existing boundary;
+there is no second evidence store, scorer, provider parser or evaluation engine.
+
+**Statistical contract:** primary full-case outcomes are measured once per sampled
+fixture under one pinned condition. Repeated executions remain separately linked
+and never increase fixture sample size. Simple random sampling without replacement
+uses exact equal-tail hypergeometric marginal intervals over the declared finite
+frame, conditional on fixed binary potential outcomes. Small samples remain wide.
+Incomplete primary samples suppress intervals; repeated binary disagreement also
+suppresses them rather than inventing a stable-outcome assumption. No binomial
+independence, effective sample size, missing-at-random rule, sequential stopping,
+simultaneous coverage or broad generalization is fabricated. Per-case score and
+critical failures remain original evidence, separate from schema conformance and
+authorization. No new model qualification is inferred.
+
+**Prespecified representative campaign:** two scheduling strata (existing Levels 2
+and 3), with frames of 16 and 57 distinct structures from 128 declared seeds each.
+Four fixtures per stratum were uniformly sampled and frozen before inference.
+Five model/runtime/mode/budget conditions reuse the same eight fixtures: Qwen3-8B
+prompted JSON at 1024 output; Qwen4 nonthinking prompted/native at 1024; Qwen4
+thinking native at 1024 and 2048. Context is 8192 throughout; Qwen4 uses fixed eight-
+layer Vulkan offload. The first four conditions add two repeats of a prespecified
+sampled Level 2 fixture. Thirteen jobs and 48 generations are planned, with only
+eight distinct sampled fixtures. This avoids a full Cartesian product or unrelated
+benchmark reruns. The higher-budget point is prespecified, not added after scores.
+
+**Acceptance/verification:** frozen source and fixture identity, seeded reproduction,
+independent oracle validity, alternative answer acceptance, invalid answer rejection,
+exact interval reference calculations/coverage, missing/duplicate/conflicting
+observations, repetition identity, context/budget/condition separation, scorer
+replay, historical immutability, catalog reproducibility and operational restoration.
+The implementation boundary passed 99 Node and 208 Vitest tests, typecheck, build,
+definition freshness and all five previews before inference. Final verification
+passed 103 Node and 209 Vitest tests, typecheck/build, population/campaign freshness,
+25 real-browser checks, all-answer scorer/request replay, exact catalog/report
+reproduction and an independent exact-rational check of every possible success
+count at the actual frame/sample sizes. Missing scores, cancelled request evidence,
+unknown/stochastic sampling controls, duplicate publications and unsafe output
+references have positive/negative coverage. Post-run authoring/projection fixes
+are recorded separately; no executed fixture, plan, runtime, prompt, output schema
+or semantic score changed.
+
+**Completed representative outcomes:** all thirteen jobs and 48 generations
+completed without runtime, resource, adapter, harness, cancellation or unsupported-
+condition failures. Full primary passes were Qwen3-8B prompted 0/8; Qwen4 prompted
+0/8; native nonthinking 1/8; native thinking at 1024 tokens 2/8; native thinking at
+2048 tokens 8/8. The 2048 result still has exact 95% finite-frame intervals of
+50–100% at Level 2 and about 42–100% at Level 3, conditional on fixed binary
+potential outcomes. Numerical determinism remains unverified. These marginal
+intervals are not simultaneous coverage, broad task reliability or model rankings.
+
+The repeated fixture failed identically in all three executions in each of the
+first four conditions (0/3 each), demonstrating narrow repeatable failure rather
+than twelve new fixtures. The 2048 condition has no additional repeated-execution
+evidence. Thinking at 1024 reached its output cap in six primary cases and both
+extra repeats; reasoning events remained separate from visible output. The 2048
+condition completed all eight without token-limit termination, consuming at most
+1234 aggregate generated tokens. This establishes a tested successful allocation,
+not an inferred universal minimum or monotonic budget guarantee. Reliable
+reasoning/visible token splits remain unavailable.
+
+Native nonthinking improved shape compliance and one semantic outcome but still
+violated constraints in seven primary cases. Qwen3 returned valid JSON yet failed
+all sampled schedules. Schema conformance, semantic correctness, uncertainty and
+authorization remain distinct. No model gains qualification or execution authority.
+For the same eight primary fixtures, 2048-token thinking took 828.87 seconds versus
+162.01 for native nonthinking (about 5.1 times), and 750.40 for 1024-token thinking.
+Condition totals including extra repeats are not compared as equivalent workloads.
+
+All 635 historical run files (289 raw JSON), all 236 entire previous profile
+objects and active scorers remain unchanged. Nine distinct discovery profiles
+are added to the same authoritative catalog. Temporary operational files restored
+byte for byte; original production PIDs, arguments and health preserved;
+experimental services stopped. No guard fired. Shared hardware/cache contention,
+sampling limits and lack of continuous production latency profiling remain
+explicit. No model/runtime reinstall, routing change or SDK upgrade was required.
+
+**PR/status:** [BML PR41](https://github.com/jasonmcalpin/browser-model-lab/pull/41)
+contains the implemented infrastructure, completed representative campaign,
+documentation and verification. It remains **open and unmerged for review**;
+this roadmap PR also remains unmerged.
+[Final-head BML verification](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49221869284)
+passed on `ab298aee08ef17b2ebfbf67c28f57614ac1e59d7`, including the installed
+SDK import, population/campaign reproduction, catalog freshness, tests, typecheck,
+build and Vite smoke. See the
+[comparative/engineering report](https://github.com/jasonmcalpin/browser-model-lab/blob/ab298aee08ef17b2ebfbf67c28f57614ac1e59d7/docs/benchmarks/statistical-reliability-mini-2026-12-14.md),
+[generated per-fixture observations](https://github.com/jasonmcalpin/browser-model-lab/blob/ab298aee08ef17b2ebfbf67c28f57614ac1e59d7/docs/benchmarks/statistical-reliability-mini-2026-12-14.generated.md)
+and [raw, operational, statistical and preservation evidence](https://github.com/jasonmcalpin/browser-model-lab/tree/ab298aee08ef17b2ebfbf67c28f57614ac1e59d7/docs/benchmarks/verification/statistical-reliability-mini-2026-12-14).
+
+**Remaining limitations:** only finite scheduling frames with shared topology and
+four sampled units per difficulty. Other capabilities, long contexts, hosted/
+browser live providers and stochastic nested-trial inference remain unmeasured.
+Ordinary browser/Node/external compatibility is retained and tested; no new
+browser-native schema inference or statistical dashboard charts are claimed.
+Registered studies provide descriptive repeats and conditional finite-frame
+estimates, not arbitrary-population or application-level reliability guarantees.
+WP6 is the next planned package and has not begun. No later package was implemented.
 
 ## 6. Provider ecosystem expansion
 
