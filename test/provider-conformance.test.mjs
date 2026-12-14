@@ -11,7 +11,7 @@ for(const protocol of fixtureProtocols)test(protocol+' satisfies shared applicab
 
 import { createArcanAI } from '../dist/src/index.js';
 import { conformanceCases } from '../dist/src/conformance/index.js';
-for(const protocol of fixtureProtocols.filter(x=>x!=='transformers'))test(protocol+' recovers on the same instance following a failed native batch',async()=>{
+for(const protocol of fixtureProtocols.filter(x=>!['transformers','gemini'].includes(x)))test(protocol+' recovers on the same instance following a failed native batch',async()=>{
  const harness=fixtureHarness(protocol);
  const scenario={...conformanceCases.find(c=>c.id==='duplicate-call'),recover:true};
  const binding=await harness.bind(scenario);const engine=createArcanAI('off');engine.register(binding.instance);

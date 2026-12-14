@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1",
+  "suiteRevision": "ecosystem-local-smoke-v1",
+  "plugin": "@arcanai/plugin-openai-compatible",
+  "model": "local-fast",
+  "evidenceLevel": "live-provider",
+  "environment": {
+    "node": "v22.22.2",
+    "provenanceRevision": "source-sha256-v1",
+    "candidateSourceSha256": "933ebb6e1e916cd095ff05698408c4c0a891cd570d59c1270126b645aaa30b06",
+    "dependencyLockSha256": "3e6159def4c11ac89b5c343e84f4de7e952c1b301b063137ae699bd0f3b93167"
+  },
+  "generations": [
+    {
+      "id": "text",
+      "preparedInputTokens": 16,
+      "reservedOutputTokens": 64,
+      "preflightMs": 6.332453999999984,
+      "eventTypes": [
+        "started",
+        "text-delta",
+        "completed"
+      ],
+      "result": {
+        "executionId": "b6ad0dd2-4b6c-41e9-b66f-515e5e4e9ff6",
+        "status": "success",
+        "text": "READY",
+        "outputStatus": "complete",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 16,
+          "outputTokens": 6,
+          "totalTokens": 22,
+          "cachedInputTokens": 15
+        },
+        "timings": {
+          "requestPreparationMs": 1.1494089999999915,
+          "totalMs": 461.87349299999994,
+          "firstVisibleMs": 427.265764,
+          "completionMs": 461.499998,
+          "provider": {
+            "inputProcessingMs": 39.516,
+            "outputGenerationMs": 177.179,
+            "outputTokensPerSecond": 28.220048651363875
+          }
+        }
+      }
+    },
+    {
+      "id": "cancellation",
+      "preparedInputTokens": 23,
+      "reservedOutputTokens": 64,
+      "preflightMs": 6.312626000000023,
+      "eventTypes": [
+        "started",
+        "text-delta",
+        "failed"
+      ],
+      "result": {
+        "executionId": "52d5b34c-8252-4dc9-ab2f-3ac10e023c34",
+        "status": "cancelled",
+        "text": "Here",
+        "timings": {
+          "requestPreparationMs": 0.2955489999999372,
+          "totalMs": 185.24457499999994,
+          "firstVisibleMs": 182.83900799999992
+        },
+        "error": {
+          "code": "CANCELLED",
+          "message": "request cancelled",
+          "category": "cancelled"
+        }
+      }
+    },
+    {
+      "id": "recovery",
+      "preparedInputTokens": 16,
+      "reservedOutputTokens": 64,
+      "preflightMs": 6.391854999999964,
+      "eventTypes": [
+        "started",
+        "text-delta",
+        "completed"
+      ],
+      "result": {
+        "executionId": "8a1da89b-645f-44d5-9ce1-dce3971d5aec",
+        "status": "success",
+        "text": "READY",
+        "outputStatus": "complete",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 16,
+          "outputTokens": 6,
+          "totalTokens": 22,
+          "cachedInputTokens": 15
+        },
+        "timings": {
+          "requestPreparationMs": 0.20980099999997037,
+          "totalMs": 228.9843689999999,
+          "firstVisibleMs": 194.41011300000002,
+          "completionMs": 228.87397399999998,
+          "provider": {
+            "inputProcessingMs": 33.93,
+            "outputGenerationMs": 170.279,
+            "outputTokensPerSecond": 29.363573899306434
+          }
+        }
+      }
+    }
+  ],
+  "before": {
+    "meminfo": "MemTotal:       29571156 kB\nMemFree:         2325632 kB\nMemAvailable:   23872108 kB\nBuffers:            2476 kB\nCached:         21880804 kB\nSwapCached:         2996 kB\nActive:          4381332 kB\nInactive:       18469380 kB\nActive(anon):     673140 kB\nInactive(anon):   256480 kB\nActive(file):    3708192 kB\nInactive(file): 18212900 kB\nUnevictable:        6064 kB\nMlocked:            6064 kB\nSwapTotal:       8388604 kB\nSwapFree:        7177136 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              5296 kB\nWriteback:             0 kB\nAnonPages:        972492 kB\nMapped:           647936 kB\nShmem:              8056 kB\nKReclaimable:     195032 kB\nSlab:             515036 kB\nSReclaimable:     195032 kB\nSUnreclaim:       320004 kB\nKernelStack:       22832 kB\nPageTables:        74852 kB\nSecPageTables:      4180 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    23174180 kB\nCommitted_AS:   10883532 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      124792 kB\nVmallocChunk:          0 kB\nPercpu:            25024 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:       2718284 kB\nGPUReclaim:         2212 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    10043080 kB\nDirectMap2M:    19142656 kB\nDirectMap1G:     2097152 kB\n",
+    "vmstat": "nr_free_pages 581408\nnr_free_pages_blocks 210944\nnr_zone_inactive_anon 64120\nnr_zone_active_anon 168285\nnr_zone_inactive_file 4553225\nnr_zone_active_file 927048\nnr_zone_unevictable 1516\nnr_zone_write_pending 1324\nnr_mlock 1516\nnr_zspages 114237\nnr_free_cma 0\nnr_unaccepted 0\nnuma_hit 955773043\nnuma_miss 0\nnuma_foreign 0\nnuma_interleave 2196\nnuma_local 955773043\nnuma_other 0\nnr_inactive_anon 64120\nnr_active_anon 168285\nnr_inactive_file 4553225\nnr_active_file 927048\nnr_unevictable 1516\nnr_slab_reclaimable 48758\nnr_slab_unreclaimable 80001\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 1561\nworkingset_refault_anon 11100536\nworkingset_refault_file 177443326\nworkingset_activate_anon 1319214\nworkingset_activate_file 47495346\nworkingset_restore_anon 1319286\nworkingset_restore_file 47859153\nworkingset_nodereclaim 8599053\nnr_anon_pages 243123\nnr_mapped 161984\nnr_file_pages 5471569\nnr_dirty 1324\nnr_writeback 0\nnr_shmem 2014\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 19710187\nnr_vmscan_immediate_reclaim 413115\nnr_dirtied 25587868\nnr_written 41102179\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 28034799\nnr_foll_pin_released 28034797\nnr_vmalloc 31198\nnr_kernel_stack 22832\nnr_page_table_pages 18713\nnr_sec_page_table_pages 1045\nnr_iommu_pages 1045\nnr_swapcached 749\npgpromote_success 0\npgpromote_candidate 0\npgpromote_candidate_nrl 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 473982888\npgsteal_direct 33253241\npgsteal_khugepaged 12531\npgsteal_proactive 0\npgsteal_anon 19426897\npgsteal_file 487821763\npgscan_kswapd 1049074680\npgscan_direct 119004772\npgscan_khugepaged 29460\npgscan_proactive 0\npgscan_anon 95868553\npgscan_file 1072240359\npgrefill 2852520505\nnr_hugetlb 0\nnr_balloon_pages 0\nnr_kernel_file_pages 181962\nnr_gpu_active 679571\nnr_gpu_reclaim 553\nnr_dirty_threshold 2399290\nnr_dirty_background_threshold 599090\nnr_memmap_pages 0\nnr_memmap_boot_pages 118784\npgpgin 1863594685\npgpgout 173283925\npswpin 10807651\npswpout 18425101\npgalloc_dma 1024\npgalloc_dma32 59530610\npgalloc_normal 1063447476\npgalloc_movable 0\npgalloc_device 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 54860\nallocstall_movable 209581\nallocstall_device 0\npgskip_dma 0\npgskip_dma32 1388\npgskip_normal 20055\npgskip_movable 0\npgskip_device 0\npgfree 1202894644\npgactivate 742033111\npgdeactivate 0\npglazyfree 405792\npgfault 676872390\npgmajfault 186176510\npglazyfreed 324601\npgreuse 25112743\npgscan_direct_throttle 0\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 8\nslabs_scanned 18040380\nkswapd_inodesteal 195402\nkswapd_low_wmark_hit_quickly 138642\nkswapd_high_wmark_hit_quickly 5004\npageoutrun 160724\npgrotated 353997\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\nnuma_pte_updates 0\nnuma_huge_pte_updates 0\nnuma_hint_faults 0\nnuma_hint_faults_local 0\nnuma_pages_migrated 0\npgmigrate_success 72100273\npgmigrate_fail 499606\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 2496263587\ncompact_free_scanned 5484906612\ncompact_isolated 146700570\ncompact_stall 99060\ncompact_fail 38928\ncompact_success 60132\ncompact_daemon_wake 39981\ncompact_daemon_migrate_scanned 1113667767\ncompact_daemon_free_scanned 4844559470\nhtlb_buddy_alloc_success 0\nhtlb_buddy_alloc_fail 0\ncma_alloc_success 0\ncma_alloc_fail 0\nunevictable_pgs_culled 40297\nunevictable_pgs_scanned 4050\nunevictable_pgs_rescued 8652\nunevictable_pgs_mlocked 6128\nunevictable_pgs_munlocked 1316\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 3296\nthp_fault_alloc 38304\nthp_fault_fallback 15109\nthp_fault_fallback_charge 0\nthp_collapse_alloc 1112\nthp_collapse_alloc_failed 130\nthp_file_alloc 0\nthp_file_fallback 0\nthp_file_fallback_charge 0\nthp_file_mapped 0\nthp_split_page 747\nthp_split_page_failed 0\nthp_deferred_split_page 1630\nthp_underused_split_page 0\nthp_split_pmd 4814\nthp_scan_exceed_none_pte 0\nthp_scan_exceed_swap_pte 46557\nthp_scan_exceed_share_pte 2\nthp_split_pud 0\nthp_zero_page_alloc 4\nthp_zero_page_alloc_failed 0\nthp_swpout 2436\nthp_swpout_fallback 743\nballoon_inflate 0\nballoon_deflate 0\nballoon_migrate 0\nswap_ra 0\nswap_ra_hit 2\nswpin_zero 292885\nswpout_zero 972236\nksm_swpin_copy 0\ncow_ksm 0\nzswpin 0\nzswpout 0\nzswpwb 0\ndirect_map_level2_splits 4889\ndirect_map_level3_splits 23\ndirect_map_level2_collapses 0\ndirect_map_level3_collapses 0\nnr_unstable 0\n",
+    "diskstats": " 259       0 nvme0n1 206557082 258891 3640714174 16378053 4169367 29748 199167034 12723480 0 14085256 31096783 215533 0 1865108392 1931195 37701 64055\n 259       1 nvme0n1p1 1044 1919 19356 349 3 0 10 21 0 42 373 3 0 1186840 2 0 0\n 259       2 nvme0n1p2 461 6 17746 31 45 79 928 36 0 89 101 25 0 1027440 34 0 0\n 259       3 nvme0n1p3 206555333 256966 3640669712 16377665 4169316 29669 199166096 12723422 0 13212581 31032246 215505 0 1862894112 1931158 0 0\n 251       0 zram0 10807738 0 86464072 36860 17180306 0 147400816 80536 0 851350 117396 0 0 0 0 0 0\n   7       0 loop0 1413 0 8324 22 0 0 0 0 0 27 22 0 0 0 0 0 0\n   7       1 loop1 79 0 1380 3 0 0 0 0 0 2 3 0 0 0 0 0 0\n   7       2 loop2 87 0 1420 4 0 0 0 0 0 5 4 0 0 0 0 0 0\n",
+    "thermal": {
+      "hwmon0/temp1_input": 20000,
+      "hwmon1/temp1_input": 34850,
+      "hwmon1/temp2_input": 34850,
+      "hwmon2/temp1_input": 39000,
+      "hwmon3/temp1_input": 46500,
+      "hwmon4/temp1_input": 40500,
+      "hwmon5/temp1_input": 39500,
+      "hwmon6/temp1_input": 48000
+    },
+    "processes": [
+      {
+        "pid": 1272,
+        "argv": [
+          "/usr/local/bin/llama-server",
+          "-hf",
+          "Qwen/Qwen3-4B-GGUF:Q4_K_M",
+          "-ngl",
+          "99",
+          "-c",
+          "16384",
+          "--alias",
+          "local-fast",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8080"
+        ],
+        "status": "Name:\tllama-server\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t1272\nNgid:\t0\nPid:\t1272\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t10 972 1000 \nNStgid:\t1272\nNSpid:\t1272\nNSpgid:\t1272\nNSsid:\t1272\nKthread:\t0\nVmPeak:\t 7374708 kB\nVmSize:\t 7066088 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  393732 kB\nVmRSS:\t   86920 kB\nRssAnon:\t   77964 kB\nRssFile:\t    8956 kB\nRssShmem:\t       0 kB\nVmData:\t  355992 kB\nVmStk:\t     156 kB\nVmExe:\t       4 kB\nVmLib:\t  114036 kB\nVmPTE:\t    6168 kB\nVmSwap:\t   42184 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t22\nSigQ:\t0/115200\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100004002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffff\nCpus_allowed_list:\t0-15\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4157442\nnonvoluntary_ctxt_switches:\t478167\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      },
+      {
+        "pid": 1395,
+        "argv": [
+          "/usr/local/bin/ollama",
+          "serve"
+        ],
+        "status": "Name:\tollama\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t1395\nNgid:\t0\nPid:\t1395\nPPid:\t1\nTracerPid:\t0\nUid:\t972\t972\t972\t972\nGid:\t972\t972\t972\t972\nFDSize:\t512\nGroups:\t39 105 972 \nNStgid:\t1395\nNSpid:\t1395\nNSpgid:\t1395\nNSsid:\t1395\nKthread:\t0\nVmPeak:\t 1682164 kB\nVmSize:\t 1682164 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   30564 kB\nVmRSS:\t   12088 kB\nRssAnon:\t    5572 kB\nRssFile:\t    6516 kB\nRssShmem:\t       0 kB\nVmData:\t  139016 kB\nVmStk:\t     132 kB\nVmExe:\t   14872 kB\nVmLib:\t    3636 kB\nVmPTE:\t     248 kB\nVmSwap:\t    3952 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t12\nSigQ:\t0/115200\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\tfffffffc3bba3a00\nSigIgn:\t0000000000000000\nSigCgt:\tfffffffd7fc1feff\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffff\nCpus_allowed_list:\t0-15\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t67\nnonvoluntary_ctxt_switches:\t10\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      }
+    ],
+    "experimentalUnits": [
+      "inactive",
+      "inactive",
+      "inactive",
+      "inactive"
+    ]
+  },
+  "inspection": {
+    "model": "local-fast",
+    "source": "models,props",
+    "attributes": {
+      "context": 16384,
+      "runtimeCommit": "dc72703fc",
+      "quantization": "Q4_K - Medium",
+      "specType": "none",
+      "temperature": 0.800000011920929,
+      "topP": 0.949999988079071,
+      "topK": 40,
+      "minP": 0.05000000074505806,
+      "model": "local-fast",
+      "runtimeBuild": "b10517-dc72703fc",
+      "parallel": 4,
+      "sampling": {
+        "seed": 4294967295,
+        "temperature": 0.800000011920929,
+        "dynatemp_range": 0,
+        "dynatemp_exponent": 1,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1,
+        "xtc_probability": 0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "dry_multiplier": 0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      }
+    }
+  },
+  "after": {
+    "meminfo": "MemTotal:       29571156 kB\nMemFree:         2013864 kB\nMemAvailable:   23560404 kB\nBuffers:            2476 kB\nCached:         21880856 kB\nSwapCached:         2996 kB\nActive:          4693828 kB\nInactive:       18466384 kB\nActive(anon):     985636 kB\nInactive(anon):   253420 kB\nActive(file):    3708192 kB\nInactive(file): 18212964 kB\nUnevictable:        6064 kB\nMlocked:            6064 kB\nSwapTotal:       8388604 kB\nSwapFree:        7177136 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              5600 kB\nWriteback:            20 kB\nAnonPages:       1282240 kB\nMapped:           650764 kB\nShmem:              8056 kB\nKReclaimable:     195032 kB\nSlab:             515036 kB\nSReclaimable:     195032 kB\nSUnreclaim:       320004 kB\nKernelStack:       22816 kB\nPageTables:        75780 kB\nSecPageTables:      4180 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    23174180 kB\nCommitted_AS:   11212312 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      124808 kB\nVmallocChunk:          0 kB\nPercpu:            25024 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:       2718284 kB\nGPUReclaim:         2212 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    10043080 kB\nDirectMap2M:    19142656 kB\nDirectMap1G:     2097152 kB\n",
+    "vmstat": "nr_free_pages 503466\nnr_free_pages_blocks 198656\nnr_zone_inactive_anon 63355\nnr_zone_active_anon 246409\nnr_zone_inactive_file 4553241\nnr_zone_active_file 927048\nnr_zone_unevictable 1516\nnr_zone_write_pending 1405\nnr_mlock 1516\nnr_zspages 114237\nnr_free_cma 0\nnr_unaccepted 0\nnuma_hit 955860040\nnuma_miss 0\nnuma_foreign 0\nnuma_interleave 2196\nnuma_local 955860040\nnuma_other 0\nnr_inactive_anon 63355\nnr_active_anon 246409\nnr_inactive_file 4553241\nnr_active_file 927048\nnr_unevictable 1516\nnr_slab_reclaimable 48758\nnr_slab_unreclaimable 80001\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 1561\nworkingset_refault_anon 11100536\nworkingset_refault_file 177443326\nworkingset_activate_anon 1319214\nworkingset_activate_file 47495346\nworkingset_restore_anon 1319286\nworkingset_restore_file 47859153\nworkingset_nodereclaim 8599053\nnr_anon_pages 320560\nnr_mapped 162691\nnr_file_pages 5471582\nnr_dirty 1400\nnr_writeback 5\nnr_shmem 2014\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 19710187\nnr_vmscan_immediate_reclaim 413115\nnr_dirtied 25587961\nnr_written 41102190\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 28034799\nnr_foll_pin_released 28034797\nnr_vmalloc 31202\nnr_kernel_stack 22816\nnr_page_table_pages 18945\nnr_sec_page_table_pages 1045\nnr_iommu_pages 1045\nnr_swapcached 749\npgpromote_success 0\npgpromote_candidate 0\npgpromote_candidate_nrl 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 473982888\npgsteal_direct 33253241\npgsteal_khugepaged 12531\npgsteal_proactive 0\npgsteal_anon 19426897\npgsteal_file 487821763\npgscan_kswapd 1049074680\npgscan_direct 119004772\npgscan_khugepaged 29460\npgscan_proactive 0\npgscan_anon 95868553\npgscan_file 1072240359\npgrefill 2852520505\nnr_hugetlb 0\nnr_balloon_pages 0\nnr_kernel_file_pages 181966\nnr_gpu_active 679571\nnr_gpu_reclaim 553\nnr_dirty_threshold 2368127\nnr_dirty_background_threshold 591308\nnr_memmap_pages 0\nnr_memmap_boot_pages 118784\npgpgin 1863594685\npgpgout 173283957\npswpin 10807651\npswpout 18425101\npgalloc_dma 1024\npgalloc_dma32 59573893\npgalloc_normal 1063491215\npgalloc_movable 0\npgalloc_device 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 54860\nallocstall_movable 209581\nallocstall_device 0\npgskip_dma 0\npgskip_dma32 1388\npgskip_normal 20055\npgskip_movable 0\npgskip_device 0\npgfree 1202904078\npgactivate 742033111\npgdeactivate 0\npglazyfree 405792\npgfault 676959921\npgmajfault 186176510\npglazyfreed 324601\npgreuse 25113447\npgscan_direct_throttle 0\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 8\nslabs_scanned 18040380\nkswapd_inodesteal 195402\nkswapd_low_wmark_hit_quickly 138642\nkswapd_high_wmark_hit_quickly 5004\npageoutrun 160724\npgrotated 353997\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\nnuma_pte_updates 0\nnuma_huge_pte_updates 0\nnuma_hint_faults 0\nnuma_hint_faults_local 0\nnuma_pages_migrated 0\npgmigrate_success 72100273\npgmigrate_fail 499606\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 2496263587\ncompact_free_scanned 5484906612\ncompact_isolated 146700570\ncompact_stall 99060\ncompact_fail 38928\ncompact_success 60132\ncompact_daemon_wake 39981\ncompact_daemon_migrate_scanned 1113667767\ncompact_daemon_free_scanned 4844559470\nhtlb_buddy_alloc_success 0\nhtlb_buddy_alloc_fail 0\ncma_alloc_success 0\ncma_alloc_fail 0\nunevictable_pgs_culled 40297\nunevictable_pgs_scanned 4050\nunevictable_pgs_rescued 8652\nunevictable_pgs_mlocked 6128\nunevictable_pgs_munlocked 1316\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 3296\nthp_fault_alloc 38304\nthp_fault_fallback 15109\nthp_fault_fallback_charge 0\nthp_collapse_alloc 1112\nthp_collapse_alloc_failed 130\nthp_file_alloc 0\nthp_file_fallback 0\nthp_file_fallback_charge 0\nthp_file_mapped 0\nthp_split_page 747\nthp_split_page_failed 0\nthp_deferred_split_page 1630\nthp_underused_split_page 0\nthp_split_pmd 4814\nthp_scan_exceed_none_pte 0\nthp_scan_exceed_swap_pte 46557\nthp_scan_exceed_share_pte 2\nthp_split_pud 0\nthp_zero_page_alloc 4\nthp_zero_page_alloc_failed 0\nthp_swpout 2436\nthp_swpout_fallback 743\nballoon_inflate 0\nballoon_deflate 0\nballoon_migrate 0\nswap_ra 0\nswap_ra_hit 2\nswpin_zero 292885\nswpout_zero 972236\nksm_swpin_copy 0\ncow_ksm 0\nzswpin 0\nzswpout 0\nzswpwb 0\ndirect_map_level2_splits 4889\ndirect_map_level3_splits 23\ndirect_map_level2_collapses 0\ndirect_map_level3_collapses 0\nnr_unstable 0\n",
+    "diskstats": " 259       0 nvme0n1 206557082 258891 3640714174 16378053 4169371 29748 199167098 12723492 0 14085267 31096795 215533 0 1865108392 1931195 37701 64055\n 259       1 nvme0n1p1 1044 1919 19356 349 3 0 10 21 0 42 373 3 0 1186840 2 0 0\n 259       2 nvme0n1p2 461 6 17746 31 45 79 928 36 0 89 101 25 0 1027440 34 0 0\n 259       3 nvme0n1p3 206555333 256966 3640669712 16377665 4169320 29669 199166160 12723434 0 13212592 31032258 215505 0 1862894112 1931158 0 0\n 251       0 zram0 10807738 0 86464072 36860 17180306 0 147400816 80536 0 851350 117396 0 0 0 0 0 0\n   7       0 loop0 1413 0 8324 22 0 0 0 0 0 27 22 0 0 0 0 0 0\n   7       1 loop1 79 0 1380 3 0 0 0 0 0 2 3 0 0 0 0 0 0\n   7       2 loop2 87 0 1420 4 0 0 0 0 0 5 4 0 0 0 0 0 0\n",
+    "thermal": {
+      "hwmon0/temp1_input": 20000,
+      "hwmon1/temp1_input": 34850,
+      "hwmon1/temp2_input": 34850,
+      "hwmon2/temp1_input": 41000,
+      "hwmon3/temp1_input": 49125,
+      "hwmon4/temp1_input": 40500,
+      "hwmon5/temp1_input": 39500,
+      "hwmon6/temp1_input": 48000
+    },
+    "processes": [
+      {
+        "pid": 1272,
+        "argv": [
+          "/usr/local/bin/llama-server",
+          "-hf",
+          "Qwen/Qwen3-4B-GGUF:Q4_K_M",
+          "-ngl",
+          "99",
+          "-c",
+          "16384",
+          "--alias",
+          "local-fast",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8080"
+        ],
+        "status": "Name:\tllama-server\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t1272\nNgid:\t0\nPid:\t1272\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t10 972 1000 \nNStgid:\t1272\nNSpid:\t1272\nNSpgid:\t1272\nNSsid:\t1272\nKthread:\t0\nVmPeak:\t 7385076 kB\nVmSize:\t 7365228 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  405856 kB\nVmRSS:\t  390900 kB\nRssAnon:\t  381944 kB\nRssFile:\t    8956 kB\nRssShmem:\t       0 kB\nVmData:\t  655132 kB\nVmStk:\t     156 kB\nVmExe:\t       4 kB\nVmLib:\t  114036 kB\nVmPTE:\t    6760 kB\nVmSwap:\t   42184 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t22\nSigQ:\t0/115200\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100004002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffff\nCpus_allowed_list:\t0-15\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4157696\nnonvoluntary_ctxt_switches:\t478170\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      },
+      {
+        "pid": 1395,
+        "argv": [
+          "/usr/local/bin/ollama",
+          "serve"
+        ],
+        "status": "Name:\tollama\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t1395\nNgid:\t0\nPid:\t1395\nPPid:\t1\nTracerPid:\t0\nUid:\t972\t972\t972\t972\nGid:\t972\t972\t972\t972\nFDSize:\t512\nGroups:\t39 105 972 \nNStgid:\t1395\nNSpid:\t1395\nNSpgid:\t1395\nNSsid:\t1395\nKthread:\t0\nVmPeak:\t 1682164 kB\nVmSize:\t 1682164 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   30564 kB\nVmRSS:\t   12088 kB\nRssAnon:\t    5572 kB\nRssFile:\t    6516 kB\nRssShmem:\t       0 kB\nVmData:\t  139016 kB\nVmStk:\t     132 kB\nVmExe:\t   14872 kB\nVmLib:\t    3636 kB\nVmPTE:\t     248 kB\nVmSwap:\t    3952 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t12\nSigQ:\t0/115200\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\tfffffffc3bba3a00\nSigIgn:\t0000000000000000\nSigCgt:\tfffffffd7fc1feff\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffff\nCpus_allowed_list:\t0-15\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t67\nnonvoluntary_ctxt_switches:\t10\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      }
+    ],
+    "experimentalUnits": [
+      "inactive",
+      "inactive",
+      "inactive",
+      "inactive"
+    ]
+  }
+}

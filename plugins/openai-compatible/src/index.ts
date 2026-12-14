@@ -1,3 +1,4 @@
+import { sseLines } from "../../../dist/src/providers/sse.js";
 import {rejectStructuredOutputConflict} from "../../../dist/src/structured-output/index.js";
 import descriptorData from "./descriptor.json" with { type: "json" };
 import { validateToolHistory } from "../../../dist/src/tool-history.js";
@@ -94,37 +95,6 @@ export function bodyFor(request: PluginExecutionRequest): Record<string, unknown
     ...(structured?.mode==='native-json'?{response_format:{type:'json_object'}}:structured?.mode==='native-schema'?{response_format:{type:'json_schema',json_schema:{name:structured.name??'result',strict:true,schema:structured.schema}}}:{}),
   };
 }
-async function* sseLines(stream: ReadableStream<Uint8Array>): AsyncGenerator<string> {
-  const reader = stream.getReader();
-  const decoder = new TextDecoder();
-  let remaining = "";
-  try {
-    while (true) {
-      const chunk = await reader.read();
-      remaining += decoder.decode(chunk.value ?? new Uint8Array(), { stream: !chunk.done });
-      if (remaining.length > 1024 * 1024 && !remaining.includes("\n")) {
-        throw new OpenAICompatibleError("INVALID_RESPONSE", "SSE line exceeds 1 MiB");
-      }
-      let at = remaining.indexOf("\n");
-      while (at >= 0) {
-        const line = remaining.slice(0, at).trimEnd();
-        remaining = remaining.slice(at + 1);
-        if (line.length > 1024 * 1024) {
-          throw new OpenAICompatibleError("INVALID_RESPONSE", "SSE line exceeds 1 MiB");
-        }
-        yield line;
-        at = remaining.indexOf("\n");
-      }
-      if (chunk.done) {
-        if (remaining.trim()) yield remaining.trim();
-        break;
-      }
-    }
-  } finally {
-    await reader.cancel().catch(() => {});
-    reader.releaseLock();
-  }
-}
 type ToolDelta = { id?: string; name?: string; arguments: string };
 function parsePacket(data: string): Record<string, unknown> {
   let value: unknown;
@@ -198,8 +168,17 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
           if (record(choice.delta)) {
             const delta = choice.delta;
             if(typeof delta.refusal==="string"&&delta.refusal){refused=true;yield {type:"refusal-delta",text:delta.refusal};}
-            if (typeof delta.reasoning_content === "string" && delta.reasoning_content)
-              yield { type:"reasoning-delta",text:delta.reasoning_content };
+            if (delta.reasoning_details !== undefined && delta.reasoning_details !== null &&
+                (!Array.isArray(delta.reasoning_details) || delta.reasoning_details.length))
+              throw new OpenAICompatibleError("UNSUPPORTED_CAPABILITY", "Provider reasoning continuation details cannot be preserved by this adapter");
+            if (delta.reasoning !== undefined && delta.reasoning !== null && typeof delta.reasoning !== "string")
+              throw new OpenAICompatibleError("INVALID_RESPONSE", "Invalid provider reasoning delta");
+            if (typeof delta.reasoning === "string" && typeof delta.reasoning_content === "string" &&
+                delta.reasoning !== delta.reasoning_content)
+              throw new OpenAICompatibleError("INVALID_RESPONSE", "Conflicting provider reasoning fields");
+            const reasoning = delta.reasoning_content ?? delta.reasoning;
+            if (typeof reasoning === "string" && reasoning)
+              yield { type:"reasoning-delta",text:reasoning };
             if (typeof delta.content === "string" && delta.content)
               yield { type: "text-delta", text: delta.content };
             if (Array.isArray(delta.tool_calls)) {

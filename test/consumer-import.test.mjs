@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createArcanAI, parseModelCard } from "arcanai";
 import { transformersJsPlugin } from "arcanai/plugins/transformersjs";
+import { geminiGenerateContentPlugin } from "arcanai/plugins/gemini";
 import { ollamaPlugin } from "arcanai/plugins/ollama";
 import { openAICompatiblePlugin } from "arcanai/plugins/openai-compatible";
 import { openAIResponsesPlugin } from "arcanai/plugins/openai";
@@ -27,6 +28,7 @@ test("public package subpath imports resolve without consumer-specific paths", a
 });
 
 test("all provider subpath exports load from the public npm-style package boundary", () => {
+  assert.equal(typeof geminiGenerateContentPlugin, "function");
   assert.equal(typeof openAICompatiblePlugin, "function");
   assert.equal(typeof openAIResponsesPlugin, "function");
   assert.equal(typeof anthropicMessagesPlugin, "function");

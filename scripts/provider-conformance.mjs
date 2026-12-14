@@ -4,7 +4,7 @@ import path from 'node:path';
 import { runPluginConformance } from '../dist/src/conformance/index.js';
 import { fixtureHarness, fixtureProtocols } from './conformance/drivers.mjs';
 const args=process.argv.slice(2);
-if(args.includes('--help')) {console.log('Usage: npm run conformance -- [--protocol compatible|responses|anthropic|ollama|transformers] [--output directory]\nRuns controlled fixtures only; never contacts live providers.');process.exit(0);}
+if(args.includes('--help')) {console.log('Usage: npm run conformance -- [--protocol compatible|responses|anthropic|ollama|transformers|gemini] [--output directory]\nRuns controlled fixtures only; never contacts live providers.');process.exit(0);}
 if(args.some((x,i)=>x.startsWith('--')&&x!=='--output'&&x!=='--protocol'))throw Error('Use --output <directory> [--protocol <name>]');
 const output=args.includes('--output')?args[args.indexOf('--output')+1]:'.artifacts/conformance';
 const selected=args.includes('--protocol')?[args[args.indexOf('--protocol')+1]]:fixtureProtocols;

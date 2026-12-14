@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/jasonmcalpin/ai/browser-model-lab
+
+ ✓ src/benchmark/arcanaiCardBridge.test.ts (6 tests) 8ms
+ ✓ src/benchmark/arcanaiExecution.test.ts (3 tests) 13ms
+ ✓ src/benchmark/externalRuntimeClient.test.ts (12 tests) 320ms
+
+ Test Files  3 passed (3)
+      Tests  21 passed (21)
+   Start at  08:41:03
+   Duration  1.70s (transform 593ms, setup 0ms, collect 1.37s, tests 340ms, environment 1ms, prepare 391ms)
+
