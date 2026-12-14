@@ -217,8 +217,10 @@ output. Source snapshots, partial/usage/timing evidence and restoration are reta
 Hosted protocols are simulated, not paid/live verified. The initial probe invocation
 error is retained and corrected; no model/provider failure is invented.
 
-**Dependency/status:** the ArcanAI SDK implementation is the necessary dependency
-review boundary. BML still pins an older approved revision. An approved merged SDK
+**Dependency/status:** [ArcanAI PR30](https://github.com/jasonmcalpin/ArcanAI/pull/30)
+is the necessary SDK dependency review boundary. Its
+[CI verification](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49204584631)
+passed at implementation/report head `73f75ef`. BML still pins an older approved revision. An approved merged SDK
 revision is required before the dependent BML upgrade; it will not pin an unmerged
 branch. The targeted comparison and final cross-repository WP4 delivery are therefore
 not yet complete. Final BML/reporting PRs remain for review, not automatic merge.
