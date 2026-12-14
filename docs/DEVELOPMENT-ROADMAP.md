@@ -4,7 +4,7 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on merged ArcanAI `043b3fb` and BML `22e5faa`, plus the reviewed
+status is based on merged ArcanAI `1f8023b` and BML `22e5faa`, plus the reviewed
 implementation boundaries linked below. These are implementation findings, not
 universal runtime qualifications. All prior roadmap sections and main-branch
 security/registration boundaries are retained.
@@ -14,8 +14,8 @@ security/registration boundaries are retained.
 | 1 | Provider conformance and capability discovery | ArcanAI | Merged and verified (PR27) | Existing provider/card contracts |
 | 2 | Model comparison and capability dashboard | BML | Merged and verified (BML PR38; ArcanAI PR28) | Existing immutable catalog and identity contracts; WP1 metadata where useful |
 | 3 | Knowledge curation gauntlet | BML | Merged and verified (BML PR39; ArcanAI PR29) | Test inventory, generators and deterministic scorer contracts |
-| 4 | Structured output interoperability | ArcanAI | SDK implemented and verified; BML dependency/comparison pending | WP1 capability provenance and conformance baseline |
-| 5 | Statistical reliability | BML | Planned | Versioned fixture populations and evidence identity |
+| 4 | Structured output interoperability | ArcanAI + BML | SDK merged; integration/comparison implemented and verified in BML PR40, awaiting review | WP1 capability provenance and conformance baseline |
+| 5 | Statistical reliability | BML | Next planned package; not started | Versioned fixture populations and evidence identity |
 | 6 | Provider ecosystem expansion | ArcanAI | Planned | WP1 conformance; demonstrated consumer requirements |
 | 7 | Software engineering and agent execution gauntlets | BML | Planned | Test cards, controlled tools and evidence lifecycle |
 | 8 | Evidence-informed selection | Authorized consumers, with ArcanAI/BML interfaces | Design only; separate consumer review required | Mature execution and qualification evidence; consumer-specific architecture review |
@@ -218,27 +218,81 @@ Hosted protocols are simulated, not paid/live verified. The initial probe invoca
 error is retained and corrected; no model/provider failure is invented.
 
 **Dependency/status:** [ArcanAI PR30](https://github.com/jasonmcalpin/ArcanAI/pull/30)
-is the necessary SDK dependency review boundary. Its
-[CI verification](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49204584631)
-passed at implementation/report head `73f75ef`. BML still pins an older approved revision. An approved merged SDK
-revision is required before the dependent BML upgrade; it will not pin an unmerged
-branch. The targeted comparison and final cross-repository WP4 delivery are therefore
-not yet complete. Final BML/reporting PRs remain for review, not automatic merge.
+merged with explicit approval as `1f8023b2d701567dedc5a878de241c9b890f6ce8`.
+[Final-head CI](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49204981347)
+passed on `f5b6dd560151d81c2952d64c3f7436c8fd8369aa` before merging;
+[post-merge CI](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49205947127)
+passed on the exact merge. [BML PR40](https://github.com/jasonmcalpin/browser-model-lab/pull/40)
+pins that approved revision and remains **open and unmerged for review**. The
+implementation, live targeted comparison, preservation replay and documentation
+are complete; they are proposed BML changes, not a claim of merged deployment.
+This roadmap outcome PR also remains unmerged for review.
 
-**Targeted comparison:** six existing PR39 cases on Qwen4 nonthinking, prompted JSON
-versus native schema, same semantic scorers/prompts and 2048 output / 8192 context.
-Extraction is a positive control; conflict/authority/proposal cover formatting;
-extension/approval adaptation retain substantive controls. Schemas describe public
-shape, never forced correct answers. Twelve case observations/sixteen generations
-are planned, not a repeat of the full campaign. Results must distinguish SDK shape
-validity, BML semantic scoring, enforcement provenance and execution failures.
+**BML integration:** declarative plan-selected mode and public per-test shape
+schemas; public SDK capability negotiation/serialization/assessment; immutable
+requests and original text; separate assessment timing; explicit unsupported
+browser/Node-local structured selections; authoritative catalog v10 and dashboard
+output-contract comparisons. No provider parser, semantic scorer, test card,
+qualification policy, fallback, second evidence store or consumer authorization
+was introduced. Existing ordinary browser and Node execution remain available.
+
+**Targeted comparison completed:** six existing PR39 revision-1 cases on Qwen4
+nonthinking, prompted JSON versus native schema, same semantic scorers, initial
+prompts and 2048 output / 8192 context. Extraction is a positive control;
+conflict/authority/proposal cover formatting; extension/approval adaptation retain
+substantive controls. Selection and public shape schemas were frozen before new
+scores. Schemas admit both correct and deliberately wrong semantic answers: no
+forced facts, source-ID allowlists or oracle constants.
+
+Both jobs completed: twelve scored case observations, sixteen generations; no
+failed/partial/unsupported/cancelled jobs, resource guard trips or token-limit
+termination. Strict shape-valid generations increased **3/8 to 8/8** and full
+semantic passes **1/6 to 3/6**. Native proposal earned 7/9 but remained incomplete;
+extension/provenance and approval-aware state updates still failed. All evidence
+remains discovery-only. Native requests are `provider-requested`, not universally
+attested enforcement. Shape validity does not establish semantic truth, grounding,
+correct approval, tool grants or authority. BML's single-fence JSON acceptance and
+SDK strict JSON remain distinct, unchanged observations.
+
+Native/prompted generated totals were 332/1095 tokens and evaluation wall times
+74.25/138.81 seconds. Shorter output explains much of the difference; one ordered,
+cache-reusing pair does not establish statistical performance superiority. Exact
+prepared inputs were 161–377 tokens; every request fits context plus reservation.
+Preflight, provider prompt/decode, SDK validation and request-inclusive timing are
+separate; reliable reasoning/visible token splits remain unavailable. Peak sampled
+RSS was 19.40/19.22 GiB, CPU 75.0/80.5 C and GPU 62/63 C. Swap and global resource
+contention are recorded, not assumed absent. Experimental services stopped;
+launcher/profile files restored byte for byte; production PIDs/arguments and
+HTTP-200 health preserved. No routing or production setting changed.
+
+**BML verification:** 95 Node tests, 203 Vitest tests, typecheck, build, definition/
+documentation freshness, both effective previews, 25 real-browser checks, exact
+answer/scorer/history replay, frozen digests, catalog and report byte reproduction.
+All 629 historical run files (287 raw JSON), 234 previous profile identities,
+conditions and qualifications, active scorers and supplemental model declarations
+are preserved. Two distinct discovery condition profiles are added. [Final-head BML CI](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49208989087)
+passed on `2b9466a458d572a5696137b2b77c15a7168f7b53`, including the installed
+SDK public import, tests, typecheck, build and Vite smoke. The complete
+PR39 campaign was not repeated. Initial BML CI exposed TypeScript's JSON-asset
+emission defect when git dependencies prepare below a `node_modules` path. The
+same SDK source reproduces that omission there and succeeds in a fresh external
+store; evaluated and fresh-install runtime assets are byte-identical. BML CI now
+uses a runner-temp store outside that path and smoke-imports the installed public
+SDK. No SDK behavior, approved pin, semantic scorer or raw result changed. See the
+[comparative/engineering report](https://github.com/jasonmcalpin/browser-model-lab/blob/2b9466a458d572a5696137b2b77c15a7168f7b53/docs/benchmarks/structured-output-mini-2026-12-14.md),
+[generated observations](https://github.com/jasonmcalpin/browser-model-lab/blob/2b9466a458d572a5696137b2b77c15a7168f7b53/docs/benchmarks/structured-output-mini-2026-12-14.generated.md)
+and [raw, operational, browser and replay evidence](https://github.com/jasonmcalpin/browser-model-lab/tree/2b9466a458d572a5696137b2b77c15a7168f7b53/docs/benchmarks/verification/structured-output-mini-2026-12-14).
 
 **Remaining limits:** bounded schema dialect; model/runtime support remains scoped
 and unknown where unverified; no universal native-enforcement attestation; dynamic
 validation needs applicable host code-generation permission; incomplete/refused or
 invalid output never supplies a validated value. Local validation is not factual
-truth or authorization. WP5 statistical reliability is next after WP4 completes;
-it has not started.
+truth or authorization. This BML campaign live verifies only Qwen4 nonthinking on
+the recorded local llama.cpp deployment. Hosted parity, browser-native enforcement,
+statistical reliability, full curation and autonomous competence remain unqualified.
+Observed metadata and matched argv do not attest model weights or deployment identity.
+WP5 statistical reliability is next after review/merge of the WP4 outcome; it has
+not started. No later work package was implemented.
 
 ## 5. Statistical reliability
 

@@ -106,3 +106,27 @@ recorded evidence remain unverified. The portable dialect is bounded; unsupporte
 provider constraints fail, and native request acceptance is not a universal
 schema-enforcement guarantee. Semantics, confidence intervals and consumer authority
 remain outside this SDK contract. WP5 has not started.
+
+
+## Approved dependency merge and completed targeted follow-up
+
+The integration-gate description above records the original SDK PR boundary.
+It is superseded operationally by the approved PR30 merge
+`1f8023b2d701567dedc5a878de241c9b890f6ce8`, after final-head CI on `f5b6dd5`
+and passing post-merge CI run 49205947127. Original SDK raw evidence is unchanged.
+
+[BML PR40](https://github.com/jasonmcalpin/browser-model-lab/pull/40) pins the
+merged dependency and completed the frozen two-condition comparison: twelve case
+observations and sixteen generations, with shape validity 3/8 to 8/8 and full
+semantic passes 1/6 to 3/6. Incorrect provenance/proposals and approval updates
+remain possible in valid JSON. All results are discovery-only; authorization is
+unchanged. See the authoritative [WP4 roadmap outcome](../DEVELOPMENT-ROADMAP.md#4-structured-output-interoperability)
+for comparative, verification, preservation and operational evidence links.
+BML and this roadmap PR remain unmerged for review. WP5 has not begun.
+
+The first BML clean-install CI failed because TypeScript omitted imported JSON
+when the dependency prepared below a `node_modules` path. This was reproduced;
+BML's CI store location was corrected without SDK changes. A fresh external-store
+installation has byte-identical runtime assets to the evaluated package. BML
+final-head CI run 49208989087 passed. Roadmap verification also ran `npm test`
+(128 passed) and checked unchanged WP1–3/WP5–8 sections and retained worklog history.
