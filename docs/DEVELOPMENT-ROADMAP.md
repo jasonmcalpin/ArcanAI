@@ -92,6 +92,8 @@ replay. Twenty-one production-browser checks passed in Chromium on the Mini,
 including desktop/mobile layout, keyboard focus, source links, historical/budget
 conditions, imports, error recovery and absence of inference/model/provider
 requests. Catalog freshness is now a CI check. See the
+[passing BML CI run](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49183624279)
+on PR38 head `9981221`, the
 [BML engineering report](https://github.com/jasonmcalpin/browser-model-lab/blob/9981221edce5fea8567db0b96c51ac66d87d04a2/docs/worklog/2026-12-13-capability-dashboard.md)
 and [machine-readable proof and screenshots](https://github.com/jasonmcalpin/browser-model-lab/tree/9981221edce5fea8567db0b96c51ac66d87d04a2/docs/benchmarks/verification/capability-dashboard-2026-12-13).
 
