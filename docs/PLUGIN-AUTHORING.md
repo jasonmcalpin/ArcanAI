@@ -233,3 +233,7 @@ host's operational guards; Mini verification reused BML's established sequential
 operator, memory/thermal guards and restoration conventions. See the
 [engineering report](worklog/2026-12-13-provider-conformance.md) for actual live
 conditions, applicability and limitations.
+
+## Structured responses
+
+Plugins may accept the public `PluginExecutionRequest.structuredOutput` contract. Map native formats at the provider boundary, reject ambiguous raw format options and preserve constraints. Report normalized `outputStatus` only when the protocol establishes it; emit `refusal-delta` separately where exposed. Run provider conformance v2. [Structured output contracts](STRUCTURED-OUTPUT.md) describe the portable subset and limitations. Built-in plugins retain the repository’s existing relative distribution bridge; externally packaged plugins use declared public ArcanAI dependencies.

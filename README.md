@@ -93,3 +93,5 @@ npm test
 - [Engineering guidance](docs/ENGINEERING-GUIDANCE.md)
 
 The same canonical execution cards and provider plugins should serve BML, Aether and future hosts. Hosts choose where cards live; no default `models/` or `testing/` directory is imposed by ArcanAI.
+
+Structured output: [portable contracts, provider differences and validation](docs/STRUCTURED-OUTPUT.md).
