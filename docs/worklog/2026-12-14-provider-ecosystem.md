@@ -2,7 +2,7 @@
 
 Implemented against ArcanAI merged main `e80e1f9e178eeb60ee2b119bf68e79b3c279c923`
 and BML merged main `16fd144bd68c08d8646ec816c3011ca22efbaa4a`.
-The final WP6 PR is for review and is not automatically merged. WP7 was not begun.
+[ArcanAI PR33](https://github.com/jasonmcalpin/ArcanAI/pull/33) is for review and is not automatically merged. WP7 was not begun.
 
 ## Prerequisites and authority
 

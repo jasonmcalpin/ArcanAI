@@ -437,8 +437,8 @@ path has scoped capabilities, registration, configuration and conformance eviden
 no duplicate parser or inferred universal compatibility. **Verification:** common
 suite, protocol-specific regressions, opt-in live checks and public package tests.
 **Dependencies:** WP1; WP4 where structured-output guarantees are required.
-**PRs/status:** WP6 implementation and verification complete on the review branch;
-final PR remains unmerged. See [provider ecosystem inventory](PROVIDER-ECOSYSTEM.md)
+**PRs/status:** [ArcanAI PR33](https://github.com/jasonmcalpin/ArcanAI/pull/33)
+contains the completed WP6 implementation and verification and remains unmerged for review. See [provider ecosystem inventory](PROVIDER-ECOSYSTEM.md)
 and [engineering report](worklog/2026-12-14-provider-ecosystem.md).
 
 **Outcome:** reviewed all ten candidates; retained the five existing plugins;
