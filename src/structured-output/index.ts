@@ -54,7 +54,8 @@ export function rejectStructuredOutputConflict(request:PluginExecutionRequest,fi
 /** Shape validity is separate from provider enforcement, semantic truth and tool authorization. */
 export function structuredOutputResult(prepared:StructuredOutputValidator,result:GenerateResult):StructuredOutputResult {
  const base={revision:policy.revision,mode:prepared.spec.mode,...(prepared.spec.schema?{schema:structuredClone(prepared.spec.schema)}:{}),...(prepared.spec.name?{name:prepared.spec.name}:{}),enforcement:prepared.spec.mode==='prompted-json'?'prompted' as const:'provider-requested' as const};
- if(result.status!=='success'||result.outputStatus==='incomplete')return {...base,status:'incomplete'};
+ if(result.status!=='success')return {...base,status:'not-evaluated'};
+ if(result.outputStatus==='incomplete')return {...base,status:'incomplete'};
  if(result.refusal||result.outputStatus==='refused')return {...base,status:'refused'};
  if(result.toolCalls?.length)return {...base,status:'tool-call'};
  if(result.outputStatus!=='complete')return {...base,status:'completion-unverified'};

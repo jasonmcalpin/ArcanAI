@@ -16,7 +16,7 @@ export interface StructuredOutputResult {
   mode: StructuredOutputRequest["mode"];
   /** Provider-requested is not independently verified decoding enforcement. */
   enforcement: "prompted" | "provider-requested";
-  status: "valid" | "invalid-json" | "schema-mismatch" | "incomplete" | "refused" | "tool-call" | "completion-unverified";
+  status: "valid" | "invalid-json" | "schema-mismatch" | "incomplete" | "refused" | "tool-call" | "completion-unverified" | "not-evaluated";
   value?: JsonValue;
   errors?: Array<{path:string;keyword:string;message:string}>;
 }

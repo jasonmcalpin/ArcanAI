@@ -198,7 +198,7 @@ export class ArcanAI {
         executionId, signal,
         log: (severity, message, data) => log(severity, instance.plugin.id, message, data)
       };
-      const pluginRequest = { model: card.execution.model, messages, options, providerOptions,...(structured?{structuredOutput:structured.spec}:{}) };
+      const pluginRequest = { model: card.execution.model, messages, options, providerOptions,...(structured?{structuredOutput:structuredClone(structured.spec)}:{}) };
       const run = instance.plugin.stream
         ? instance.plugin.stream(pluginRequest, context)
         : executeAsStream(instance.plugin.execute!.bind(instance.plugin), pluginRequest, context);

@@ -1,5 +1,5 @@
 import {validateMessagesSchema} from "./structured-output.js";
-import {rejectStructuredOutputConflict} from "arcanai";
+import {rejectStructuredOutputConflict} from "../../../dist/src/structured-output/index.js";
 import { sanitizeProviderError } from "../../../dist/src/errors.js";
 import descriptorData from "./descriptor.json" with { type: "json" };
 import { validatePluginDescriptor } from "../../../dist/src/capabilities.js";

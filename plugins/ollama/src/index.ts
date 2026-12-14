@@ -1,4 +1,4 @@
-import {rejectStructuredOutputConflict} from "arcanai";
+import {rejectStructuredOutputConflict} from "../../../dist/src/structured-output/index.js";
 import { sanitizeProviderError } from "../../../dist/src/errors.js";
 import supportedOptions from "./options.json" with { type: "json" };
 import descriptorData from "./descriptor.json" with { type: "json" };

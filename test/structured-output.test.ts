@@ -33,7 +33,7 @@ test('JSON syntax, schema mismatch, refusal, tools, unknown completion, partial 
  assert.equal(run({refusal:'No'}).status,'refused');
  assert.equal(run({outputStatus:'refused'}).status,'refused');
  assert.equal(run({outputStatus:'incomplete'}).status,'incomplete');
- assert.equal(run({status:'cancelled'}).status,'incomplete');
+ assert.equal(run({status:'cancelled'}).status,'not-evaluated');
  assert.equal(run({outputStatus:undefined}).status,'completion-unverified');
  assert.equal(run({toolCalls:[{id:'x',name:'tool',arguments:{}}]}).status,'tool-call');
  assert.equal(run({text:''}).status,'invalid-json');
