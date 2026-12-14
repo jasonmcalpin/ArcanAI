@@ -4,17 +4,17 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on merged ArcanAI `1130b6e` and BML `ba80c34`, plus the reviewed
-implementation boundaries linked below. WP2 is implemented and locally verified
-in BML PR38, awaiting review and merge. These are implementation findings, not
-universal runtime qualifications.
+status is based on merged ArcanAI `a6706e9` and BML `e1c1cae`, plus the reviewed
+implementation boundaries linked below. These are implementation findings, not
+universal runtime qualifications. All prior roadmap sections and main-branch
+security/registration boundaries are retained.
 
 | Order | Work package | Owner | Status | Dependency |
 | --- | --- | --- | --- | --- |
 | 1 | Provider conformance and capability discovery | ArcanAI | Merged and verified (PR27) | Existing provider/card contracts |
-| 2 | Model comparison and capability dashboard | BML | Implemented and verified; BML PR38 awaiting review | Existing immutable catalog and identity contracts; WP1 metadata where useful |
-| 3 | Knowledge curation gauntlet | BML | Next; not started | Test inventory, generators and deterministic scorer contracts |
-| 4 | Structured output interoperability | ArcanAI | Planned | WP1 capability provenance and conformance baseline |
+| 2 | Model comparison and capability dashboard | BML | Merged and verified (BML PR38; ArcanAI PR28) | Existing immutable catalog and identity contracts; WP1 metadata where useful |
+| 3 | Knowledge curation gauntlet | BML | Implemented and verified; BML PR39 awaiting review | Test inventory, generators and deterministic scorer contracts |
+| 4 | Structured output interoperability | ArcanAI | Next; not started | WP1 capability provenance and conformance baseline |
 | 5 | Statistical reliability | BML | Planned | Versioned fixture populations and evidence identity |
 | 6 | Provider ecosystem expansion | ArcanAI | Planned | WP1 conformance; demonstrated consumer requirements |
 | 7 | Software engineering and agent execution gauntlets | BML | Planned | Test cards, controlled tools and evidence lifecycle |
@@ -99,9 +99,15 @@ and [machine-readable proof and screenshots](https://github.com/jasonmcalpin/bro
 
 **Dependencies and status:** existing catalog schema, immutable raw evidence and
 historical identity contracts. [BML PR38](https://github.com/jasonmcalpin/browser-model-lab/pull/38)
-contains the complete implementation and verification; awaiting review and merge.
-No ArcanAI execution or dependency-integration PR is required. WP2 implementation
-is complete; final PRs are not automatically merged.
+merged as `e1c1cae104e6fd2ecd188dd3a85d49fba9c7efae`;
+[post-merge verification](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49191788767)
+passed. [ArcanAI PR28](https://github.com/jasonmcalpin/ArcanAI/pull/28) is merged
+as `a6706e9068e646c0ab80683a573ca9ab0dfb04a7`, retaining the intervening
+main-branch `.gitignore` change; its
+[post-merge CI](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49191818994)
+passed. Both prerequisites were already merged when WP3 began; no destructive
+branch reset or conflict replacement was needed. No ArcanAI execution or
+dependency-integration PR is required.
 
 **Remaining limitations:** the catalog has no linked process RAM, thermal or SSD
 consumption telemetry; these are unavailable, distinct from declared host capacity
@@ -112,8 +118,8 @@ access. Chromium and keyboard workflow verification do not establish cross-brows
 or complete accessibility conformance. No statistical confidence or downstream
 autonomous responsibility is inferred.
 
-**Next:** WP3 knowledge curation, with its independent coverage/requirements review.
-It has not begun. No later work package was implemented as part of WP2.
+**Follow-up:** WP3 knowledge curation is recorded below. No later work package
+was implemented as part of WP2.
 
 ## 3. Knowledge curation gauntlet
 
@@ -123,16 +129,66 @@ record/claim/revision/evidence fixtures, test cards, finite generators, graph an
 supported-claim validators, discovery and qualification separation. Existing tests
 already cover parts of this destination.
 
-**Changes:** review remaining coverage for free-form concept discovery, duplicates,
-material extensions, relationships, supersession, uncertainty and source retention;
-compose/version cards and gauntlet using existing infrastructure. No Taro ontology
-or dependency. **Acceptance:** distinct cases expose those capabilities with
-objective contracts and declared unmeasured semantics. **Verification:** independent
-fixture authority, alternative-valid/invalid answers, held-out variants, replay and
-representative live runs. **Dependencies:** existing test inventory and scorer
-revisioning. **PRs:** BML PR35/37 foundations; no WP3 PR. **Status/limitations:**
-planned; deterministic free-form coverage requires requirements review rather than
-an ungrounded lexical scorer or an automatic LLM judge.
+**Delivered changes:** sixteen declarative revision-1 conversation cards (twelve
+reference and four distinct held-out), one reusable gauntlet and four Mini plans.
+Coverage includes atomic extraction, concept grouping without supplied names,
+duplicate/extension decisions, directed relationships, conflicts, supersession,
+uncertainty, evidence-preserving merges, source isolation and two three-stage
+adaptive updates. The collection uses the existing `tests` suite, JSON-field/set/
+evidence rules, partial credit, critical failures and history executor. No new
+engine branch, scorer primitive, provider integration, schema, generator, runtime
+profile, model card or Taro dependency was required. Report/replay scripts project
+recorded fields or invoke the existing scorer; they are not a second score system.
+
+**Definition/execution review:** latest shared engineering guidance
+`19ae350d03cc05d652e96f2e743cf9c53b849589` was consulted, including updated
+independently editable definition ownership. This was a definition gap rather than
+a missing execution capability. Existing synthesis/epistemic tests remain intact.
+Cards, oracle examples, gauntlet and selected conditions were committed before
+inference; no post-score tuning, threshold changes or targeted reference additions.
+New cards are independently discoverable/selected through existing folder and
+Test Builder import conventions. Unsupported executable primitives remain rejected.
+
+**Acceptance and executed verification:** all four planned discovery jobs completed:
+64 scored case observations and 80 generations under common 2048 output / 8192
+context. Complete passes were Qwen3-4B 4/16, Qwen3-8B 5/16, Qwen4 nonthinking 8/16
+and Qwen4 thinking 12/16. No infrastructure/resource failure, cancellation,
+unsupported case or token-limit termination occurred. All results remain
+`discovery-only`; no model establishes complete curation qualification or execution
+authority. Thinking incurred about 2.77 times nonthinking evaluation wall time;
+much of its improvement involved output-format compliance, with remaining
+provenance and approval-update errors.
+
+Passed 87 Node and 199 Vitest tests, typecheck, build, generated-definition/docs
+freshness, exact immutable-answer scorer replay, all 80 model-visible/native
+histories, input/output context accounting, frozen digest checks, catalog byte
+reproduction and report reproducibility. All 617 historical run-directory files
+(including 283 raw JSON artifacts) and prior 230 profile qualifications are
+unchanged; four separate discovery profiles are added. Temporary operational files
+were restored byte for byte, experimental services stopped, and production process
+arguments and HTTP-200 health preserved. No ArcanAI dependency upgrade was needed.
+
+**PR/status:** [BML PR39](https://github.com/jasonmcalpin/browser-model-lab/pull/39)
+contains implementation and representative live evaluation; awaiting review and
+merge. See the [comparative/engineering report](https://github.com/jasonmcalpin/browser-model-lab/blob/ca8f576a37767203b15f8e8051e0d1ccb7c8685a/docs/benchmarks/knowledge-curation-mini-2026-12-14.md),
+[generated per-case observations](https://github.com/jasonmcalpin/browser-model-lab/blob/ca8f576a37767203b15f8e8051e0d1ccb7c8685a/docs/benchmarks/knowledge-curation-mini-2026-12-14.generated.md)
+and [operational/replay/preservation proof](https://github.com/jasonmcalpin/browser-model-lab/tree/ca8f576a37767203b15f8e8051e0d1ccb7c8685a/docs/benchmarks/verification/knowledge-curation-mini-2026-12-14).
+The final implementation and roadmap PRs are not automatically merged.
+
+**Remaining limitations:** concept-label quality, arbitrary overlapping/open-world
+ontologies and unsolicited-claim correctness are unmeasured. JSON-only conformance
+can mask otherwise correct values; the report separates those cases from semantic
+failures without weakening scores. One trial and four fixed held-out scenarios do
+not establish statistical reliability. Inputs are short supplied-record tasks, not
+long-context or retrieval qualification. Reasoning streams are observed, but
+reliable reasoning/visible token splits are unavailable. Shared/cache page charging,
+zram swap and global GPU/SSD activity limit exclusive resource attribution.
+All models fail the held-out approval-update trajectory. No autonomous curation,
+consumer routing or broad supervisory authority is demonstrated.
+
+**Next:** WP4 structured output interoperability, beginning with its own provider
+contract/requirements review. It has not started. No later work package is
+implemented as part of WP3.
 
 ## 4. Structured output interoperability
 
