@@ -129,3 +129,25 @@ testing. Optional execution-card model claims and instance runtime observations 
 not establish BML qualification. Legacy capability flags remain compatible; see
 [PLUGIN-AUTHORING.md](PLUGIN-AUTHORING.md) for effective support, exact context
 accounting, known provider combinations and report reproduction.
+
+## JSON assets in Git-dependency builds
+
+The SDK's root and plugin TypeScript projects explicitly include `src/**/*.json`.
+This ensures schemas, descriptors and policies are emitted even when a package
+manager runs Git-dependency `prepare` beneath `node_modules`. Consumers of the
+corrected revision do not need a special cache/store path or an asset-copy step.
+See the [installation regression and reproduction](verification/wp6-review-followup-2026-12-14.md).
+
+From an ArcanAI source checkout with compiler dependencies installed:
+
+```sh
+npm run test:consumer-install -- npm
+npm run test:consumer-install -- pnpm
+```
+
+These checks create disposable source/consumer directories, force clean builds
+and real Git-dependency preparation, import every public subpath, validate a
+structured fixture answer and typecheck the installed declarations. They use the
+selected manager's default cache/store settings. They require Git, Node 22+, npm
+and the selected manager (CI pins pnpm 10.15.0), plus registry access for normal
+dependency installation. No inference model, service or credentials are required.

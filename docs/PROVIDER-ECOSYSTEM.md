@@ -54,6 +54,14 @@ for source digests and exact limits. Optional provider features are not defects.
 | OpenRouter | Compatible Chat Completions subset, host-selected base URL/credential/model | Reuse parser. Added separate `delta.reasoning` normalization and ambiguity checks. Nonempty `reasoning_details` explicitly fails: signed/encrypted continuation cannot be reconstructed. No provider-routing options, model substitution, fallback or live compatibility claimed. |
 | AWS Bedrock | No bundled plugin | Defer pending consumer requirement and authorized account/region/model. Converse, event streams, IAM/SigV4 or bearer authentication, model permissions and reasoning blocks are distinct contracts; no raw Anthropic-over-Bedrock claim. No AWS dependency/credentials introduced. |
 
+## Embedding-provider requirements
+
+The [source-backed embedding assessment](EMBEDDING-REQUIREMENTS.md) reviews
+current AI Gateway, Taro and BML contracts. Embedding execution is deferred: the
+capability vocabulary exists, but no reviewed consumer requires a vector operation.
+Descriptors remain unsupported, and consumer ranking/index/authorization ownership
+remains separate from any future SDK provider execution.
+
 ## Gemini registration and configuration
 
 ```js

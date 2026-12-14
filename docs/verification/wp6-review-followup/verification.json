@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1",
+  "baselineCommit": "2f27e5465023ff83b714f4b4e35987bb2e1e7f39",
+  "verificationScope": "PR33 package/embedding review follow-up only",
+  "node": "22.22.2",
+  "typescript": "5.9.3",
+  "before": {
+    "status": "failed-as-expected",
+    "missingAsset": "dist/src/conformance/cases.json"
+  },
+  "consumerInstalls": [
+    {
+      "manager": "npm",
+      "managerVersion": "10.9.7",
+      "store": "/home/jasonmcalpin/.npm",
+      "storeRelocated": false,
+      "nestedBuild": "passed",
+      "jsonAssets": 12,
+      "gitDependencyPrepare": "passed",
+      "installedPublicExports": 9,
+      "structuredValidation": "passed",
+      "consumerTypecheck": "passed",
+      "temporaryResources": "removed in finally"
+    },
+    {
+      "manager": "pnpm",
+      "managerVersion": "10.15.0",
+      "store": "/tmp/.pnpm-store/v10",
+      "storeRelocated": false,
+      "nestedBuild": "passed",
+      "jsonAssets": 12,
+      "gitDependencyPrepare": "passed",
+      "installedPublicExports": 9,
+      "structuredValidation": "passed",
+      "consumerTypecheck": "passed",
+      "temporaryResources": "removed in finally"
+    }
+  ],
+  "tests": {
+    "passed": 153,
+    "failed": 0
+  },
+  "inferenceRequests": 0,
+  "embeddingDecision": "deferred; existing consumers have no vector operation requirement"
+}

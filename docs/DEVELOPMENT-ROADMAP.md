@@ -464,6 +464,14 @@ spend on remote services. These are integration observations, not model
 qualifications or sustained-load guarantees. **Next:** WP7, requiring a separate
 authorized task; not started in this delivery.
 
+**PR33 review follow-up:** package installation now explicitly includes source JSON
+in every TypeScript project; clean nested builds and Git-dependency consumers are
+checked through npm and pnpm without relocating their stores. See the
+[installation correction](verification/wp6-review-followup-2026-12-14.md).
+[Embedding requirements](EMBEDDING-REQUIREMENTS.md) were assessed against current
+consumer interfaces and explicitly deferred; no embedding operation or consumer
+policy was added. These corrections remain in PR33 for review, with WP7 unstarted.
+
 ## 7. Software engineering and agent execution gauntlets
 
 **Objective:** versioned evidence for comprehension, debugging, dependency and

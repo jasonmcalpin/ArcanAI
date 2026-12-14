@@ -1,0 +1,36 @@
+
+> arcanai@0.0.0 test:consumer-install
+> node scripts/verify-consumer-install.mjs npm
+
+
+> arcanai@0.0.0 build
+> tsc -p tsconfig.json && npm run build --workspace=@arcanai/plugin-ollama && npm run build --workspace=@arcanai/plugin-transformersjs && npm run build --workspace=@arcanai/plugin-openai-compatible && npm run build --workspace=@arcanai/plugin-openai && npm run build --workspace=@arcanai/plugin-anthropic && npm run build --workspace=@arcanai/plugin-gemini
+
+
+> @arcanai/plugin-ollama@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-transformersjs@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-openai-compatible@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-openai@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-anthropic@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-gemini@0.0.0 build
+> tsc -p tsconfig.json
+
+
+added 6 packages in 24s
+Installed public exports and structured-output validator passed
+{"manager":"npm","managerVersion":"10.9.7","store":"/home/jasonmcalpin/.npm","storeRelocated":false,"nestedBuild":"passed","jsonAssets":12,"gitDependencyPrepare":"passed","installedPublicExports":9,"structuredValidation":"passed","consumerTypecheck":"passed","temporaryResources":"removed in finally"}

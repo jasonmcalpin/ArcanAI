@@ -157,3 +157,11 @@ source digests identify candidate implementation evidence.
 
 WP6's scoped delivery is complete for review. WP7 software engineering and agent
 execution gauntlets is next in the authoritative roadmap and was not begun.
+
+## PR33 review follow-up
+
+The [installation correction](../verification/wp6-review-followup-2026-12-14.md)
+and [embedding requirement assessment](../EMBEDDING-REQUIREMENTS.md) address the
+two outstanding review requirements after `2f27e546`. Prior protocol and live
+evidence above is retained with its original source identity, not regenerated
+or silently reattributed to the corrected package build.
