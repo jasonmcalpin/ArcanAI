@@ -1,3 +1,4 @@
+import {rejectStructuredOutputConflict} from "../../../dist/src/structured-output/index.js";
 import { sanitizeProviderError } from "../../../dist/src/errors.js";
 import supportedOptions from "./options.json" with { type: "json" };
 import descriptorData from "./descriptor.json" with { type: "json" };
@@ -24,6 +25,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function makeBody(request: PluginExecutionRequest): Record<string, unknown> {
+  const structured=rejectStructuredOutputConflict(request,["format"]);
   validateToolHistory(request.messages);
   const options: JsonRecord = {};
   const root: Record<string, unknown> = {};
@@ -76,7 +78,7 @@ function makeBody(request: PluginExecutionRequest): Record<string, unknown> {
       ...(message.toolCallId ? { tool_call_id: message.toolCallId } : {})
     };
   });
-  return { model: request.model, messages, stream: true, ...root, options };
+  return { model: request.model, messages, stream: true, ...root,...(structured?.mode==="native-json"?{format:"json"}:structured?.mode==="native-schema"?{format:structured.schema}:{}), options };
 }
 
 /** Decode newline-delimited JSON without assuming UTF-8 or JSON lines align with TCP chunks. */
@@ -203,6 +205,7 @@ export function ollamaPlugin(config: OllamaPluginConfig): ModelPlugin {
           yield {
             type: "completed",
             finishReason: typeof packet.done_reason === "string" ? packet.done_reason : undefined,
+            ...(packet.done_reason==="length"?{outputStatus:"incomplete" as const}:packet.done_reason==="stop"?{outputStatus:"complete" as const}:{}),
             usage,
             providerMetadata,
             timings: {

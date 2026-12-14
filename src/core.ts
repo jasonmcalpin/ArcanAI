@@ -1,3 +1,4 @@
+import {prepareStructuredOutput,structuredOutputResult,type StructuredOutputValidator} from "./structured-output/index.js";
 import { discoverCapabilities, validatePluginDescriptor, validateCapabilityEvidence, validateLegacyCapabilities } from "./capabilities.js";
 import { errorDetails } from "./errors.js";
 import { ExecutionEvidence } from "./execution-evidence.js";
@@ -19,11 +20,13 @@ async function* executeAsStream(
   context: PluginExecutionContext
 ): AsyncIterable<PluginStreamEvent> {
   const response = await run(request, context);
+  if(response.refusal)yield {type:"refusal-delta",text:response.refusal};
   if (response.reasoning) yield { type: "reasoning-delta", text: response.reasoning };
   if (response.text) yield { type: "text-delta", text: response.text };
   yield {
     type: "completed",
     finishReason: response.finishReason,
+    ...(response.outputStatus?{outputStatus:response.outputStatus}:{}),
     usage: response.usage,
     timings: response.timings,
     providerMetadata: response.providerMetadata
@@ -72,6 +75,13 @@ export class ArcanAI {
   async *stream(request: GenerateRequest): AsyncIterable<ExecutionEvent> {
     const startedAt = performance.now();
     let evidence: ExecutionEvidence | undefined;
+    let structured: StructuredOutputValidator | undefined;
+    const finish=(r:GenerateResult):GenerateResult=>{
+      if(!structured)return r;
+      const start=performance.now(),output=structuredOutputResult(structured,r);
+      if(['valid','invalid-json','schema-mismatch'].includes(output.status))output.validationMs=performance.now()-start;
+      return {...r,structuredOutput:output,...(r.timings?{timings:{...r.timings,totalMs:performance.now()-startedAt}}:{})};
+    };
     const executionId = crypto.randomUUID();
     const card = parseModelCard(request.card);
     const timers = validateTimers(request.timers);
@@ -93,8 +103,8 @@ export class ArcanAI {
     const fail = (status: GenerateResult["status"], code: string, message: string, cause?: unknown): GenerateResult => {
       log("error", "arcanai", message);
       evidence?.failure(cause);
-      return { ...(evidence?.result(status,{code,message,...errorDetails(code,cause)}) ?? { executionId,status,error:{code,message} }),
-        ...(level !== "off" ? { diagnostics:structuredClone(diagnostics) } : {}) };
+      return finish({ ...(evidence?.result(status,{code,message,...errorDetails(code,cause)}) ?? { executionId,status,error:{code,message} }),
+        ...(level !== "off" ? { diagnostics:structuredClone(diagnostics) } : {}) });
     };
 
     const instanceId = request.instance ?? card.execution.instance;
@@ -175,7 +185,10 @@ export class ArcanAI {
         ...validateProviderOptions(card.execution.providerOptions),
         ...validateProviderOptions(request.providerOptions)
       };
-      const negotiation = requireCapabilities(instance, { ...request, card }, options);
+      const outputSpec=request.structuredOutput??card.execution.structuredOutput;
+      if(outputSpec!==undefined)structured=prepareStructuredOutput(outputSpec);
+      const requiredCapabilities=[...(request.requiredCapabilities??[]),...(structured?.spec.mode==='native-schema'?['jsonSchema' as const]:structured?.spec.mode==='native-json'?['jsonMode' as const]:[])];
+      const negotiation = requireCapabilities(instance, { ...request, card,requiredCapabilities }, options);
       if (negotiation) {
         yield { type: "failed", executionId, result: fail("unavailable", "UNSUPPORTED_CAPABILITY", negotiation) };
         return;
@@ -190,7 +203,7 @@ export class ArcanAI {
         executionId, signal,
         log: (severity, message, data) => log(severity, instance.plugin.id, message, data)
       };
-      const pluginRequest = { model: card.execution.model, messages, options, providerOptions };
+      const pluginRequest = { model: card.execution.model, messages, options, providerOptions,...(structured?{structuredOutput:structuredClone(structured.spec)}:{}) };
       const run = instance.plugin.stream
         ? instance.plugin.stream(pluginRequest, context)
         : executeAsStream(instance.plugin.execute!.bind(instance.plugin), pluginRequest, context);
@@ -206,7 +219,7 @@ export class ArcanAI {
         if (completion) throw new Error("plugin emitted an event after completion");
         evidence.observe(part);
         switch (part.type) {
-          case "text-delta": case "reasoning-delta":
+          case "text-delta": case "reasoning-delta": case "refusal-delta":
             yield {type:part.type,executionId,text:part.text}; break;
           case "tool-call-delta":
             yield {type:"tool-call-delta",executionId,delta:structuredClone(part.delta)};break;
@@ -229,8 +242,8 @@ export class ArcanAI {
       completed = true;
       yield {
         type: "completed", executionId,
-        result: { ...evidence.result("success"),
-          ...(level !== "off" ? {diagnostics:structuredClone(diagnostics)} : {}) }
+        result: finish({ ...evidence.result("success"),
+          ...(level !== "off" ? {diagnostics:structuredClone(diagnostics)} : {}) })
       };
     } catch (error) {
       completed = true;

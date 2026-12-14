@@ -3,6 +3,27 @@ export type DiagnosticLevel = "off" | "basic" | "verbose" | "trace";
 export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 export type JsonRecord = Record<string, JsonValue>;
 
+export interface StructuredOutputRequest {
+  mode: "prompted-json" | "native-json" | "native-schema";
+  /** Portable JSON Schema subset; never interpreted as code or fetched over a network. */
+  schema?: JsonRecord;
+  name?: string;
+}
+export interface StructuredOutputResult {
+  /** SDK-local JSON parsing and validation, separate from provider generation. */
+  validationMs?: number;
+  schema?: JsonRecord;
+  name?: string;
+  revision: string;
+  mode: StructuredOutputRequest["mode"];
+  /** Provider-requested is not independently verified decoding enforcement. */
+  enforcement: "prompted" | "provider-requested";
+  status: "valid" | "invalid-json" | "schema-mismatch" | "incomplete" | "refused" | "tool-call" | "completion-unverified" | "not-evaluated";
+  value?: JsonValue;
+  errors?: Array<{path:string;keyword:string;message:string}>;
+}
+export type OutputStatus = "complete" | "incomplete" | "refused";
+
 /** Structured content is shared by every host; plugin decides how to render it. */
 export type ContentPart =
   | { type: "text"; text: string }
@@ -25,7 +46,7 @@ export interface GenerationOptions {
 }
 
 export interface ExecutionCard {
-  schemaVersion: "1.0";
+  schemaVersion: "1.0" | "1.1";
   id: string;
   execution: {
     plugin: string;
@@ -39,6 +60,7 @@ export interface ExecutionCard {
     profile?: JsonRecord;
     /** Model-scoped claims, separate from plugin support and runtime observations. */
     capabilities?: CapabilityEvidence;
+    structuredOutput?: StructuredOutputRequest;
   };
 }
 
@@ -56,6 +78,7 @@ export interface PluginExecutionRequest {
   messages: Message[];
   options: GenerationOptions;
   providerOptions: JsonRecord;
+  structuredOutput?: StructuredOutputRequest;
 }
 
 export interface PluginExecutionContext {
@@ -96,6 +119,7 @@ export interface ToolCallDelta {
   argumentsDelta?: string;
 }
 export interface PluginFailureEvidence {
+  outputStatus?: OutputStatus;
   finishReason?: string;
   usage?: GenerationUsage;
   timings?: ProviderTimings;
@@ -104,6 +128,8 @@ export interface PluginFailureEvidence {
 
 export interface PluginExecutionResult {
   text: string;
+  refusal?: string;
+  outputStatus?: OutputStatus;
   reasoning?: string;
   finishReason?: string;
   usage?: GenerationUsage;
@@ -121,10 +147,11 @@ export interface ToolCall {
 export type PluginStreamEvent =
   | { type: "text-delta"; text: string }
   | { type: "reasoning-delta"; text: string }
+  | { type: "refusal-delta"; text: string }
   | { type: "tool-call-delta"; delta: ToolCallDelta }
   | { type: "tool-call"; toolCall: ToolCall }
   | { type: "progress"; message?: string }
-  | { type: "completed"; finishReason?: string; usage?: PluginExecutionResult["usage"]; timings?: ProviderTimings; providerMetadata?: JsonRecord };
+  | { type: "completed"; outputStatus?: OutputStatus; finishReason?: string; usage?: PluginExecutionResult["usage"]; timings?: ProviderTimings; providerMetadata?: JsonRecord };
 
 /** Legacy execute-only plugins are adapted to the same public stream contract. */
 export interface ModelPlugin {
@@ -183,6 +210,7 @@ export interface GenerateRequest {
   onDiagnostic?: (event: DiagnosticEvent) => void;
   /** Optional explicit requirements; unsupported or undeclared capabilities fail before provider invocation. */
   requiredCapabilities?: CapabilityName[];
+  structuredOutput?: StructuredOutputRequest;
   /** Exact prepared-token count supplied by the host/provider helper, never estimated by core. */
   context?: { preparedInputTokens: number; reservedOutputTokens: number };
   /** Optional request-local tightening of instance limits, never widening. */
@@ -195,6 +223,9 @@ export interface GenerateResult {
   status: ExecutionStatus;
   executionId: string;
   text?: string;
+  refusal?: string;
+  outputStatus?: OutputStatus;
+  structuredOutput?: StructuredOutputResult;
   reasoning?: string;
   finishReason?: string;
   usage?: PluginExecutionResult["usage"];
@@ -210,6 +241,7 @@ export type ExecutionEvent =
   | { type: "started"; executionId: string; instance: string; model: string }
   | { type: "text-delta"; executionId: string; text: string }
   | { type: "reasoning-delta"; executionId: string; text: string }
+  | { type: "refusal-delta"; executionId: string; text: string }
   | { type: "tool-call-delta"; executionId: string; delta: ToolCallDelta }
   | { type: "tool-call"; executionId: string; toolCall: ToolCall }
   | { type: "progress"; executionId: string; message?: string }

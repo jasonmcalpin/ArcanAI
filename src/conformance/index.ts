@@ -6,6 +6,7 @@ import type { CapabilityName, GenerateRequest, GenerateResult, PluginInstance, E
 export type ConformanceStatus='passed'|'failed'|'unsupported'|'not-evaluated'|'blocked'|'not-applicable';
 export interface ConformanceCase {
   id:string; capability:CapabilityName; status?:string; text?:string; reasoning?:string;
+  structuredOutput?:GenerateRequest['structuredOutput'];structuredStatus?:string;outputStatus?:string;refusal?:string;
   calls?:number; errorCode?:string; outputTokens?:number; captureReasoning?:boolean;
   dispatch?:boolean; recover?:boolean; evaluation?:string;
 }
@@ -32,9 +33,10 @@ export interface ConformanceReport {
   schemaVersion:'1'; suiteRevision:string; plugin:string; model:string;
   evidenceLevel:ConformanceHarness['evidenceLevel']; environment:Record<string,string>;
   checks:Array<{id:string;capability:CapabilityName;status:ConformanceStatus;detail?:string;
-    observations?:{status:string;finishReason?:string;eventTypes:string[];usage?:GenerateResult['usage'];timingFields:string[]}} >;
+    observations?:{status:string;finishReason?:string;eventTypes:string[];usage?:GenerateResult['usage'];timingFields:string[];structuredStatus?:string}} >;
 }
-export const conformanceCases:readonly Readonly<ConformanceCase>[] = Object.freeze(manifest.cases.map(x=>Object.freeze(x as ConformanceCase)));
+function freezeDefinition<T>(value:T):Readonly<T>{if(value&&typeof value==='object'){for(const child of Object.values(value))freezeDefinition(child);Object.freeze(value);}return value;}
+export const conformanceCases:readonly Readonly<ConformanceCase>[] = freezeDefinition(manifest.cases.map(x=>freezeDefinition(x as ConformanceCase)));
 const check=(ok:unknown,message:string)=>{if(!ok)throw new Error(message);};
 /** Adapter contract checks only. Never executes tool calls, scores models, retries, or probes implicitly. */
 export async function runPluginConformance(harness:ConformanceHarness):Promise<ConformanceReport> {
@@ -76,6 +78,7 @@ export async function runPluginConformance(harness:ConformanceHarness):Promise<C
       if(scenario.id==='text-limit')request.limits={maxOutputBytes:4};
       if(scenario.id==='call-limit')request.limits={maxToolCalls:1};
       if(scenario.id==='unknown-option')request.providerOptions={arcanai_unsupported_fixture_option:true};
+      if(scenario.structuredOutput)request.structuredOutput=structuredClone(scenario.structuredOutput);
       const events:ExecutionEvent[]=[];
       for await(const event of engine.stream(request)) {
         events.push(event);
@@ -85,8 +88,9 @@ export async function runPluginConformance(harness:ConformanceHarness):Promise<C
       check(terminals.length===1&&events.at(-1)===terminals[0],'Expected exactly one final terminal event');
       const result=terminals[0]!.result;
       entry.observations={status:result.status,...(result.finishReason?{finishReason:result.finishReason}:{}),
-        eventTypes:events.filter(e=>e.type!=='heartbeat').map(e=>e.type),...(result.usage?{usage:result.usage}:{}),timingFields:Object.keys(result.timings??{}).sort()};
+        eventTypes:events.filter(e=>e.type!=='heartbeat').map(e=>e.type),...(result.usage?{usage:result.usage}:{}),timingFields:Object.keys(result.timings??{}).sort(),...(result.structuredOutput?{structuredStatus:result.structuredOutput.status}:{})};
       check(result.status===scenario.status,`Expected ${scenario.status}, received ${result.status}`);
+      if(scenario.structuredStatus)check(result.structuredOutput?.status===scenario.structuredStatus,'Structured result classification differs');
       if(scenario.text!==undefined)check(result.text===scenario.text,'Visible text not preserved');
       if(scenario.reasoning!==undefined)check(result.reasoning===scenario.reasoning,'Reasoning text not preserved separately');
       if(scenario.captureReasoning===false)check(result.reasoning===undefined,'Retained private reasoning was not disabled');

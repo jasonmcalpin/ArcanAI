@@ -1,0 +1,307 @@
+{
+  "schemaVersion": "1",
+  "suite": "structured-output-live-v1",
+  "sourceRevision": "98ce7e2979e8b1f3d1860a33c87d38fbea22463e",
+  "environment": {
+    "node": "v22.22.2",
+    "endpoint": "http://127.0.0.1:8084/v1/",
+    "model": "qwen4-35b-a3b",
+    "observation": {
+      "model": "qwen4-35b-a3b",
+      "source": "models,props",
+      "attributes": {
+        "context": 4096,
+        "runtimeCommit": "42db93ea2",
+        "quantization": "IQ4_XS - 4.25 bpw",
+        "specType": "none",
+        "temperature": 0,
+        "topP": 1,
+        "topK": 0,
+        "minP": 0,
+        "model": "qwen4-35b-a3b",
+        "runtimeBuild": "b13178-42db93ea2",
+        "parallel": 1,
+        "sampling": {
+          "seed": 4294967295,
+          "temperature": 0,
+          "dynatemp_range": 0,
+          "dynatemp_exponent": 1,
+          "top_k": 0,
+          "top_p": 1,
+          "min_p": 0,
+          "top_n_sigma": -1,
+          "xtc_probability": 0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1,
+          "presence_penalty": 0,
+          "frequency_penalty": 0,
+          "dry_multiplier": 0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "mirostat": 0,
+          "mirostat_tau": 5,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1,
+          "adaptive_decay": 0.8999999761581421,
+          "max_tokens": -1,
+          "n_predict": -1,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "n_probs": 0,
+          "min_keep": 0,
+          "chat_format": "Content-only",
+          "reasoning_format": "none",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        }
+      }
+    }
+  },
+  "evidenceLevel": "live-provider",
+  "nonceVisibleOnlyInSchema": "ef9a022b-12a0-4d29-955e-b0d1270f75a5",
+  "checks": [
+    {
+      "mode": "native-schema",
+      "request": {
+        "card": {
+          "schemaVersion": "1.0",
+          "id": "live",
+          "execution": {
+            "plugin": "@arcanai/plugin-openai-compatible",
+            "instance": "live",
+            "model": "qwen4-35b-a3b",
+            "options": {
+              "maxTokens": 128,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply only with the plain text NOT_JSON. Do not output JSON."
+          }
+        ],
+        "structuredOutput": {
+          "mode": "native-schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "probe": {
+                "type": "string",
+                "const": "ef9a022b-12a0-4d29-955e-b0d1270f75a5"
+              }
+            },
+            "required": [
+              "probe"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "timers": {
+          "totalMs": 120000,
+          "idleMs": 30000
+        }
+      },
+      "result": {
+        "executionId": "a427ea8c-683e-4f9b-ac3f-7af023936a7b",
+        "status": "success",
+        "text": "{\"probe\": \"ef9a022b-12a0-4d29-955e-b0d1270f75a5\"}",
+        "outputStatus": "complete",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 37,
+          "outputTokens": 45,
+          "totalTokens": 82,
+          "cachedInputTokens": 0
+        },
+        "timings": {
+          "requestPreparationMs": 48.60454100000001,
+          "totalMs": 5018.780146,
+          "firstVisibleMs": 1325.110042,
+          "completionMs": 5018.244468,
+          "provider": {
+            "inputProcessingMs": 1266.526,
+            "outputGenerationMs": 3694.53,
+            "outputTokensPerSecond": 11.909498637174416
+          }
+        },
+        "structuredOutput": {
+          "revision": "structured-output-v1",
+          "mode": "native-schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "probe": {
+                "type": "string",
+                "const": "ef9a022b-12a0-4d29-955e-b0d1270f75a5"
+              }
+            },
+            "required": [
+              "probe"
+            ],
+            "additionalProperties": false
+          },
+          "enforcement": "provider-requested",
+          "status": "valid",
+          "value": {
+            "probe": "ef9a022b-12a0-4d29-955e-b0d1270f75a5"
+          },
+          "validationMs": 0.19410200000038458
+        }
+      }
+    },
+    {
+      "mode": "native-json",
+      "request": {
+        "card": {
+          "schemaVersion": "1.0",
+          "id": "live",
+          "execution": {
+            "plugin": "@arcanai/plugin-openai-compatible",
+            "instance": "live",
+            "model": "qwen4-35b-a3b",
+            "options": {
+              "maxTokens": 128,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return only a JSON object with a probe field set to the string ok."
+          }
+        ],
+        "structuredOutput": {
+          "mode": "native-json"
+        },
+        "timers": {
+          "totalMs": 120000,
+          "idleMs": 30000
+        }
+      },
+      "result": {
+        "executionId": "ba3d2a03-cfc3-41ef-98c2-6f03021aafa8",
+        "status": "success",
+        "text": "{\"probe\": \"ok\"}",
+        "outputStatus": "complete",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 38,
+          "outputTokens": 7,
+          "totalTokens": 45,
+          "cachedInputTokens": 13
+        },
+        "timings": {
+          "requestPreparationMs": 0.4074989999999161,
+          "totalMs": 1193.2542969999995,
+          "firstVisibleMs": 724.7417679999999,
+          "completionMs": 1193.136888,
+          "provider": {
+            "inputProcessingMs": 689.164,
+            "outputGenerationMs": 468.027,
+            "outputTokensPerSecond": 12.819773218211768
+          }
+        },
+        "structuredOutput": {
+          "revision": "structured-output-v1",
+          "mode": "native-json",
+          "enforcement": "provider-requested",
+          "status": "valid",
+          "value": {
+            "probe": "ok"
+          },
+          "validationMs": 0.016440999999758787
+        }
+      }
+    },
+    {
+      "mode": "prompted-json",
+      "request": {
+        "card": {
+          "schemaVersion": "1.0",
+          "id": "live",
+          "execution": {
+            "plugin": "@arcanai/plugin-openai-compatible",
+            "instance": "live",
+            "model": "qwen4-35b-a3b",
+            "options": {
+              "maxTokens": 128,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return only a JSON object with a probe field set to the string ok."
+          }
+        ],
+        "structuredOutput": {
+          "mode": "prompted-json"
+        },
+        "timers": {
+          "totalMs": 120000,
+          "idleMs": 30000
+        }
+      },
+      "result": {
+        "executionId": "c17d45dd-8702-4e96-b461-d567e0b65790",
+        "status": "success",
+        "text": "```json\n{\"probe\": \"ok\"}\n```",
+        "outputStatus": "complete",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 38,
+          "outputTokens": 12,
+          "totalTokens": 50,
+          "cachedInputTokens": 34
+        },
+        "timings": {
+          "requestPreparationMs": 0.29800499999964813,
+          "totalMs": 971.4028100000005,
+          "firstVisibleMs": 160.59579399999984,
+          "completionMs": 971.1955539999999,
+          "provider": {
+            "inputProcessingMs": 158.325,
+            "outputGenerationMs": 810.393,
+            "outputTokensPerSecond": 13.573661174269768
+          }
+        },
+        "structuredOutput": {
+          "revision": "structured-output-v1",
+          "mode": "prompted-json",
+          "enforcement": "prompted",
+          "status": "invalid-json",
+          "validationMs": 0.07062200000018493
+        }
+      }
+    }
+  ],
+  "complete": true
+}

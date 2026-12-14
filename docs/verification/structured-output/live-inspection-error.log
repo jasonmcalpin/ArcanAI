@@ -1,0 +1,21 @@
+Dec 13 22:14:56 mini.com systemd[3632]: Started arcanai-structured-probe.service - [systemd-run] /usr/bin/python3 .artifacts/wp4/live-operator.py.
+Dec 13 22:15:05 mini.com python3[819443]: node:internal/deps/undici/undici:14976
+Dec 13 22:15:05 mini.com python3[819443]:       Error.captureStackTrace(err);
+Dec 13 22:15:05 mini.com python3[819443]:             ^
+Dec 13 22:15:05 mini.com python3[819443]: TypeError: Failed to construct 'Request': member signal is not of type AbortSignal.
+Dec 13 22:15:05 mini.com python3[819443]:     at node:internal/deps/undici/undici:14976:13
+Dec 13 22:15:05 mini.com python3[819443]:     at async json (file:///home/jasonmcalpin/ai/ArcanAI/plugins/openai-compatible/dist/inspection.js:3:22)
+Dec 13 22:15:05 mini.com python3[819443]:     at async inspectOpenAICompatibleRuntime (file:///home/jasonmcalpin/ai/ArcanAI/plugins/openai-compatible/dist/inspection.js:15:23)
+Dec 13 22:15:05 mini.com python3[819443]:     at async file:///home/jasonmcalpin/ai/ArcanAI/scripts/structured-output-live.mjs:11:19
+Dec 13 22:15:05 mini.com python3[819443]: Node.js v22.22.2
+Dec 13 22:15:06 mini.com python3[819360]: detected unhandled Python exception in '.artifacts/wp4/live-operator.py'
+Dec 13 22:15:06 mini.com python3[819360]: Traceback (most recent call last):
+Dec 13 22:15:06 mini.com python3[819360]:   File "/home/jasonmcalpin/ai/ArcanAI/.artifacts/wp4/live-operator.py", line 17, in <module>
+Dec 13 22:15:06 mini.com python3[819360]:     subprocess.run(['node','scripts/structured-output-live.mjs','http://127.0.0.1:8084/v1/',profile['model'],'docs/verification/structured-output/live-mini.json'],check=True)
+Dec 13 22:15:06 mini.com python3[819360]:     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 13 22:15:06 mini.com python3[819360]:   File "/usr/lib64/python3.14/subprocess.py", line 578, in run
+Dec 13 22:15:06 mini.com python3[819360]:     raise CalledProcessError(retcode, process.args,
+Dec 13 22:15:06 mini.com python3[819360]:                              output=stdout, stderr=stderr)
+Dec 13 22:15:06 mini.com python3[819360]: subprocess.CalledProcessError: Command '['node', 'scripts/structured-output-live.mjs', 'http://127.0.0.1:8084/v1/', 'qwen4-35b-a3b', 'docs/verification/structured-output/live-mini.json']' returned non-zero exit status 1.
+Dec 13 22:15:06 mini.com systemd[3632]: arcanai-structured-probe.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 22:15:06 mini.com systemd[3632]: arcanai-structured-probe.service: Failed with result 'exit-code'.

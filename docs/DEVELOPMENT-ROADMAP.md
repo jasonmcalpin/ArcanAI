@@ -4,7 +4,7 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on merged ArcanAI `a6706e9` and BML `e1c1cae`, plus the reviewed
+status is based on merged ArcanAI `043b3fb` and BML `22e5faa`, plus the reviewed
 implementation boundaries linked below. These are implementation findings, not
 universal runtime qualifications. All prior roadmap sections and main-branch
 security/registration boundaries are retained.
@@ -13,8 +13,8 @@ security/registration boundaries are retained.
 | --- | --- | --- | --- | --- |
 | 1 | Provider conformance and capability discovery | ArcanAI | Merged and verified (PR27) | Existing provider/card contracts |
 | 2 | Model comparison and capability dashboard | BML | Merged and verified (BML PR38; ArcanAI PR28) | Existing immutable catalog and identity contracts; WP1 metadata where useful |
-| 3 | Knowledge curation gauntlet | BML | Implemented and verified; BML PR39 awaiting review | Test inventory, generators and deterministic scorer contracts |
-| 4 | Structured output interoperability | ArcanAI | Next; not started | WP1 capability provenance and conformance baseline |
+| 3 | Knowledge curation gauntlet | BML | Merged and verified (BML PR39; ArcanAI PR29) | Test inventory, generators and deterministic scorer contracts |
+| 4 | Structured output interoperability | ArcanAI | SDK implemented and verified; BML dependency/comparison pending | WP1 capability provenance and conformance baseline |
 | 5 | Statistical reliability | BML | Planned | Versioned fixture populations and evidence identity |
 | 6 | Provider ecosystem expansion | ArcanAI | Planned | WP1 conformance; demonstrated consumer requirements |
 | 7 | Software engineering and agent execution gauntlets | BML | Planned | Test cards, controlled tools and evidence lifecycle |
@@ -169,11 +169,13 @@ were restored byte for byte, experimental services stopped, and production proce
 arguments and HTTP-200 health preserved. No ArcanAI dependency upgrade was needed.
 
 **PR/status:** [BML PR39](https://github.com/jasonmcalpin/browser-model-lab/pull/39)
-contains implementation and representative live evaluation; awaiting review and
-merge. See the [comparative/engineering report](https://github.com/jasonmcalpin/browser-model-lab/blob/ca8f576a37767203b15f8e8051e0d1ccb7c8685a/docs/benchmarks/knowledge-curation-mini-2026-12-14.md),
+merged as `22e5faa9cd5ed9d197cbb3675d4b66a983156cfd`;
+[post-merge verification](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49199269472)
+passed. ArcanAI PR29 merged as `043b3fb2922738b61dcb5931ff02047720b37bfe`
+with [passing post-merge CI](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49199274493). See the [comparative/engineering report](https://github.com/jasonmcalpin/browser-model-lab/blob/ca8f576a37767203b15f8e8051e0d1ccb7c8685a/docs/benchmarks/knowledge-curation-mini-2026-12-14.md),
 [generated per-case observations](https://github.com/jasonmcalpin/browser-model-lab/blob/ca8f576a37767203b15f8e8051e0d1ccb7c8685a/docs/benchmarks/knowledge-curation-mini-2026-12-14.generated.md)
 and [operational/replay/preservation proof](https://github.com/jasonmcalpin/browser-model-lab/tree/ca8f576a37767203b15f8e8051e0d1ccb7c8685a/docs/benchmarks/verification/knowledge-curation-mini-2026-12-14).
-The final implementation and roadmap PRs are not automatically merged.
+These WP3 implementation and roadmap PRs are now merged.
 
 **Remaining limitations:** concept-label quality, arbitrary overlapping/open-world
 ontologies and unsolicited-claim correctness are unmeasured. JSON-only conformance
@@ -186,9 +188,8 @@ zram swap and global GPU/SSD activity limit exclusive resource attribution.
 All models fail the held-out approval-update trajectory. No autonomous curation,
 consumer routing or broad supervisory authority is demonstrated.
 
-**Next:** WP4 structured output interoperability, beginning with its own provider
-contract/requirements review. It has not started. No later work package is
-implemented as part of WP3.
+**Follow-up:** WP4 structured output interoperability is recorded below. No later
+work package was implemented as part of WP3.
 
 ## 4. Structured output interoperability
 
@@ -199,13 +200,45 @@ modes and explicitly authorized prompting, with validated output distinguished.
 WP1 verifies forwarding and baseline metadata only; a fixture response is not proof
 that a runtime enforced a schema.
 
-**Changes:** design required versus optional enforcement, schema dialects, refusal,
-partial/length output and local validation without provider-specific core branches.
-**Acceptance:** no silent native-to-prompted fallback; declared/enforced/prompted/
-validated evidence remains distinguishable. **Verification:** provider protocol
-fixtures, unsupported paths, malformed/partial results and authorized live checks.
-**Dependencies:** WP1 capabilities and provider differences. **PRs/status:** no WP4
-PR; planned. **Limitations:** no claim of universal JSON-schema enforcement now.
+**Implemented SDK contracts:** explicit prompted-JSON, native-JSON and native-schema
+requests; model/runtime capability negotiation; bounded portable schema definitions
+and local validation; preserved raw text and separate validated values; refusal and
+incomplete output normalization; execution-card 1.1 defaults; no automatic fallback,
+repair, retries, prompt mutation, routing or tool authorization. Plugins own native
+serialization. Existing 1.0/raw-provider contracts remain compatible, with conflicting
+format settings rejected. See [contracts](STRUCTURED-OUTPUT.md) and the
+[engineering report](worklog/2026-12-14-structured-output.md).
+
+**Executed verification:** 128 tests/builds/public exports; shared conformance v2
+with no failed/blocked protocol checks; opt-in installed llama.cpp/Qwen4 native JSON
+and schema requests, including a schema-only random nonce against a contradictory
+prompt. Prompted fenced JSON remains an observed format limitation, not repaired
+output. Source snapshots, partial/usage/timing evidence and restoration are retained.
+Hosted protocols are simulated, not paid/live verified. The initial probe invocation
+error is retained and corrected; no model/provider failure is invented.
+
+**Dependency/status:** [ArcanAI PR30](https://github.com/jasonmcalpin/ArcanAI/pull/30)
+is the necessary SDK dependency review boundary. Its
+[CI verification](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49204584631)
+passed at implementation/report head `73f75ef`. BML still pins an older approved revision. An approved merged SDK
+revision is required before the dependent BML upgrade; it will not pin an unmerged
+branch. The targeted comparison and final cross-repository WP4 delivery are therefore
+not yet complete. Final BML/reporting PRs remain for review, not automatic merge.
+
+**Targeted comparison:** six existing PR39 cases on Qwen4 nonthinking, prompted JSON
+versus native schema, same semantic scorers/prompts and 2048 output / 8192 context.
+Extraction is a positive control; conflict/authority/proposal cover formatting;
+extension/approval adaptation retain substantive controls. Schemas describe public
+shape, never forced correct answers. Twelve case observations/sixteen generations
+are planned, not a repeat of the full campaign. Results must distinguish SDK shape
+validity, BML semantic scoring, enforcement provenance and execution failures.
+
+**Remaining limits:** bounded schema dialect; model/runtime support remains scoped
+and unknown where unverified; no universal native-enforcement attestation; dynamic
+validation needs applicable host code-generation permission; incomplete/refused or
+invalid output never supplies a validated value. Local validation is not factual
+truth or authorization. WP5 statistical reliability is next after WP4 completes;
+it has not started.
 
 ## 5. Statistical reliability
 

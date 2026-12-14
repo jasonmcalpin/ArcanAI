@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "revision": "provider-conformance-v1",
+  "revision": "provider-conformance-v2",
   "cases": [
     {
       "id": "context-allocation",
@@ -230,13 +230,33 @@
       "id": "json-mode",
       "capability": "jsonMode",
       "text": "{\"ok\":true}",
-      "status": "success"
+      "status": "success",
+      "structuredOutput": {
+        "mode": "native-json"
+      },
+      "structuredStatus": "valid"
     },
     {
       "id": "json-schema",
       "capability": "jsonSchema",
       "text": "{\"ok\":true}",
-      "status": "success"
+      "status": "success",
+      "structuredOutput": {
+        "mode": "native-schema",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "structuredStatus": "valid"
     },
     {
       "id": "optional-image",
@@ -277,6 +297,96 @@
       "id": "optional-readiness",
       "capability": "readiness",
       "evaluation": "not-evaluated"
+    },
+    {
+      "id": "structured-schema-mismatch",
+      "capability": "jsonSchema",
+      "status": "success",
+      "text": "{\"ok\":\"wrong-type\"}",
+      "structuredOutput": {
+        "mode": "native-schema",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "structuredStatus": "schema-mismatch"
+    },
+    {
+      "id": "structured-invalid-json",
+      "capability": "jsonSchema",
+      "status": "success",
+      "text": "{\"ok\":",
+      "structuredOutput": {
+        "mode": "native-schema",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "structuredStatus": "invalid-json"
+    },
+    {
+      "id": "structured-incomplete",
+      "capability": "jsonSchema",
+      "status": "success",
+      "text": "{\"ok\":true}",
+      "structuredOutput": {
+        "mode": "native-schema",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "structuredStatus": "incomplete",
+      "outputStatus": "incomplete"
+    },
+    {
+      "id": "structured-refusal",
+      "capability": "jsonSchema",
+      "status": "success",
+      "text": "",
+      "structuredOutput": {
+        "mode": "native-schema",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "structuredStatus": "refused",
+      "refusal": "Not permitted"
     }
   ]
 }

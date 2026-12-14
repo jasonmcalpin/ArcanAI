@@ -17,7 +17,7 @@ export function errorDetails(code: string, cause?: unknown): Partial<NonNullable
     return {category,httpStatus,...([429,502,503,504,529].includes(httpStatus)?{retryable:true}:
       httpStatus<500||[501,505].includes(httpStatus)?{retryable:false}:{})};
   }
-  const categories: Record<string,ErrorCategory>={CANCELLED:'cancelled',IDLE_TIMEOUT:'timeout',EXECUTION_TIMEOUT:'timeout',
+  const categories: Record<string,ErrorCategory>={INVALID_STRUCTURED_OUTPUT:'invalid-request',OPTION_CONFLICT:'invalid-request',STRUCTURED_VALIDATOR_UNAVAILABLE:'unsupported',OUTPUT_SCHEMA_UNSUPPORTED:'unsupported',CANCELLED:'cancelled',IDLE_TIMEOUT:'timeout',EXECUTION_TIMEOUT:'timeout',
     UNSUPPORTED_CAPABILITY:'unsupported',UNSUPPORTED_OPTION:'unsupported',UNSUPPORTED_CONTENT:'unsupported',
     UNSUPPORTED_MESSAGE_ROLE:'unsupported',INVALID_OPTIONS:'invalid-request',INVALID_TOOL_HISTORY:'invalid-request',
     INVALID_RESPONSE:'malformed-response',STREAM_INCOMPLETE:'transport',PROVIDER_TRANSPORT_ERROR:'transport',

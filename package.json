@@ -14,9 +14,9 @@
     "conformance": "npm run build && node scripts/provider-conformance.mjs"
   },
   "devDependencies": {
+    "@huggingface/transformers": "4.3.2",
     "@types/node": "^22.0.0",
-    "typescript": "^5.8.3",
-    "@huggingface/transformers": "4.3.2"
+    "typescript": "^5.8.3"
   },
   "workspaces": [
     "plugins/*"
@@ -63,5 +63,8 @@
     "plugins/openai-compatible/dist/**",
     "plugins/openai/dist/**",
     "plugins/anthropic/dist/**"
-  ]
+  ],
+  "dependencies": {
+    "ajv": "8.20.0"
+  }
 }

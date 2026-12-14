@@ -1,3 +1,4 @@
+import {rejectStructuredOutputConflict} from "../../../dist/src/structured-output/index.js";
 import descriptorData from "./descriptor.json" with { type: "json" };
 import { validateToolHistory } from "../../../dist/src/tool-history.js";
 import { validatePluginDescriptor } from "../../../dist/src/capabilities.js";
@@ -72,6 +73,7 @@ function messagesToWire(messages: Message[]): unknown[] {
   return wire;
 }
 export function bodyFor(request: PluginExecutionRequest): Record<string, unknown> {
+  const structured=rejectStructuredOutputConflict(request,["response_format"]);
   const allowed = new Set(["tools", "tool_choice", "response_format", "seed", "stop", "frequency_penalty", "presence_penalty"]);
   const options: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(request.providerOptions)) {
@@ -89,6 +91,7 @@ export function bodyFor(request: PluginExecutionRequest): Record<string, unknown
     ...(request.options.topP === undefined ? {} : { top_p: request.options.topP }),
     ...(request.options.maxTokens === undefined ? {} : { max_tokens: request.options.maxTokens }),
     ...options,
+    ...(structured?.mode==='native-json'?{response_format:{type:'json_object'}}:structured?.mode==='native-schema'?{response_format:{type:'json_schema',json_schema:{name:structured.name??'result',strict:true,schema:structured.schema}}}:{}),
   };
 }
 async function* sseLines(stream: ReadableStream<Uint8Array>): AsyncGenerator<string> {
@@ -148,7 +151,7 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
     async *stream(request, context): AsyncIterable<PluginStreamEvent> {
       const body = bodyFor(request);
       if (context.signal.aborted) throw new OpenAICompatibleError("CANCELLED", "Execution cancelled");
-      let done = false, finish: string | undefined;
+      let done = false, finish: string | undefined,refused=false;
       const tools = new Map<number, ToolDelta>();
       let usage: GenerationUsage = {};
       let timings: ProviderTimings | undefined;
@@ -194,6 +197,7 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
           if (typeof choice.finish_reason === "string") finish = choice.finish_reason;
           if (record(choice.delta)) {
             const delta = choice.delta;
+            if(typeof delta.refusal==="string"&&delta.refusal){refused=true;yield {type:"refusal-delta",text:delta.refusal};}
             if (typeof delta.reasoning_content === "string" && delta.reasoning_content)
               yield { type:"reasoning-delta",text:delta.reasoning_content };
             if (typeof delta.content === "string" && delta.content)
@@ -249,7 +253,7 @@ export function openAICompatiblePlugin(config: OpenAICompatiblePluginConfig): Mo
         const call: ToolCall = { id: entry.id, name: entry.name, arguments: args as JsonRecord };
         yield { type: "tool-call", toolCall: call };
       }
-      yield { type: "completed", finishReason: finish, usage, ...(timings?{timings}:{}) };
+      yield { type: "completed", finishReason: finish, usage, ...(timings?{timings}:{}),...(refused||finish==="content_filter"?{outputStatus:"refused" as const}:finish==="length"?{outputStatus:"incomplete" as const}:["stop","tool_calls","function_call"].includes(finish)?{outputStatus:"complete" as const}:{}) };
       } catch(error) {
         let remaining=16384;
         const fragments=[...tools].sort(([a],[b])=>a-b).map(([index,part])=>{
