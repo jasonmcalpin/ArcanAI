@@ -4,7 +4,7 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on merged ArcanAI `e80e1f9` and BML `16fd144`, plus the reviewed
+status is based on merged ArcanAI `eb72f913` and BML `16fd144`, plus the reviewed
 implementation boundaries linked below. These are implementation findings, not
 universal runtime qualifications. All prior roadmap sections and main-branch
 security/registration boundaries are retained.
@@ -16,8 +16,8 @@ security/registration boundaries are retained.
 | 3 | Knowledge curation gauntlet | BML | Merged and verified (BML PR39; ArcanAI PR29) | Test inventory, generators and deterministic scorer contracts |
 | 4 | Structured output interoperability | ArcanAI + BML | Merged and verified (ArcanAI PR30/31; BML PR40) | WP1 capability provenance and conformance baseline |
 | 5 | Statistical reliability | BML | Merged and verified (BML PR41; ArcanAI PR32) | Versioned fixture populations and evidence identity |
-| 6 | Provider ecosystem expansion | ArcanAI | Implemented and verified; awaiting WP6 PR review | WP1 conformance; demonstrated consumer requirements |
-| 7 | Software engineering and agent execution gauntlets | BML | Planned | Test cards, controlled tools and evidence lifecycle |
+| 6 | Provider ecosystem expansion | ArcanAI | Merged and verified (PR33) | WP1 conformance; demonstrated consumer requirements |
+| 7 | Software engineering and agent execution gauntlets | BML | Implemented and verified; BML PR42 under review | Test cards, controlled tools and evidence lifecycle |
 | 8 | Evidence-informed selection | Authorized consumers, with ArcanAI/BML interfaces | Design only; separate consumer review required | Mature execution and qualification evidence; consumer-specific architecture review |
 
 ## 1. Provider conformance and capability discovery
@@ -438,7 +438,7 @@ no duplicate parser or inferred universal compatibility. **Verification:** commo
 suite, protocol-specific regressions, opt-in live checks and public package tests.
 **Dependencies:** WP1; WP4 where structured-output guarantees are required.
 **PRs/status:** [ArcanAI PR33](https://github.com/jasonmcalpin/ArcanAI/pull/33)
-contains the completed WP6 implementation and verification and remains unmerged for review. See [provider ecosystem inventory](PROVIDER-ECOSYSTEM.md)
+merged as `eb72f913a91f71f34afebc4ca33e48db53538e4b`. Final-head CI and [post-merge CI](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49425066077) passed before WP7 implementation. See [provider ecosystem inventory](PROVIDER-ECOSYSTEM.md)
 and [engineering report](worklog/2026-12-14-provider-ecosystem.md).
 
 **Outcome:** reviewed all ten candidates; retained the five existing plugins;
@@ -461,8 +461,8 @@ unsupported; text-only stateless scope is explicit. WebLLM and Bedrock are defer
 pending demonstrated consumer contracts. OpenRouter signed reasoning continuation
 fails explicitly. Candidate list is not a promise to implement every provider or
 spend on remote services. These are integration observations, not model
-qualifications or sustained-load guarantees. **Next:** WP7, requiring a separate
-authorized task; not started in this delivery.
+qualifications or sustained-load guarantees. **At WP6 delivery:** WP7 was not started. Its separately authorized outcome is
+recorded below.
 
 **PR33 review follow-up:** package installation now explicitly includes source JSON
 in every TypeScript project; clean nested builds and Git-dependency consumers are
@@ -470,22 +470,132 @@ checked through npm and pnpm without relocating their stores. See the
 [installation correction](verification/wp6-review-followup-2026-12-14.md).
 [Embedding requirements](EMBEDDING-REQUIREMENTS.md) were assessed against current
 consumer interfaces and explicitly deferred; no embedding operation or consumer
-policy was added. These corrections remain in PR33 for review, with WP7 unstarted.
+policy was added. These corrections are merged in PR33. WP7 pins the approved merge and verifies ordinary-store installation before retiring the BML installation workaround.
 
 ## 7. Software engineering and agent execution gauntlets
 
-**Objective:** versioned evidence for comprehension, debugging, dependency and
-architecture reasoning, bounded execution, decomposition, stopping and recovery.
-**Existing:** production/advanced controlled-tool and agent behavior cases; advanced
-reasoning planning, adaptation and systems cases; reusable cards and evidence.
-**Changes:** identify missing software-specific coverage, isolated executable
-fixtures and controlled capabilities without consumer coupling. **Acceptance:**
-reproducible artifacts and concrete correctness/invariant checks, independent
-qualification/discovery, bounded tools and cleanup. **Verification:** fixture
-solvability, deterministic scoring, malicious/failed tool paths, partial evidence
-and representative model runs. **Dependencies:** test cards and operational safety.
-**PRs/status:** BML PR35/37 foundations; no WP7 PR; planned. **Limitations:** narrow
-code cases cannot establish broad autonomous engineering authority.
+**Objective:** a reproducible engineering evaluation laboratory, including isolated
+work and actual longitudinal project evolution, guidance conditions, architectural
+invariants and cumulative efficiency. BML owns experiments, controlled tools,
+acceptance and evidence; ArcanAI retains execution/protocol/telemetry ownership.
+Engineering-guidelines owns authoritative skills, consumed as immutable versioned
+experimental data. Consumer production orchestration remains outside both.
+
+**Existing mechanisms reused:** Test Cards, variant/gauntlet composition,
+evaluation plans, native batch-aware controlled tool loop, public ArcanAI runtime
+client, exact prepared-input accounting, durable partial-evidence journal,
+statistical execution-consistency projection, generated catalog, Test Builder and
+capability dashboard. Existing historical scoring and raw artifacts remain intact.
+
+**Required new behavior implemented:** one Node-only engineering driver with
+bounded persistent workspaces, finite project-call/file/overlay acceptance,
+read-only execution namespaces and verified kernel resource ceilings. Scenarios,
+initial project variants, stage selection, requirements, guidance sources and
+policies are declarative. No challenge-specific engine branches, provider parser,
+unrestricted shell, production coding agent or parallel evidence store was added.
+
+**Experimental coverage:** source ownership comprehension; regression correction;
+behavior extension; independently owned definitions; genuinely new JSON delivery;
+ordered bounded batching; replaceable shared formatting; retirement of an obsolete
+channel; continued definition-only development with unchanged executable bytes.
+Actual resulting project state persists between stages; failed trajectories are
+never repaired from reference code. Starting architecture comparison uses embedded
+versus external definitions with equivalent initial observable behavior. Broader
+architectural quality remains human-reviewed rather than inferred from file counts.
+
+**Guidance and statistical contract:** no additional guidance versus pinned
+architecture-review/refactoring skills at engineering-guidelines
+`19ae350d03cc05d652e96f2e743cf9c53b849589`. Raw contents, paths, digests, instruction
+ordering and placement are recorded. Six planned trajectories, fourteen isolated
+tasks and four comprehension conditions across Qwen3-8B and Qwen4 nonthinking use
+8192 output/32768 context. One domain, no independent project sampling and fixed
+condition order justify descriptive comparisons only, with no population intervals
+or causal claims about skill effectiveness. WP8 remains unstarted.
+
+**Verification:** Linux namespace containment, actual cgroup limits, read-only
+project mounts, absent host credentials/network/oracles, bounded output/workspace,
+path/link rejection, cancellation and subsequent execution, dead-owner recovery
+with durable snapshot publication, both ideal starting architectures/all nine
+stages, actual state continuity, blocked-stage preservation and acceptance replay.
+Final verification passed 108 Node and 214 Vitest tests, typecheck/build,
+74-card inventory and frozen source/catalog/report freshness. Fourteen
+OS-dependent tests are explicitly skipped by default CI; the dedicated Mini run
+passed all 17 isolation tests. Real browser verification passed 25 dashboard and
+15 authoring/inspection checks, including browser export/CLI validation without
+inference. Replay matched all 63 measured engineering stages, preserved 11
+unmeasured states and found zero mismatches. Independent continuation checks
+compare the actual failed-stage state, canonical starting messages, guidance and
+acceptance contract. All 245 historical catalog profiles are unchanged; no
+historical raw artifact was modified or deleted. Seven new conditions add seven
+profiles to the existing catalog.
+
+**Representative live outcome:** four frozen reference jobs and three separately
+frozen diagnostic jobs were attempted. Of 78 planned stage/control observations,
+67 completed (including incorrect solutions), one is partial and ten are
+unexecuted. No engineering qualification is granted. Qwen3-8B passed three of nine
+embedded-baseline stages with either guidance condition; Qwen4 without additional
+guidance passed eight, while guided Qwen4 passed six before a partial retirement
+stage and blocked successor. Both Qwen4 conditions passed isolated refactoring
+and retirement. All comprehension controls failed the exact path-valued JSON
+contract, often with relevant prose; this is not evidence of absent comprehension.
+
+Skills produced mixed paired observations, with increased input overhead and no
+causal efficacy conclusion. Guided Qwen4 encountered a 120-second SDK idle timeout;
+subsequent independent tasks succeeded on the same client/runtime. Its separately
+identified exact-state continuation uses a bounded prefill-aware operational
+profile, preserves the failed attempt and still fails terminal/definition-only
+criteria. A new labels project authored without engine changes demonstrates
+visible verification failure/recovery; Qwen4 passes both stages and Qwen3-8B fails
+a hidden type check. No ideal project replacement or retroactive score repair.
+
+The embedded trajectories took approximately 513/483 seconds (8B none/skills)
+and 1075/1783 seconds (Qwen4 none/skills, last partial). Whole-plan costs cover
+different amounts of executed work and are not equivalent-workload comparisons.
+Provider usage, exact prepared input, preflight, generation and request-inclusive
+timing remain distinct; failed-request token usage and exact guidance/inspection
+splits are unavailable. Maximum observed Qwen4 process high-water memory was
+19.827 GiB; host swap reached 3.152 GiB and paging/SSD activity materially increased.
+No OOM or host guard stop was observed, but absence of production contention is
+not established. Production PIDs/arguments/configuration and health were preserved;
+experimental services and temporary resources are stopped/cleaned.
+
+**PR/status:** [BML PR42](https://github.com/jasonmcalpin/browser-model-lab/pull/42)
+contains implementation, immutable raw evidence, generated projections,
+[comparative report](https://github.com/jasonmcalpin/browser-model-lab/blob/87ccfd1736a39ca9925e59362271831dbc30e647/docs/benchmarks/engineering-lab-mini-2026-12-15.md),
+[laboratory contracts](https://github.com/jasonmcalpin/browser-model-lab/blob/87ccfd1736a39ca9925e59362271831dbc30e647/docs/ENGINEERING-LAB.md)
+and [verification evidence](https://github.com/jasonmcalpin/browser-model-lab/tree/87ccfd1736a39ca9925e59362271831dbc30e647/docs/benchmarks/verification/engineering-lab-mini-2026-12-15).
+Original reference (`64399b3`), diagnostic (`12e66c6`) and release (`5dcdc99`)
+source freezes remain separate. Lifecycle/replay/UI corrections do not redefine
+which source produced original observations. [Final-head BML CI](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49457757749)
+passed on `87ccfd1736a39ca9925e59362271831dbc30e647`, including ordinary-store
+installation, SDK public import, historical projections, engineering freeze,
+catalog, tests, typecheck, build and Vite smoke. Final PRs remain unmerged for review.
+
+**Dependency:** BML pins the approved merged WP6 revision `eb72f913...`; ordinary
+pnpm installation and SDK public imports pass without the retired store workaround.
+Final CI also exposed and corrected WP5 preparation deriving its historical SDK
+identity from the current package installation. The definition now pins the
+already-recorded old revision; study bytes remain identical to main, with no
+historical evaluation or score changes. No new ArcanAI execution contract was
+necessary. The separate roadmap PR changes
+only this authoritative document.
+
+**Remaining limitations:** small Node ESM projects only; Linux bubblewrap/user
+systemd prerequisites fail explicitly elsewhere. Browser cards can be authored and
+exported, while actual project execution is Node-only; no dedicated visual stage
+editor. Per-guidance/inspection token splits, sandbox peak memory, general code
+duplication and broad maintainability are unmeasured. Correlated stages are not
+independent samples. Passing named invariants does not establish production
+readiness or autonomous engineering authority. No production service/routing
+changes or WP8 implementation are authorized by this delivery. No complete
+nine-stage model trajectory passed. Only 8192 output and nonthinking conditions
+were tested; actual prepared input peaked at 6152 tokens, so allocated 32K is not
+dense long-context verification. Earlier placeholder-language requirements and
+sparse public feedback limit broader architecture conclusions; numerical turn
+ceilings were recorded in policy but not repeated in model prompts. Future
+research should vary independent projects, order, guidance revisions, public
+feedback and reasoning modes. **Next:** WP8 remains deferred pending separate
+consumer-specific architecture/requirements review and authorization.
 
 ## 8. Evidence-informed model selection
 
