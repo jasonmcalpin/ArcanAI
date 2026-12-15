@@ -643,9 +643,12 @@ Completed checks remain recorded, unknown snapshots remain null, and private
 visible-verification diagnostics do not enter model receipts. Missing/unexecuted
 variants have null outcomes; incomplete qualification ratios remain null with
 insufficient coverage rather than a fabricated zero or negative qualification.
-Future contract v3 observations have distinct existing catalog identity.
+Future contract v3 observations have distinct existing catalog identity. Cancellation or other unmeasured cases
+make collection completion partial rather than completed-with-failed-cases. A
+regression captures successful work followed by cancellation between cases;
+measured work remains preserved and unexecuted work remains null.
 
-Verification passed 109 Node and 232 Vitest tests (19 OS tests skipped by default),
+Release verification passed 109 Node and 233 Vitest tests (19 OS tests skipped by default),
 all 38 dedicated Mini isolation tests, typecheck/build, definition freshness and
 source/catalog/report checks. Targeted saved-state replay covers 27 stages from
 two affected Qwen3-8B trajectories and a Qwen4 mismatch control. Twenty-six stages
@@ -656,9 +659,9 @@ verification dispositions, not replacement scores. All seven original raw
 artifacts, original scores, generated summaries, all 252 catalog profiles and
 previous manifests remain unchanged. No model campaign was repeated, provider
 contract changed, production service altered or WP8 begun. The separate audit
-[audit report](https://github.com/jasonmcalpin/browser-model-lab/blob/3895a3c6c797a40bb9a64e2194617dcb4c7d932c/docs/benchmarks/verification/engineering-failure-semantics-2026-12-15/README.md)
-and [final-head BML CI](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49471003766)
-record this outcome. CI passed on `3895a3c6c797a40bb9a64e2194617dcb4c7d932c`,
+[audit report](https://github.com/jasonmcalpin/browser-model-lab/blob/5a074f364d6b80b233c11e08ebef3f0cf5f689e4/docs/benchmarks/verification/engineering-failure-semantics-2026-12-15/README.md)
+and [final-head BML CI](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49472162311)
+record this outcome. CI passed on `5a074f364d6b80b233c11e08ebef3f0cf5f689e4`,
 including the approved SDK installation/import, historical projections, frozen
 inputs, tests, typecheck/build and Vite smoke. PR42 and this roadmap PR remain
 unmerged for review.
