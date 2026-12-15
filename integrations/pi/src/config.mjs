@@ -37,7 +37,8 @@ export function validateConfiguration(config, catalog, pricing = { schemaVersion
     if (c.pricingId && !pricing.snapshots.some(p => p.id === c.pricingId && p.revision === c.pricingRevision)) throw new Error('Candidate pricing snapshot is unavailable');
   }
   for (const p of config.policies) {
-    if (new Set(p.measurements.map(r => r.id)).size !== p.measurements.length) throw new TypeError('Duplicate measurement IDs');
+    const rules = [...p.measurements, ...(p.costRules ?? [])];
+    if (new Set(rules.map(r => r.id)).size !== rules.length) throw new TypeError(`Duplicate policy rule IDs: ${p.id}`);
     for (const pref of p.preferences) if (![...p.measurements, ...(p.costRules ?? [])].some(r => r.id === pref.measurement)) throw new TypeError('Preference refers to an unknown measurement');
     for (const rule of p.costRules ?? []) {
       const observations = taskCosts.filter(t => rule.taskCostIds.includes(t.id));
@@ -65,10 +66,11 @@ export function validateConfiguration(config, catalog, pricing = { schemaVersion
     const profile = catalog.profiles.find(p => p.id === observation.profileId);
     if (!profile || observation.sources.some(source => !profile.evidence.some(e => e.artifact === source.artifact && e.artifactSha256 === source.sha256))) throw new Error('Task costs must reference exact BML profile evidence digests');
     for (const attempt of observation.attempts) {
+      const snapshot = pricing.snapshots.find(p => p.id === attempt.estimatedCost.pricingId && p.revision === attempt.estimatedCost.pricingRevision);
       if (attempt.estimatedCost.amount !== null) {
-        const snapshot = pricing.snapshots.find(p => p.id === attempt.estimatedCost.pricingId && p.revision === attempt.estimatedCost.pricingRevision);
         if (!snapshot || snapshot.revision !== attempt.estimatedCost.pricingRevision || digest(snapshot) !== attempt.estimatedCost.pricingDigest) throw new Error('Task estimate pricing binding mismatch');
       }
+      if (snapshot && attempt.estimatedCost.currency !== snapshot.currency) throw new TypeError(`Task estimate currency differs from pricing snapshot: ${observation.id}/${attempt.id}`);
     }
   }
   return { config, catalog, pricing, taskCosts };

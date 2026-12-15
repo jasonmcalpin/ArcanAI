@@ -137,3 +137,26 @@ consumer-visible causes and subsequent successful execution. SDK core unchanged.
 Reliability matching also requires populated model/runtime/dependency/hardware
 identity fields; two absent fields cannot count as compatible observations. The
 condition regression covers missing identity as well as conflicting context.
+
+## PR35 configuration validation corrections
+
+Before merge, reproduced two validation omissions against `7d62e84`: an estimate
+could retain a valid snapshot identity/digest while declaring another currency,
+and cost rules could reuse each other's or measurement rule IDs and overwrite
+shared metric entries. The focused pre-fix run produced five missing-exception
+failures (plus the two enclosing test failures); positive compatibility cases passed.
+
+The Pi configuration validator now requires each estimate's currency to match its
+resolved pricing snapshot, including measured zero and unavailable amounts. Known
+estimates still require the existing revision/digest binding; unavailable estimates
+without an available snapshot retain their existing null contract. No currency
+conversion is attempted, and independently reported charges keep their own currency.
+Each policy now has one unique-ID namespace spanning measurement and cost rules.
+The same IDs may still be used in a different policy.
+
+Executed `npm test` in `integrations/pi`: 33 tests pass, including the focused
+regressions and the existing Pi/provider/cost/recovery checks. `npm run check` and
+whitespace checks pass. Only this integration validator, its regression coverage
+and this worklog changed. No public signatures/schema changes, historical evidence
+edits, model campaigns, operational prerequisites or WP9 work. Final-head CI is
+recorded on PR35; the PR remains unmerged.
