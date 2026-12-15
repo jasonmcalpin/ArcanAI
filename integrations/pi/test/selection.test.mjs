@@ -41,11 +41,14 @@ test('incomplete qualification ratios remain unmeasured and WP5 intervals requir
   assert.equal(measurement(p,data.catalog,rule).value,1);
   p.currentQualification.testCollections[0].qualification.completeRequiredCoverage=false;
   assert.equal(measurement(p,data.catalog,rule).value,null);
+  p.protocol.profileId='fixture-protocol';p.execution.declaredHardware={machine:'synthetic'};
   const condition={model:{id:p.model.modelId,revision:p.model.revision,quantization:p.execution.dtype,adapter:{compatibilityProfileId:p.protocol.profileId}},runtime:Object.fromEntries(['engine','engineVersion','configurationId','context','accelerator'].map(k=>[k,p.execution[k]])),dependency:{arcanai:'fixture-sdk'},budget:128};
+  condition.runtime.hardware={machine:'synthetic'};
   p.evaluation.executionDependency='fixture-sdk';
   const c={condition,conditionDigest:digest(condition),publishedJobs:1,plannedJobs:1,strata:[{id:'fixture',planned:4,measured:4,unmeasured:0,confidenceInterval:{lower:0.5,upper:1}}]};
   data.catalog.reliability=[{id:'study',studyDigest:'a'.repeat(64),interpretation:'Synthetic finite-frame interval only',conditions:[c]}];
   const selector={id:'lower',dimension:'reliability',source:'reliability-study',studyId:'study',conditionDigest:c.conditionDigest,stratumId:'fixture',pointer:'/confidenceInterval/lower'};
   assert.equal(measurement(p,data.catalog,selector).value,0.5);
+  const saved=condition.runtime.engineVersion;delete condition.runtime.engineVersion;c.conditionDigest=digest(condition);selector.conditionDigest=c.conditionDigest;assert.equal(measurement(p,data.catalog,selector).value,null);condition.runtime.engineVersion=saved;c.conditionDigest=digest(condition);selector.conditionDigest=c.conditionDigest;
   p.execution.context=8192;assert.equal(measurement(p,data.catalog,selector).value,null);
 });

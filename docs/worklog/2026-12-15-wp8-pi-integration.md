@@ -133,3 +133,7 @@ Final failure review added package-owned bounded/sanitized cause records so an
 SDK-normalized aggregate cannot discard the original response-observer error or
 secondary response-cleanup code. A fault-injection regression verifies both
 consumer-visible causes and subsequent successful execution. SDK core unchanged.
+
+Reliability matching also requires populated model/runtime/dependency/hardware
+identity fields; two absent fields cannot count as compatible observations. The
+condition regression covers missing identity as well as conflicting context.
