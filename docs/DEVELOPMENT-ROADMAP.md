@@ -624,6 +624,45 @@ passed on `532c32b1a1e28658533cbb4dc16c439575a0f005`, including ordinary depende
 installation, frozen input integrity, preserved historical projections, tests,
 typecheck, build and Vite smoke. Both PR42 and this roadmap PR remain unmerged.
 
+**Failure-semantics audit before merge:** implementation guidance follows
+engineering-guidelines `785536ac8eca3bc79b1a0a6e002fdeb89e9ef6f6` and its new
+failure-semantics skill; original experimental guidance remains pinned unchanged.
+The remaining broad acceptance catch, missing-baseline default and cleanup-error
+replacement paths were reproduced with failing tests and corrected. Evaluator,
+infrastructure and unknown failures are unmeasured (`passed: null`). Only completed
+predicate observations establish negatives. A host-observed required entry-file
+absence is a genuine contract violation; loader/serializer uncertainty alone is
+not an incorrect functional answer. Typed workspace violations retain their own
+scope without failing an unmeasured unrelated predicate.
+
+Original error names, messages, codes, declared classifications, retryability,
+causes/aggregate errors and authorized diagnostics are preserved separately from
+normalization with explicit bounds. Primary and secondary failures survive probe
+cleanup, cancellation, stage/final snapshot and workspace disposal errors.
+Completed checks remain recorded, unknown snapshots remain null, and private
+visible-verification diagnostics do not enter model receipts. Missing/unexecuted
+variants have null outcomes; incomplete qualification ratios remain null with
+insufficient coverage rather than a fabricated zero or negative qualification.
+Future contract v3 observations have distinct existing catalog identity.
+
+Verification passed 109 Node and 232 Vitest tests (19 OS tests skipped by default),
+all 38 dedicated Mini isolation tests, typecheck/build, definition freshness and
+source/catalog/report checks. Targeted saved-state replay covers 27 stages from
+two affected Qwen3-8B trajectories and a Qwen4 mismatch control. Twenty-six stages
+retain identical boolean observations; the remaining stage has 19 historical
+loader-only false-to-null verification differences. Three other loader negatives
+remain supported by independently observed entry-file absence. These are new
+verification dispositions, not replacement scores. All seven original raw
+artifacts, original scores, generated summaries, all 252 catalog profiles and
+previous manifests remain unchanged. No model campaign was repeated, provider
+contract changed, production service altered or WP8 begun. The separate audit
+[audit report](https://github.com/jasonmcalpin/browser-model-lab/blob/3895a3c6c797a40bb9a64e2194617dcb4c7d932c/docs/benchmarks/verification/engineering-failure-semantics-2026-12-15/README.md)
+and [final-head BML CI](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49471003766)
+record this outcome. CI passed on `3895a3c6c797a40bb9a64e2194617dcb4c7d932c`,
+including the approved SDK installation/import, historical projections, frozen
+inputs, tests, typecheck/build and Vite smoke. PR42 and this roadmap PR remain
+unmerged for review.
+
 **Remaining limitations:** small Node ESM projects only; Linux bubblewrap/user
 systemd prerequisites fail explicitly elsewhere. Browser cards can be authored and
 exported, while actual project execution is Node-only; no dedicated visual stage
