@@ -4,7 +4,7 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on merged ArcanAI `eb72f913` and BML `16fd144`, plus the reviewed
+status is based on merged ArcanAI `cf1c25a` and BML `484fe10`, plus the reviewed
 implementation boundaries linked below. These are implementation findings, not
 universal runtime qualifications. All prior roadmap sections and main-branch
 security/registration boundaries are retained.
@@ -17,8 +17,9 @@ security/registration boundaries are retained.
 | 4 | Structured output interoperability | ArcanAI + BML | Merged and verified (ArcanAI PR30/31; BML PR40) | WP1 capability provenance and conformance baseline |
 | 5 | Statistical reliability | BML | Merged and verified (BML PR41; ArcanAI PR32) | Versioned fixture populations and evidence identity |
 | 6 | Provider ecosystem expansion | ArcanAI | Merged and verified (PR33) | WP1 conformance; demonstrated consumer requirements |
-| 7 | Software engineering and agent execution gauntlets | BML | Implemented and verified; BML PR42 under review | Test cards, controlled tools and evidence lifecycle |
-| 8 | Evidence-informed selection | Authorized consumers, with ArcanAI/BML interfaces | Design only; separate consumer review required | Mature execution and qualification evidence; consumer-specific architecture review |
+| 7 | Software engineering and agent execution gauntlets | BML | Merged and verified (BML PR42; ArcanAI PR34) | Test cards, controlled tools and evidence lifecycle |
+| 8 | Evidence-informed selection: public Pi integration | Separate Pi integration package, with public ArcanAI/BML interfaces | Implemented; release verification and PR review recorded below | Merged WPs1–7; consumer-specific review |
+| 9 | Public SDK packaging, publication and adoption | ArcanAI + integration/evidence package owners | Planned follow-up; not implemented by WP8 | WP8 review; release ownership and publication decisions |
 
 ## 1. Provider conformance and capability discovery
 
@@ -683,16 +684,110 @@ research should vary independent projects, order, guidance revisions, public
 feedback and reasoning modes. **Next:** WP8 remains deferred pending separate
 consumer-specific architecture/requirements review and authorization.
 
-## 8. Evidence-informed model selection
+**WP7 merge reconciliation:** BML PR42 merged as `484fe10` and ArcanAI PR34 as
+`cf1c25a`; both post-merge CI runs passed. Earlier unmerged-status statements above
+record their historical review checkpoints. WP8 starts from those merged trees.
 
-**Objective:** enable authorized consumers to combine BML behavior evidence with
-ArcanAI effective execution capabilities. **Existing:** independently versioned
-BML catalog and ArcanAI discovery; application routing remains application-owned.
-**Changes:** separate consumer-specific architecture and requirements review,
-evidence freshness/identity matching, policy and failure behavior. **Acceptance:**
-no implicit authorization, provider/model substitution or authority from aggregate
-scores; unknown/stale evidence is visible. **Verification:** consumer policy tests,
-replay, incompatible identity and degraded-runtime scenarios. **Dependencies:**
-consumer review and mature evidence, particularly WPs1/2/5. **PRs/status:** no WP8
-PR; explicitly deferred. **Limitations:** no AI Gateway, Taro or application routing
-implementation is authorized by WP1.
+## 8. Evidence-informed model selection — public Pi integration
+
+**Objective and authorized consumer:** Pi is the first external consumer, through
+its supported extension/provider/package mechanisms. It replaces the earlier
+unnamed-consumer deferral for this work package. ArcanAI remains host-independent;
+BML remains an independent evaluator. Pi-specific behavior and selection policy
+live in the separately installable `@arcanai/pi-integration` package under
+`integrations/pi`, outside the SDK package/workspaces. Neither core acquires a Pi
+or private-repository dependency. Pantheon, Aether, Taro, AI Gateway and Code
+Gauntlet retain their own integration and policy ownership.
+
+**Consumer architecture review:** reviewed current Pi provider, extension and
+package documentation at `9073d367` and the published 1.10.0 package contracts.
+Uses `registerProvider`, Pi's actual package loader, commands, model registry,
+`setModel` and assistant stream events. ArcanAI performs inference through its
+existing public SDK and explicitly registered OpenAI-compatible/Ollama plugins.
+Pi continues to own tool authorization and execution. There is no fork, second
+provider parser, gateway requirement, SDK routing policy or BML inference engine.
+No core public execution or usage contract changed.
+
+**Implemented behavior:** versioned JSON consumer policies combine pinned BML
+profiles/observations and effective ArcanAI capabilities. They express capability
+requirements, known resource floors, evidence age/status, scoped performance and
+reliability thresholds, cost filters and lexicographic preferences. WP5 intervals
+require matching model/runtime/hardware/protocol/dependency/budget conditions and
+retain their finite-frame interpretation. Partial/incompatible/missing evidence
+stays unavailable; discovery evidence is never promoted to model qualification.
+Every decision records selected/rejected candidates, reasons, unavailable metrics,
+source/policy digests and limited identity assurance. Requests revalidate; failures
+never silently switch the selected model or reduce its approved output budget.
+
+**Cost contracts:** BML's existing pricing/task-cost specification had no executable
+interchange schema. Optional version-1 public pricing and task-cost schemas in [BML PR43](https://github.com/jasonmcalpin/browser-model-lab/pull/43) now
+separate measured nullable usage, versioned/provenanced price definitions,
+estimates and reported charges. API, subscription, local, self-hosted and unknown
+cost conditions remain distinct. Per-attempt failure/retry costs are retained;
+incomplete coverage yields unavailable task totals. Consumer policies can compare
+same-task observations and impose recorded-task budget admission. No unavailable
+price is treated as free; no future spending enforcement, billing/quota ledger or
+new historical cost-per-success study is claimed. Existing evidence/catalog bytes
+remain unchanged. See BML's `docs/COST-EVIDENCE.md` and the package cost module.
+
+**Pi accounting compatibility:** numeric display requirements cannot represent all
+SDK unknowns. Nullable diagnostics/session records remain authoritative, distinguish
+measured zero from unknown, and visibly label placeholders. Placeholders never feed
+selection, our estimates, qualification or budget checks. Measured consistent
+input/output totals are required for successful Pi compaction accounting; unknown
+totals yield an integration error with partial output retained. Cache-active
+requests/history are blocked where missing cache-write splits would fabricate
+cache analysis. Warming is not advertised and is vetoed. Third-party budgets that
+read numeric display fields are unsupported; no built-in monetary spending limit
+was found in the reviewed Pi session/agent paths. Core accounting remains unchanged.
+
+**Verification and delivery:** the WP8 worklog records executed SDK/BML/package
+checks, actual Pi session/package loading, deterministic HTTP integration and
+recovery scenarios, cost regression tests, isolated packed installation and source/
+historical preservation. The working example runs Pi against an explicitly labeled
+synthetic protocol service. It is not a model campaign or a model-quality claim.
+PRs remain unmerged for review; final commit/CI references are recorded on the PRs.
+
+**Operational prerequisites:** initial public npm/Git installation and Node >=22.19
+are required. Pi 1.10.0 is independently installed. Operators supply reviewed
+configuration, pinned public BML evidence, explicit plugin endpoints, capabilities,
+limits and any credential environment variables. Missing required credentials or
+invalid definitions fail visibly. Pricing/cost supplements are optional; missing
+ones remain unavailable. No services, production routing, model downloads or paid
+calls were introduced. The core has no new runtime prerequisites.
+
+**Limits:** text/native tools through the two finite provider integrations only;
+image/audio/video, opaque signed-reasoning handoff, OAuth, deferred work, arbitrary
+sampling/reasoning controls and automatic provider substitution fail explicitly.
+Endpoint inventory is an advertisement, not independent runtime/artifact attestation;
+operators own the pinned profile/card/deployment mapping. Full caching/accounting
+compatibility, external billing guarantees and arbitrary third-party budget plugins
+are not established. Real hosted billing, broad live model/hardware qualification,
+interactive TUI usability and other Pi versions remain unverified. See
+[integration installation/configuration/example and limitations](../integrations/pi/README.md).
+
+## 9. Public SDK packaging, publication and adoption
+
+**Dedicated follow-up; not implemented by WP8.** The existing core remains private
+`arcanai@0.0.0`; the Pi integration currently installs it from a reviewed public Git
+commit. Before broader adoption:
+
+- Establish public package names, release ownership, licensing, semantic-version
+  and supported Node/browser/runtime policies; publish reviewed core/plugin and
+  integration artifacts rather than depend indefinitely on Git prepare builds.
+- Verify complete runtime/schema/JSON assets, ESM/types/subpath exports, dependency
+  boundaries and clean npm/pnpm/tarball installs in release CI. Keep Pi entirely
+  optional and preserve existing BML and other public consumers.
+- Publish a coherent public API/provider/capability/error/accounting reference,
+  install/upgrade/migration guidance, real consumer examples and an explicit support
+  matrix separating declared capability, fixture conformance and live verification.
+- Establish dependency/compatibility update and deprecation workflows, package
+  provenance and release smoke tests. Resolve Pi nullable-accounting/cache API
+  limitations with supported upstream contracts before claiming those paths or
+  third-party spending enforcement; retain explicit blocked states meanwhile.
+
+**Acceptance:** reproducible independently installable public releases and documented
+consumer contracts, without host coupling, hidden provider registration, historical
+evidence migration or unsupported billing/qualification claims. Publication and
+any service rollout require their own explicit release scope. This package records
+adoption requirements; it does not silently expand WP8 into a publication campaign.

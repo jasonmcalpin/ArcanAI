@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "ownership": "BML owns these neutral evidence schemas. Copies are standalone package distribution assets, not another schema authority. Pi configuration schema is consumer-owned.",
+  "sources": [
+    {
+      "file": "bml-catalog.schema.json",
+      "source": "https://github.com/jasonmcalpin/browser-model-lab/blob/484fe10c6a737afbe111caaf16611db872a3b009/schemas/model-runtime-catalog.schema.json",
+      "sha256": "41c56e76ae70ec8e9dd7bd0568ec8c4b00f9e69b873816e052370f49136a9d44"
+    },
+    {
+      "file": "pricing.schema.json",
+      "source": "https://github.com/jasonmcalpin/browser-model-lab/blob/c48e7c06e0df5e8b4df999e4e7e2d828d587fbb8/schemas/pricing.schema.json",
+      "sha256": "f830ef47dcca86f2e4dbaabbcd772d633e48555858ecc80af0678c45ba507122"
+    },
+    {
+      "file": "task-cost.schema.json",
+      "source": "https://github.com/jasonmcalpin/browser-model-lab/blob/c48e7c06e0df5e8b4df999e4e7e2d828d587fbb8/schemas/task-cost.schema.json",
+      "sha256": "3743c879348a10ec273635ae9aa00cf50839fbad831cf6c65d2431847923162e"
+    }
+  ]
+}

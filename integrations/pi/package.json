@@ -1,0 +1,44 @@
+{
+  "name": "@arcanai/pi-integration",
+  "version": "0.1.0",
+  "description": "Explicit ArcanAI provider and BML evidence selection for Pi",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/extension.mjs"
+    ]
+  },
+  "exports": {
+    ".": "./src/integration.mjs",
+    "./selection": "./src/selection.mjs",
+    "./costs": "./src/costs.mjs"
+  },
+  "files": [
+    "src",
+    "schemas",
+    "examples",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/extension.mjs && node --check src/integration.mjs && node --check src/selection.mjs"
+  },
+  "dependencies": {
+    "arcanai": "git+https://github.com/jasonmcalpin/ArcanAI.git#cf1c25a4b5a1a34e1c5e85cb325dc5385ada6fc3",
+    "ajv": "8.20.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0"
+  }
+}

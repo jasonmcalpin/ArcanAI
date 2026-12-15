@@ -96,3 +96,9 @@ npm test
 The same canonical execution cards and provider plugins should serve BML, Aether and future hosts. Hosts choose where cards live; no default `models/` or `testing/` directory is imposed by ArcanAI.
 
 Structured output: [portable contracts, provider differences and validation](docs/STRUCTURED-OUTPUT.md).
+
+## External consumer integrations
+
+The separately installable [Pi integration](integrations/pi/README.md) combines
+operator-pinned BML evidence and effective ArcanAI execution capabilities. Its Pi
+dependencies and consumer policies stay outside the SDK package and workspaces.

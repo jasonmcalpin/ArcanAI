@@ -1,0 +1,30 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createAgentSession, DefaultResourceLoader, ModelRuntime, SessionManager, SettingsManager } from '@earendil-works/pi-coding-agent';
+import { fileURLToPath } from 'node:url';
+import { fixture, server } from './helpers.mjs';
+
+test('Pi loads the real extension, registers the provider, runs the selection command and prompts through ArcanAI',async t=>{
+  const http=await server();t.after(()=>http.close());
+  const dir=await mkdtemp(join(tmpdir(),'arcanai-pi-session-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+  const data=await fixture(http.endpoint);await writeFile(join(dir,'catalog.json'),JSON.stringify(data.catalog));await writeFile(join(dir,'config.json'),JSON.stringify(data.config));
+  const previous=process.env.PI_ARCANAI_CONFIG;process.env.PI_ARCANAI_CONFIG=join(dir,'config.json');
+  t.after(()=>{if(previous===undefined)delete process.env.PI_ARCANAI_CONFIG;else process.env.PI_ARCANAI_CONFIG=previous;});
+  const settings=SettingsManager.inMemory({retry:{enabled:false},compaction:{enabled:false},cacheWarming:'off'});
+  const loader=new DefaultResourceLoader({cwd:dir,agentDir:dir,settingsManager:settings,noExtensions:true,noSkills:true,noPromptTemplates:true,noThemes:true,noContextFiles:true,additionalExtensionPaths:[fileURLToPath(new URL('../',import.meta.url))],systemPrompt:'Be concise'});
+  await loader.reload();assert.deepEqual(loader.getExtensions().errors,[]);
+  const runtime=await ModelRuntime.create({authPath:join(dir,'auth.json'),modelsPath:null,allowModelNetwork:false,refreshOnCreate:false});
+  let executedTools=0;
+  const {session,extensionsResult}=await createAgentSession({cwd:dir,agentDir:dir,resourceLoader:loader,modelRuntime:runtime,sessionManager:SessionManager.inMemory(dir),settingsManager:settings,tools:['fixture_echo'],customTools:[{name:'fixture_echo',label:'Fixture echo',description:'Echo a fixture value',parameters:{type:'object',properties:{text:{type:'string'}},required:['text']},execute:async(_id,params)=>{executedTools++;return {content:[{type:'text',text:params.text}],details:{fixture:true}};}}],thinkingLevel:'off'});
+  t.after(()=>session.dispose());assert.deepEqual(extensionsResult.errors,[]);
+  const errors=[];await session.bindExtensions({onError:e=>errors.push(e),commandContextActions:{waitForIdle:async()=>{},newSession:async()=>({cancelled:true}),fork:async()=>({cancelled:true}),navigateTree:async()=>({cancelled:true}),switchSession:async()=>({cancelled:true}),reload:async()=>{}}});
+  await session.prompt('/arcanai-select balanced');assert.equal(session.model?.provider,'arcanai-fixture');
+  await session.prompt('Say hello');
+  const answer=session.state.messages.filter(m=>m.role==='assistant').at(-1);
+  assert.equal(answer.stopReason,'stop');assert.equal(answer.content[0].text,'héllo ✓');assert.equal(errors.length,0);
+  http.state.mode='tool';await session.prompt('Use the fixture echo tool');assert.equal(executedTools,1);assert.equal(session.state.messages.filter(m=>m.role==='assistant').at(-1).stopReason,'stop');
+  const records=session.sessionManager.getEntries().filter(e=>e.type==='custom'&&e.customType==='arcanai-evidence');assert.ok(records.some(e=>e.data.type==='accounting'));
+});
