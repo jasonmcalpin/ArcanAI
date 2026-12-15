@@ -93,7 +93,7 @@ was added; Pi retains its host-owned retry and tool policy.
 - BML paired change: 111 Node and 233 Vitest tests pass, 19 pre-existing OS tests
   explicitly skipped; typecheck/build, 74-definition freshness and exact 252-profile
   catalog reproduction pass. Historical raw/evaluation/source bytes are unchanged.
-- Pi `npm test`: 21 tests pass. Actual Pi package-loader/session selection and
+- Pi `npm test`: 22 tests pass. Actual Pi package-loader/session selection and
   generation run through public SDK HTTP streaming to deterministic test services.
   Tests cover actual Pi-owned native tool execution/continuation, proposals/results, Unicode/empty/length responses,
   instrumentation, missing models/counts, malformed streams, denial, cancellation,
@@ -128,3 +128,8 @@ attestation. Hosted billing accuracy, real-model consumer qualification, other P
 versions, interactive TUI usability and cross-platform execution remain unverified.
 The updated authoritative roadmap records WP8 and dedicated WP9 public packaging,
 publication and documentation work, without implementing that separate release.
+
+Final failure review added package-owned bounded/sanitized cause records so an
+SDK-normalized aggregate cannot discard the original response-observer error or
+secondary response-cleanup code. A fault-injection regression verifies both
+consumer-visible causes and subsequent successful execution. SDK core unchanged.

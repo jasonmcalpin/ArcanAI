@@ -82,3 +82,13 @@ test('SDK structured-output assessment is retained and invalid JSON never become
  assert.equal(result.result.stopReason,'error');assert.match(result.result.errorMessage,/Structured-output contract/);
  assert.equal(result.result.diagnostics.find(d=>d.type==='arcanai-accounting').details.structuredOutput.status,'invalid-json');
 });
+
+test('primary response-observer and secondary cleanup diagnostics survive SDK normalization',async t=>{
+ const http=await server();t.after(()=>http.close());const i=createIntegration(await fixture(http.endpoint));i.activatePolicy('balanced');
+ const result=await consume(i,context(),{fetch:async()=>({status:200,headers:new Headers(),body:{cancel:async()=>{throw Object.assign(new Error('fixture cleanup failed'),{code:'E_CLEANUP'});}}}),onResponse:()=>{throw Object.assign(new Error('fixture observer failed'),{code:'E_OBSERVER'});}});
+ assert.equal(result.result.stopReason,'error');
+ const causes=result.result.diagnostics.filter(d=>d.type==='arcanai-integration-cause');
+ assert.ok(causes.some(d=>d.details.stage==='response-observer'&&d.details.cause.code==='E_OBSERVER'));
+ assert.ok(causes.some(d=>d.details.stage==='response-cleanup'&&d.details.cause.code==='E_CLEANUP'));
+ assert.equal((await consume(i)).result.stopReason,'stop');
+});

@@ -45,6 +45,15 @@ export function createIntegration(input, { fetcher = fetch, env = process.env, r
     const run = async () => {
       let terminal, request, candidate;
       const blocks = new Map();
+      const secrets = config.instances.flatMap(i => i.apiKeyEnv ? [options.env?.[i.apiKeyEnv] ?? env[i.apiKeyEnv]] : []).filter(v => typeof v === 'string' && v.length > 0);
+      const causeRecord = (cause, depth = 0) => {
+        let text = String(cause?.message ?? cause);
+        for (const secret of secrets) text = text.replaceAll(secret, '[redacted]');
+        return { name: cause?.name ?? 'ThrownValue', code: typeof cause?.code === 'string' || typeof cause?.code === 'number' ? cause.code : null,
+          message: text.slice(0, 1024), truncated: text.length > 1024,
+          ...(depth < 2 && cause?.cause ? { cause: causeRecord(cause.cause, depth + 1) } : {}) };
+      };
+      const recordLocal = (stage, cause) => message.diagnostics.push({ type: 'arcanai-integration-cause', timestamp: Date.now(), details: { stage, cause: causeRecord(cause) } });
       const endBlocks = () => {
         for (const [kind, index] of blocks) {
           const block = message.content[index];
@@ -80,7 +89,9 @@ export function createIntegration(input, { fetcher = fetch, env = process.env, r
           let body = init.body;
           if (body && options.onPayload) {
             const original = JSON.parse(body);
-            const changed = await options.onPayload(structuredClone(original), model);
+            let changed;
+            try { changed = await options.onPayload(structuredClone(original), model); }
+            catch (cause) { recordLocal('payload-observer', cause); throw cause; }
             if (changed !== undefined) {
               if (!changed || changed.model !== original.model || digest(changed.tools ?? null) !== digest(original.tools ?? null))
                 throw new Error('Payload replacement cannot substitute model or change the authorized tool definitions');
@@ -97,8 +108,9 @@ export function createIntegration(input, { fetcher = fetch, env = process.env, r
           const response = await (options.fetch ?? fetcher)(url, { ...init, headers, body });
           try { await options.onResponse?.({ status: response.status, headers: Object.fromEntries(response.headers) }, model); }
           catch (primary) {
+            recordLocal('response-observer', primary);
             try { await response.body?.cancel(); }
-            catch (cleanup) { throw new AggregateError([primary, cleanup], 'Pi response observer failed and response cleanup failed', { cause: primary }); }
+            catch (cleanup) { recordLocal('response-cleanup', cleanup); throw new AggregateError([primary, cleanup], 'Pi response observer failed and response cleanup failed', { cause: primary }); }
             throw primary;
           }
           return response;
@@ -112,7 +124,8 @@ export function createIntegration(input, { fetcher = fetch, env = process.env, r
           limits: { maxToolCalls: 32, maxOutputBytes: 1024 * 1024, maxReasoningBytes: 1024 * 1024 } };
         stream.push({ type: 'start', partial: message });
         for await (const event of runtime.sdk.stream(request)) {
-          await options.onProviderStreamEvent?.(structuredClone(event), model);
+          try { await options.onProviderStreamEvent?.(structuredClone(event), model); }
+          catch (cause) { recordLocal('stream-observer', cause); throw cause; }
           if (event.type === 'text-delta' || event.type === 'reasoning-delta') {
             const kind = event.type === 'text-delta' ? 'text' : 'thinking';
             if (!blocks.has(kind)) {
@@ -160,6 +173,7 @@ export function createIntegration(input, { fetcher = fetch, env = process.env, r
           : terminal.toolCalls?.length ? 'toolUse' : 'stop';
         stream.push({ type: 'done', reason: message.stopReason, message });
       } catch (cause) {
+        recordLocal('request', cause);
         endBlocks();
         if (!message.diagnostics.some(d => d.type === 'arcanai-accounting')) {
           const unavailable = accounting({}, undefined, []);
@@ -168,7 +182,7 @@ export function createIntegration(input, { fetcher = fetch, env = process.env, r
           // Startup and successful-response warnings cover the display-only accounting contract.
         }
         message.stopReason = options.signal?.aborted || terminal?.status === 'cancelled' ? 'aborted' : 'error';
-        message.errorMessage = cause instanceof Error ? cause.message : String(cause);
+        message.errorMessage = causeRecord(cause).message;
         message.diagnostics.push({ type: 'arcanai-failure', timestamp: Date.now(), details: {
           status: terminal?.status ?? 'setup-failure', code: terminal?.error?.code ?? null, category: terminal?.error?.category ?? null,
           retryable: terminal?.error?.retryable ?? null, executionId: terminal?.executionId ?? null,
