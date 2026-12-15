@@ -1,0 +1,18 @@
+{
+  "revision": "gemini-generate-content-schema-v1",
+  "keywords": [
+    "type",
+    "properties",
+    "required",
+    "additionalProperties",
+    "items",
+    "enum",
+    "description",
+    "title",
+    "minimum",
+    "maximum",
+    "minItems",
+    "maxItems",
+    "anyOf"
+  ]
+}

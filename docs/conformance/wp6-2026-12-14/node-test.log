@@ -1,0 +1,960 @@
+
+> arcanai@0.0.0 test
+> npm run build && node --test dist/test/*.test.js plugins/ollama/test/*.test.mjs plugins/openai-compatible/test/*.test.mjs plugins/openai/test/*.test.mjs plugins/anthropic/test/*.test.mjs plugins/transformersjs/test/*.test.mjs plugins/gemini/test/*.test.mjs test/consumer-import.test.mjs test/provider-errors.test.mjs test/provider-conformance.test.mjs test/live-evidence.test.mjs
+
+
+> arcanai@0.0.0 build
+> tsc -p tsconfig.json && npm run build --workspace=@arcanai/plugin-ollama && npm run build --workspace=@arcanai/plugin-transformersjs && npm run build --workspace=@arcanai/plugin-openai-compatible && npm run build --workspace=@arcanai/plugin-openai && npm run build --workspace=@arcanai/plugin-anthropic && npm run build --workspace=@arcanai/plugin-gemini
+
+
+> @arcanai/plugin-ollama@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-transformersjs@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-openai-compatible@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-openai@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-anthropic@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-gemini@0.0.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: discovery is side-effect free, scoped and does not promote plugin support to model/runtime proof
+ok 1 - discovery is side-effect free, scoped and does not promote plugin support to model/runtime proof
+  ---
+  duration_ms: 4.672798
+  type: 'test'
+  ...
+# Subtest: requirements reject unknown, unsupported and incompatible sampling before dispatch
+ok 2 - requirements reject unknown, unsupported and incompatible sampling before dispatch
+  ---
+  duration_ms: 12.271985
+  type: 'test'
+  ...
+# Subtest: model and runtime claims are both required, denials veto, and evidence snapshots remain independent
+ok 3 - model and runtime claims are both required, denials veto, and evidence snapshots remain independent
+  ---
+  duration_ms: 4.568875
+  type: 'test'
+  ...
+# Subtest: model-bound observations do not leak across models; unknown is distinct from unsupported
+ok 4 - model-bound observations do not leak across models; unknown is distinct from unsupported
+  ---
+  duration_ms: 0.406085
+  type: 'test'
+  ...
+# Subtest: exact context accounting enforces input plus reservation without truncation or budget mutation
+ok 5 - exact context accounting enforces input plus reservation without truncation or budget mutation
+  ---
+  duration_ms: 2.561168
+  type: 'test'
+  ...
+# Subtest: descriptor/evidence validation rejects unknown features, invalid limits, mismatched model and unreferenced verification
+ok 6 - descriptor/evidence validation rejects unknown features, invalid limits, mismatched model and unreferenced verification
+  ---
+  duration_ms: 0.747371
+  type: 'test'
+  ...
+# Subtest: legacy four-capability declarations remain usable and cannot override plugin denials
+ok 7 - legacy four-capability declarations remain usable and cannot override plugin denials
+  ---
+  duration_ms: 2.300151
+  type: 'test'
+  ...
+# Subtest: optional runtime helper support requires selected-runtime evidence rather than a generic endpoint assumption
+ok 8 - optional runtime helper support requires selected-runtime evidence rather than a generic endpoint assumption
+  ---
+  duration_ms: 0.711484
+  type: 'test'
+  ...
+# Subtest: malformed legacy declarations cannot be coerced into supported capabilities
+ok 9 - malformed legacy declarations cannot be coerced into supported capabilities
+  ---
+  duration_ms: 0.877804
+  type: 'test'
+  ...
+# Subtest: shared suite detects a dishonest adapter and distinguishes blocked, unsupported and unselected
+ok 10 - shared suite detects a dishonest adapter and distinguishes blocked, unsupported and unselected
+  ---
+  duration_ms: 10.997633
+  type: 'test'
+  ...
+# Subtest: public conformance runner rejects unknown selection and reports cleanup failures
+ok 11 - public conformance runner rejects unknown selection and reports cleanup failures
+  ---
+  duration_ms: 1.585261
+  type: 'test'
+  ...
+# Subtest: cards are declarative, validated, and reject executable provider settings
+ok 12 - cards are declarative, validated, and reject executable provider settings
+  ---
+  duration_ms: 2.917742
+  type: 'test'
+  ...
+# Subtest: missing plugin reports status without triggering installation
+ok 13 - missing plugin reports status without triggering installation
+  ---
+  duration_ms: 8.763914
+  type: 'test'
+  ...
+# Subtest: same plugin supports separate instances and precedence
+ok 14 - same plugin supports separate instances and precedence
+  ---
+  duration_ms: 6.785562
+  type: 'test'
+  ...
+# Subtest: diagnostics are opt-in and logger failures do not interrupt execution
+ok 15 - diagnostics are opt-in and logger failures do not interrupt execution
+  ---
+  duration_ms: 2.448397
+  type: 'test'
+  ...
+# Subtest: cancellation reported even if plugin finishes after abort
+ok 16 - cancellation reported even if plugin finishes after abort
+  ---
+  duration_ms: 1.540197
+  type: 'test'
+  ...
+# Subtest: duplicate registrations are rejected
+ok 17 - duplicate registrations are rejected
+  ---
+  duration_ms: 0.249415
+  type: 'test'
+  ...
+# Subtest: instance maxTokens is an effective ceiling even when card and request omit it
+ok 18 - instance maxTokens is an effective ceiling even when card and request omit it
+  ---
+  duration_ms: 1.986218
+  type: 'test'
+  ...
+# Subtest: host supplies its own directory name and root; no global/default folder
+ok 19 - host supplies its own directory name and root; no global/default folder
+  ---
+  duration_ms: 8.309318
+  type: 'test'
+  ...
+# Subtest: raw host adapter reads legacy benchmark cards without applying ArcanAI schema
+ok 20 - raw host adapter reads legacy benchmark cards without applying ArcanAI schema
+  ---
+  duration_ms: 1.591193
+  type: 'test'
+  ...
+# Subtest: rejects file and directory symlinks and directories escaping root
+ok 21 - rejects file and directory symlinks and directories escaping root
+  ---
+  duration_ms: 1.648067
+  type: 'test'
+  ...
+# Subtest: rejects duplicate canonical IDs even with custom host folder
+ok 22 - rejects duplicate canonical IDs even with custom host folder
+  ---
+  duration_ms: 11.428735
+  type: 'test'
+  ...
+# Subtest: reads selected JSON directory deterministically, without registering/installing plugins
+ok 23 - reads selected JSON directory deterministically, without registering/installing plugins
+  ---
+  duration_ms: 28.44948
+  type: 'test'
+  ...
+# Subtest: rejects duplicate model card identifiers
+ok 24 - rejects duplicate model card identifiers
+  ---
+  duration_ms: 3.967074
+  type: 'test'
+  ...
+# Subtest: refuses malformed cards rather than silently omitting them
+ok 25 - refuses malformed cards rather than silently omitting them
+  ---
+  duration_ms: 3.191652
+  type: 'test'
+  ...
+# Subtest: does not follow model card symlinks into unrelated folders
+ok 26 - does not follow model card symlinks into unrelated folders
+  ---
+  duration_ms: 2.754638
+  type: 'test'
+  ...
+# Subtest: stream and generate share the same text and terminal semantics
+ok 27 - stream and generate share the same text and terminal semantics
+  ---
+  duration_ms: 18.533711
+  type: 'test'
+  ...
+# Subtest: tool calls are preserved as structured outputs, not executed
+ok 28 - tool calls are preserved as structured outputs, not executed
+  ---
+  duration_ms: 1.899576
+  type: 'test'
+  ...
+# Subtest: stream without completion returns a single terminal failure
+ok 29 - stream without completion returns a single terminal failure
+  ---
+  duration_ms: 1.582887
+  type: 'test'
+  ...
+# Subtest: events after provider completion are rejected without double-terminal output
+ok 30 - events after provider completion are rejected without double-terminal output
+  ---
+  duration_ms: 1.166602
+  type: 'test'
+  ...
+# Subtest: caller cancellation suppresses late completion
+ok 31 - caller cancellation suppresses late completion
+  ---
+  duration_ms: 1.835627
+  type: 'test'
+  ...
+# Subtest: abandoning a public stream aborts its plugin signal
+ok 32 - abandoning a public stream aborts its plugin signal
+  ---
+  duration_ms: 0.924711
+  type: 'test'
+  ...
+# Subtest: execute-only plugins are wrapped into the same stream protocol
+ok 33 - execute-only plugins are wrapped into the same stream protocol
+  ---
+  duration_ms: 1.376603
+  type: 'test'
+  ...
+# Subtest: host token ceilings reject request/card values before any provider call
+ok 34 - host token ceilings reject request/card values before any provider call
+  ---
+  duration_ms: 0.814857
+  type: 'test'
+  ...
+# Subtest: required capabilities fail without a truthful adapter declaration
+ok 35 - required capabilities fail without a truthful adapter declaration
+  ---
+  duration_ms: 1.879909
+  type: 'test'
+  ...
+# Subtest: streamed text, reasoning and tool receipts are bounded independently
+ok 36 - streamed text, reasoning and tool receipts are bounded independently
+  ---
+  duration_ms: 2.605922
+  type: 'test'
+  ...
+# Subtest: request and streamed native call snapshots cannot be mutated through observers
+ok 37 - request and streamed native call snapshots cannot be mutated through observers
+  ---
+  duration_ms: 3.789775
+  type: 'test'
+  ...
+# Subtest: tool argument capture is independently bounded and does not poison another request
+ok 38 - tool argument capture is independently bounded and does not poison another request
+  ---
+  duration_ms: 1.166281
+  type: 'test'
+  ...
+# Subtest: tool argument fragments obey host capture limits before final assembly
+ok 39 - tool argument fragments obey host capture limits before final assembly
+  ---
+  duration_ms: 0.852237
+  type: 'test'
+  ...
+# Subtest: reported reasoning and visible usage cannot exceed aggregate usage when combined
+ok 40 - reported reasoning and visible usage cannot exceed aggregate usage when combined
+  ---
+  duration_ms: 0.6822
+  type: 'test'
+  ...
+# Subtest: native output cannot reuse an originating identifier from supplied history
+ok 41 - native output cannot reuse an originating identifier from supplied history
+  ---
+  duration_ms: 0.525748
+  type: 'test'
+  ...
+# Subtest: malformed plugin values produce one terminal failure without poisoning retained evidence
+ok 42 - malformed plugin values produce one terminal failure without poisoning retained evidence
+  ---
+  duration_ms: 2.056758
+  type: 'test'
+  ...
+# Subtest: portable schema validates definitions without coercion, defaults, refs or arbitrary executable fields
+ok 43 - portable schema validates definitions without coercion, defaults, refs or arbitrary executable fields
+  ---
+  duration_ms: 92.716424
+  type: 'test'
+  ...
+# Subtest: separates requested native enforcement, valid structure and execution success; no semantic claim
+ok 44 - separates requested native enforcement, valid structure and execution success; no semantic claim
+  ---
+  duration_ms: 16.242626
+  type: 'test'
+  ...
+# Subtest: unknown or unsupported native capability fails before dispatch, never downgrades
+ok 45 - unknown or unsupported native capability fails before dispatch, never downgrades
+  ---
+  duration_ms: 2.411609
+  type: 'test'
+  ...
+# Subtest: prompted mode does not need native capability and preserves caller input
+ok 46 - prompted mode does not need native capability and preserves caller input
+  ---
+  duration_ms: 4.720257
+  type: 'test'
+  ...
+# Subtest: JSON syntax, schema mismatch, refusal, tools, unknown completion, partial and length differ
+ok 47 - JSON syntax, schema mismatch, refusal, tools, unknown completion, partial and length differ
+  ---
+  duration_ms: 2.978264
+  type: 'test'
+  ...
+# Subtest: streaming refusal remains separate and bounded; recovery on same instance
+ok 48 - streaming refusal remains separate and bounded; recovery on same instance
+  ---
+  duration_ms: 6.661531
+  type: 'test'
+  ...
+# Subtest: schema mismatch preserves original text and usage; next generation is independent
+ok 49 - schema mismatch preserves original text and usage; next generation is independent
+  ---
+  duration_ms: 7.0534
+  type: 'test'
+  ...
+# Subtest: structured card defaults require a version that older SDKs reject
+ok 50 - structured card defaults require a version that older SDKs reject
+  ---
+  duration_ms: 1.880069
+  type: 'test'
+  ...
+# Subtest: heartbeat reports supervisor liveness without claiming provider progress
+ok 51 - heartbeat reports supervisor liveness without claiming provider progress
+  ---
+  duration_ms: 105.424851
+  type: 'test'
+  ...
+# Subtest: idle deadline reports timeout and aborts plugin signal
+ok 52 - idle deadline reports timeout and aborts plugin signal
+  ---
+  duration_ms: 37.937442
+  type: 'test'
+  ...
+# Subtest: total deadline is not reset by provider activity
+ok 53 - total deadline is not reset by provider activity
+  ---
+  duration_ms: 71.680836
+  type: 'test'
+  ...
+# Subtest: caller abort interrupts a provider that has not yielded output
+ok 54 - caller abort interrupts a provider that has not yielded output
+  ---
+  duration_ms: 25.968721
+  type: 'test'
+  ...
+# Subtest: invalid timer configuration fails before provider execution
+ok 55 - invalid timer configuration fails before provider execution
+  ---
+  duration_ms: 1.918071
+  type: 'test'
+  ...
+# Subtest: current Anthropic version rejects removed sampling controls without dispatch
+ok 56 - current Anthropic version rejects removed sampling controls without dispatch
+  ---
+  duration_ms: 13.462331
+  type: 'test'
+  ...
+# Subtest: Anthropic batches receipts in one user block, omits empty assistant text, rejects orphan receipts
+ok 57 - Anthropic batches receipts in one user block, omits empty assistant text, rejects orphan receipts
+  ---
+  duration_ms: 58.983059
+  type: 'test'
+  ...
+# Subtest: Anthropic explicitly rejects reasoning tool continuation without signature state
+ok 58 - Anthropic explicitly rejects reasoning tool continuation without signature state
+  ---
+  duration_ms: 0.818283
+  type: 'test'
+  ...
+# Subtest: Anthropic Messages streams text, usage, and separates system from message roles
+ok 59 - Anthropic Messages streams text, usage, and separates system from message roles
+  ---
+  duration_ms: 67.933982
+  type: 'test'
+  ...
+# Subtest: Anthropic tool_use input_json_delta produces structured host-owned tool call
+ok 60 - Anthropic tool_use input_json_delta produces structured host-owned tool call
+  ---
+  duration_ms: 2.854123
+  type: 'test'
+  ...
+# Subtest: Anthropic explicitly rejects unsupported developer role, media and provider options
+ok 61 - Anthropic explicitly rejects unsupported developer role, media and provider options
+  ---
+  duration_ms: 3.310823
+  type: 'test'
+  ...
+# Subtest: Anthropic protocol errors, missing terminal and cancellation fail closed
+ok 62 - Anthropic protocol errors, missing terminal and cancellation fail closed
+  ---
+  duration_ms: 3.911481
+  type: 'test'
+  ...
+# Subtest: Messages native limits reject rather than removing constraints
+ok 63 - Messages native limits reject rather than removing constraints
+  ---
+  duration_ms: 105.037992
+  type: 'test'
+  ...
+# Subtest: native schema and ordered inputs use GenerateContent, with host-only credentials
+ok 64 - native schema and ordered inputs use GenerateContent, with host-only credentials
+  ---
+  duration_ms: 159.055036
+  type: 'test'
+  ...
+# Subtest: reasoning, visible output, provider identity and reported usage remain distinct
+ok 65 - reasoning, visible output, provider identity and reported usage remain distinct
+  ---
+  duration_ms: 4.963249
+  type: 'test'
+  ...
+# Subtest: token-limited reasoning-only and prompt refusal remain terminal observations
+ok 66 - token-limited reasoning-only and prompt refusal remain terminal observations
+  ---
+  duration_ms: 5.567193
+  type: 'test'
+  ...
+# Subtest: assistant replay rejected before transport
+ok 67 - assistant replay rejected before transport
+  ---
+  duration_ms: 1.408061
+  type: 'test'
+  ...
+# Subtest: tool receipt rejected before transport
+ok 68 - tool receipt rejected before transport
+  ---
+  duration_ms: 0.861043
+  type: 'test'
+  ...
+# Subtest: tools rejected before transport
+ok 69 - tools rejected before transport
+  ---
+  duration_ms: 0.858829
+  type: 'test'
+  ...
+# Subtest: developer rejected before transport
+ok 70 - developer rejected before transport
+  ---
+  duration_ms: 0.780031
+  type: 'test'
+  ...
+# Subtest: late system rejected before transport
+ok 71 - late system rejected before transport
+  ---
+  duration_ms: 0.508938
+  type: 'test'
+  ...
+# Subtest: image rejected before transport
+ok 72 - image rejected before transport
+  ---
+  duration_ms: 0.693431
+  type: 'test'
+  ...
+# Subtest: unknown option rejected before transport
+ok 73 - unknown option rejected before transport
+  ---
+  duration_ms: 0.803806
+  type: 'test'
+  ...
+# Subtest: invalid thought config rejected before transport
+ok 74 - invalid thought config rejected before transport
+  ---
+  duration_ms: 0.645833
+  type: 'test'
+  ...
+# Subtest: unsupported schema keyword rejected before transport
+ok 75 - unsupported schema keyword rejected before transport
+  ---
+  duration_ms: 5.455906
+  type: 'test'
+  ...
+# Subtest: conflicting native format rejected before transport
+ok 76 - conflicting native format rejected before transport
+  ---
+  duration_ms: 2.338723
+  type: 'test'
+  ...
+# Subtest: missing terminal fails without inventing success
+ok 77 - missing terminal fails without inventing success
+  ---
+  duration_ms: 0.946953
+  type: 'test'
+  ...
+# Subtest: duplicate terminal fails without inventing success
+ok 78 - duplicate terminal fails without inventing success
+  ---
+  duration_ms: 0.914583
+  type: 'test'
+  ...
+# Subtest: multiple candidates fails without inventing success
+ok 79 - multiple candidates fails without inventing success
+  ---
+  duration_ms: 1.698551
+  type: 'test'
+  ...
+# Subtest: unexpected function fails without inventing success
+ok 80 - unexpected function fails without inventing success
+  ---
+  duration_ms: 1.258382
+  type: 'test'
+  ...
+# Subtest: bad usage fails without inventing success
+ok 81 - bad usage fails without inventing success
+  ---
+  duration_ms: 1.071184
+  type: 'test'
+  ...
+# Subtest: provider error fails without inventing success
+ok 82 - provider error fails without inventing success
+  ---
+  duration_ms: 1.115096
+  type: 'test'
+  ...
+# Subtest: credential and endpoint validation do not dispatch
+ok 83 - credential and endpoint validation do not dispatch
+  ---
+  duration_ms: 0.560383
+  type: 'test'
+  ...
+# Subtest: transport credentials redacted, malformed model never dispatches
+ok 84 - transport credentials redacted, malformed model never dispatches
+  ---
+  duration_ms: 1.510922
+  type: 'test'
+  ...
+# Subtest: failure preserves emitted prefix and previously reported usage
+ok 85 - failure preserves emitted prefix and previously reported usage
+  ---
+  duration_ms: 1.930924
+  type: 'test'
+  ...
+# Subtest: Ollama plugin sends expected native options and decodes split NDJSON
+ok 86 - Ollama plugin sends expected native options and decodes split NDJSON
+  ---
+  duration_ms: 67.986318
+  type: 'test'
+  ...
+# Subtest: Ollama tool calls remain structured data for the host
+ok 87 - Ollama tool calls remain structured data for the host
+  ---
+  duration_ms: 2.634393
+  type: 'test'
+  ...
+# Subtest: provider HTTP errors are surfaced without automatic retry
+ok 88 - provider HTTP errors are surfaced without automatic retry
+  ---
+  duration_ms: 1.905938
+  type: 'test'
+  ...
+# Subtest: Ollama validates conflicts and unsupported roles before dispatch
+ok 89 - Ollama validates conflicts and unsupported roles before dispatch
+  ---
+  duration_ms: 1.49285
+  type: 'test'
+  ...
+# Subtest: early provider disconnect is reported as failure
+ok 90 - early provider disconnect is reported as failure
+  ---
+  duration_ms: 1.553752
+  type: 'test'
+  ...
+# Subtest: endpoint configuration rejects embedded credentials
+ok 91 - endpoint configuration rejects embedded credentials
+  ---
+  duration_ms: 0.505341
+  type: 'test'
+  ...
+# Subtest: native Ollama continuation preserves assistant tool_calls and named tool receipts
+ok 92 - native Ollama continuation preserves assistant tool_calls and named tool receipts
+  ---
+  duration_ms: 6.048751
+  type: 'test'
+  ...
+# Subtest: non-assistant tool call history is rejected
+ok 93 - non-assistant tool call history is rejected
+  ---
+  duration_ms: 1.035387
+  type: 'test'
+  ...
+# Subtest: Ollama preserves provider IDs and generates collision-free fallback IDs across histories
+ok 94 - Ollama preserves provider IDs and generates collision-free fallback IDs across histories
+  ---
+  duration_ms: 4.780398
+  type: 'test'
+  ...
+# Subtest: compatible hosted reasoning field is separate and dual aliases are not duplicated
+ok 95 - compatible hosted reasoning field is separate and dual aliases are not duplicated
+  ---
+  duration_ms: 64.533921
+  type: 'test'
+  ...
+# Subtest: opaque reasoning continuation and conflicting aliases fail explicitly
+ok 96 - opaque reasoning continuation and conflicting aliases fail explicitly
+  ---
+  duration_ms: 5.211972
+  type: 'test'
+  ...
+# Subtest: inventory is an observation; llama.cpp inspection uses explicit runtime metadata and shared wire history
+ok 97 - inventory is an observation; llama.cpp inspection uses explicit runtime metadata and shared wire history
+  ---
+  duration_ms: 52.120994
+  type: 'test'
+  ...
+# Subtest: streams fragmented SSE text and normalized usage without shell or tool execution
+ok 98 - streams fragmented SSE text and normalized usage without shell or tool execution
+  ---
+  duration_ms: 72.17186
+  type: 'test'
+  ...
+# Subtest: assembles fragmented native tool calls into structured host-owned output
+ok 99 - assembles fragmented native tool calls into structured host-owned output
+  ---
+  duration_ms: 3.298651
+  type: 'test'
+  ...
+# Subtest: rejects unsupported features, HTTP errors, and incomplete streams
+ok 100 - rejects unsupported features, HTTP errors, and incomplete streams
+  ---
+  duration_ms: 5.188178
+  type: 'test'
+  ...
+# Subtest: abort signal reaches HTTP transport and cancellation never becomes success
+ok 101 - abort signal reaches HTTP transport and cancellation never becomes success
+  ---
+  duration_ms: 1.997418
+  type: 'test'
+  ...
+# Subtest: retained Qwen4 native batch preserves separate reasoning, calls, usage and provider timings
+ok 102 - retained Qwen4 native batch preserves separate reasoning, calls, usage and provider timings
+  ---
+  duration_ms: 80.56796
+  type: 'test'
+  ...
+# Subtest: reported reasoning usage is retained without inventing visible token usage
+ok 103 - reported reasoning usage is retained without inventing visible token usage
+  ---
+  duration_ms: 2.249948
+  type: 'test'
+  ...
+# Subtest: failed stream preserves partial output and usage, then another generation succeeds
+ok 104 - failed stream preserves partial output and usage, then another generation succeeds
+  ---
+  duration_ms: 3.146638
+  type: 'test'
+  ...
+# Subtest: native identifiers are unique and well formed, and failures retain a bounded diagnostic
+ok 105 - native identifiers are unique and well formed, and failures retain a bounded diagnostic
+  ---
+  duration_ms: 6.146432
+  type: 'test'
+  ...
+# Subtest: native history requires every originating call and exactly one associated receipt
+ok 106 - native history requires every originating call and exactly one associated receipt
+  ---
+  duration_ms: 4.6519
+  type: 'test'
+  ...
+# Subtest: transport credentials are excluded from failure messages and bounded provider diagnostics
+ok 107 - transport credentials are excluded from failure messages and bounded provider diagnostics
+  ---
+  duration_ms: 1.525
+  type: 'test'
+  ...
+# Subtest: reasoning capture can be omitted without mixing it into visible output or losing event timing
+ok 108 - reasoning capture can be omitted without mixing it into visible output or losing event timing
+  ---
+  duration_ms: 1.498519
+  type: 'test'
+  ...
+# Subtest: malformed tool arguments retain prior calls/output and can recover on the same SDK
+ok 109 - malformed tool arguments retain prior calls/output and can recover on the same SDK
+  ---
+  duration_ms: 2.516645
+  type: 'test'
+  ...
+# Subtest: failure payload capture is opt in and originating IDs cannot be reused
+ok 110 - failure payload capture is opt in and originating IDs cannot be reused
+  ---
+  duration_ms: 1.693953
+  type: 'test'
+  ...
+# Subtest: structured native conflicts reject without dispatch and recovery preserves instance
+ok 111 - structured native conflicts reject without dispatch and recovery preserves instance
+  ---
+  duration_ms: 130.358827
+  type: 'test'
+  ...
+# Subtest: Responses retains reasoning summary, exact reported usage and length termination
+ok 112 - Responses retains reasoning summary, exact reported usage and length termination
+  ---
+  duration_ms: 63.084383
+  type: 'test'
+  ...
+# Subtest: Responses rejects overwritten item identifiers and unmatched tool receipts before dispatch
+ok 113 - Responses rejects overwritten item identifiers and unmatched tool receipts before dispatch
+  ---
+  duration_ms: 2.534819
+  type: 'test'
+  ...
+# Subtest: Responses call order follows provider output indices rather than packet arrival
+ok 114 - Responses call order follows provider output indices rather than packet arrival
+  ---
+  duration_ms: 2.140233
+  type: 'test'
+  ...
+# Subtest: Responses explicitly rejects reasoning tool continuation without opaque reasoning items
+ok 115 - Responses explicitly rejects reasoning tool continuation without opaque reasoning items
+  ---
+  duration_ms: 0.957783
+  type: 'test'
+  ...
+# Subtest: OpenAI Responses request is streamed and normalized with no implicit tool execution
+ok 116 - OpenAI Responses request is streamed and normalized with no implicit tool execution
+  ---
+  duration_ms: 71.845313
+  type: 'test'
+  ...
+# Subtest: OpenAI Responses assembles native function-call events and preserves identity
+ok 117 - OpenAI Responses assembles native function-call events and preserves identity
+  ---
+  duration_ms: 3.52415
+  type: 'test'
+  ...
+# Subtest: OpenAI Responses rejects unsupported modalities and incomplete events
+ok 118 - OpenAI Responses rejects unsupported modalities and incomplete events
+  ---
+  duration_ms: 3.696982
+  type: 'test'
+  ...
+# Subtest: OpenAI Responses rejects provider errors and respects cancellation
+ok 119 - OpenAI Responses rejects provider errors and respects cancellation
+  ---
+  duration_ms: 2.737206
+  type: 'test'
+  ...
+# Subtest: a canonical card independently describes runtime, prompt/tool protocol and generation
+ok 120 - a canonical card independently describes runtime, prompt/tool protocol and generation
+  ---
+  duration_ms: 4.259289
+  type: 'test'
+  ...
+# Subtest: vision and output interpretation share the same card
+ok 121 - vision and output interpretation share the same card
+  ---
+  duration_ms: 0.957964
+  type: 'test'
+  ...
+# Subtest: missing profile is not silently replaced with defaults
+ok 122 - missing profile is not silently replaced with defaults
+  ---
+  duration_ms: 0.685606
+  type: 'test'
+  ...
+# Subtest: native preparation snapshots complete multi-turn history without positional reconstruction
+ok 123 - native preparation snapshots complete multi-turn history without positional reconstruction
+  ---
+  duration_ms: 0.701446
+  type: 'test'
+  ...
+# Subtest: role and cardinality transformations own their resulting history
+ok 124 - role and cardinality transformations own their resulting history
+  ---
+  duration_ms: 0.669567
+  type: 'test'
+  ...
+# Subtest: the plugin owns pipeline loading, tokenizer, inference and disposal
+ok 125 - the plugin owns pipeline loading, tokenizer, inference and disposal
+  ---
+  duration_ms: 13.737362
+  type: 'test'
+  ...
+# Subtest: the same plugin handles typed image requests through its own processor
+ok 126 - the same plugin handles typed image requests through its own processor
+  ---
+  duration_ms: 3.076387
+  type: 'test'
+  ...
+# Subtest: unsupported image capability is rejected without flattening images
+ok 127 - unsupported image capability is rejected without flattening images
+  ---
+  duration_ms: 1.813747
+  type: 'test'
+  ...
+# Subtest: headless Node CPU path uses card-owned runtime settings and disposes after inference
+ok 128 - headless Node CPU path uses card-owned runtime settings and disposes after inference
+  ---
+  duration_ms: 1.947294
+  type: 'test'
+  ...
+# Subtest: native history reaches tokenizer evidence and generation with the same roles, IDs and arguments
+ok 129 - native history reaches tokenizer evidence and generation with the same roles, IDs and arguments
+  ---
+  duration_ms: 1.906689
+  type: 'test'
+  ...
+# Subtest: portable profile prepares direct and tool invocations without host logic
+ok 130 - portable profile prepares direct and tool invocations without host logic
+  ---
+  duration_ms: 2.534718
+  type: 'test'
+  ...
+# Subtest: profile parser preserves final output, reasoning separation and structured tool calls
+ok 131 - profile parser preserves final output, reasoning separation and structured tool calls
+  ---
+  duration_ms: 0.536458
+  type: 'test'
+  ...
+# Subtest: vision preparation remains profile-owned
+ok 132 - vision preparation remains profile-owned
+  ---
+  duration_ms: 0.26838
+  type: 'test'
+  ...
+# Subtest: same adapter executes six named cards, including a direct-model runtime
+ok 133 - same adapter executes six named cards, including a direct-model runtime
+  ---
+  duration_ms: 18.013041
+  type: 'test'
+  ...
+# Subtest: rejects unknown option without dispatching to a runtime
+ok 134 - rejects unknown option without dispatching to a runtime
+  ---
+  duration_ms: 0.695775
+  type: 'test'
+  ...
+# Subtest: concurrency is isolated by instance and rejected within the same instance
+ok 135 - concurrency is isolated by instance and rejected within the same instance
+  ---
+  duration_ms: 3.278293
+  type: 'test'
+  ...
+# Subtest: cancellation interrupts local model stopping criteria
+ok 136 - cancellation interrupts local model stopping criteria
+  ---
+  duration_ms: 1.639091
+  type: 'test'
+  ...
+# Subtest: public package subpath imports resolve without consumer-specific paths
+ok 137 - public package subpath imports resolve without consumer-specific paths
+  ---
+  duration_ms: 12.100896
+  type: 'test'
+  ...
+# Subtest: all provider subpath exports load from the public npm-style package boundary
+ok 138 - all provider subpath exports load from the public npm-style package boundary
+  ---
+  duration_ms: 1.52015
+  type: 'test'
+  ...
+# Subtest: public conformance subpath and working plugin example run without internal imports
+ok 139 - public conformance subpath and working plugin example run without internal imports
+  ---
+  duration_ms: 3.143922
+  type: 'test'
+  ...
+# Subtest: current execution guards preserve successful retained live observations (normalization replay, not live inference)
+ok 140 - current execution guards preserve successful retained live observations (normalization replay, not live inference)
+  ---
+  duration_ms: 22.34148
+  type: 'test'
+  ...
+# Subtest: gemini satisfies shared applicable conformance checks
+ok 141 - gemini satisfies shared applicable conformance checks
+  ---
+  duration_ms: 239.030372
+  type: 'test'
+  ...
+# Subtest: compatible satisfies shared applicable conformance checks
+ok 142 - compatible satisfies shared applicable conformance checks
+  ---
+  duration_ms: 152.431786
+  type: 'test'
+  ...
+# Subtest: responses satisfies shared applicable conformance checks
+ok 143 - responses satisfies shared applicable conformance checks
+  ---
+  duration_ms: 149.486594
+  type: 'test'
+  ...
+# Subtest: anthropic satisfies shared applicable conformance checks
+ok 144 - anthropic satisfies shared applicable conformance checks
+  ---
+  duration_ms: 148.418014
+  type: 'test'
+  ...
+# Subtest: ollama satisfies shared applicable conformance checks
+ok 145 - ollama satisfies shared applicable conformance checks
+  ---
+  duration_ms: 142.024422
+  type: 'test'
+  ...
+# Subtest: transformers satisfies shared applicable conformance checks
+ok 146 - transformers satisfies shared applicable conformance checks
+  ---
+  duration_ms: 111.045434
+  type: 'test'
+  ...
+# Subtest: compatible recovers on the same instance following a failed native batch
+ok 147 - compatible recovers on the same instance following a failed native batch
+  ---
+  duration_ms: 1.072657
+  type: 'test'
+  ...
+# Subtest: responses recovers on the same instance following a failed native batch
+ok 148 - responses recovers on the same instance following a failed native batch
+  ---
+  duration_ms: 0.589707
+  type: 'test'
+  ...
+# Subtest: anthropic recovers on the same instance following a failed native batch
+ok 149 - anthropic recovers on the same instance following a failed native batch
+  ---
+  duration_ms: 0.717695
+  type: 'test'
+  ...
+# Subtest: ollama recovers on the same instance following a failed native batch
+ok 150 - ollama recovers on the same instance following a failed native batch
+  ---
+  duration_ms: 0.758191
+  type: 'test'
+  ...
+# Subtest: openai sanitizes configured credentials in transport errors and recovers
+ok 151 - openai sanitizes configured credentials in transport errors and recovers
+  ---
+  duration_ms: 37.891226
+  type: 'test'
+  ...
+# Subtest: anthropic sanitizes configured credentials in transport errors and recovers
+ok 152 - anthropic sanitizes configured credentials in transport errors and recovers
+  ---
+  duration_ms: 1.389837
+  type: 'test'
+  ...
+# Subtest: ollama sanitizes configured credentials in transport errors and recovers
+ok 153 - ollama sanitizes configured credentials in transport errors and recovers
+  ---
+  duration_ms: 1.42893
+  type: 'test'
+  ...
+1..153
+# tests 153
+# suites 0
+# pass 153
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1547.225207

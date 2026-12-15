@@ -1,0 +1,61 @@
+
+> arcanai@0.0.0 build
+> tsc -p tsconfig.json && npm run build --workspace=@arcanai/plugin-ollama && npm run build --workspace=@arcanai/plugin-transformersjs && npm run build --workspace=@arcanai/plugin-openai-compatible && npm run build --workspace=@arcanai/plugin-openai && npm run build --workspace=@arcanai/plugin-anthropic && npm run build --workspace=@arcanai/plugin-gemini
+
+
+> @arcanai/plugin-ollama@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-transformersjs@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-openai-compatible@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-openai@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-anthropic@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-gemini@0.0.0 build
+> tsc -p tsconfig.json
+
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install$ npm install
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > arcanai@0.0.0 prepare
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > npm run build
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > arcanai@0.0.0 build
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > tsc -p tsconfig.json && npm run build --workspace=@arcanai/plugin-ollama && npm run build --workspace=@arcanai/plugin-transformersjs && npm run build --workspace=@arcanai/plugin-openai-compatible && npm run build --workspace=@arcanai/plugin-openai && npm run build --workspace=@arcanai/plugin-anthropic && npm run build --workspace=@arcanai/plugin-gemini
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > @arcanai/plugin-ollama@0.0.0 build
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > tsc -p tsconfig.json
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > @arcanai/plugin-transformersjs@0.0.0 build
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > tsc -p tsconfig.json
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > @arcanai/plugin-openai-compatible@0.0.0 build
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > tsc -p tsconfig.json
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > @arcanai/plugin-openai@0.0.0 build
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > tsc -p tsconfig.json
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > @arcanai/plugin-anthropic@0.0.0 build
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > tsc -p tsconfig.json
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > @arcanai/plugin-gemini@0.0.0 build
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: > tsc -p tsconfig.json
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: added 60 packages, and audited 67 packages in 19s
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: 16 packages are looking for funding
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install:   run `npm fund` for details
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: found 0 vulnerabilities
+...7877_217cae3dadf659f7ebf5ccd7d11e8152 npm-install: Done
+Progress: resolved 0, reused 0, downloaded 1, added 0
+Packages: +6
+++++++
+Progress: resolved 6, reused 5, downloaded 1, added 6, done
+
+dependencies:
++ arcanai 0.0.0
+
+Done in 19.5s using pnpm v10.15.0
+Installed public exports and structured-output validator passed
+{"manager":"pnpm","managerVersion":"10.15.0","store":"/tmp/.pnpm-store/v10","storeRelocated":false,"nestedBuild":"passed","jsonAssets":12,"gitDependencyPrepare":"passed","installedPublicExports":9,"structuredValidation":"passed","consumerTypecheck":"passed","temporaryResources":"removed in finally"}

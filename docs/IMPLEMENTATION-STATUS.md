@@ -17,6 +17,7 @@
 | OpenAI-compatible HTTP | `plugins/openai-compatible/` | Explicit endpoint, supported Chat Completions SSE subset, structured calls, usage/errors/cancellation; per-service compatibility with llama.cpp/LM Studio must be checked |
 | Direct OpenAI Responses | `plugins/openai/` | Independent Responses SSE text/function events, usage/errors and cancellation, host-supplied API key; no live authenticated run verified |
 | Direct Anthropic Messages | `plugins/anthropic/` | Independent Messages SSE text/thinking/tool_use events, usage/errors and cancellation, host-supplied API key; no live authenticated run verified |
+| Direct Gemini text GenerateContent | `plugins/gemini/` | Stateless text SSE, separate thought summaries, usage, native JSON/schema subset and cancellation; no assistant/tool replay, images, live authenticated verification or Interactions API |
 | Node model card catalog | `src/node/cards.ts` | Host-selected JSON files; filesystem APIs live only under the Node subpath |
 | Browser-neutral SDK core | `src/core.ts`, `src/types.ts` | Core avoids Node filesystem dependencies. Browser packaging/WebGPU inference are not qualified here |
 | Headless Node model acceptance command | `scripts/smoke-headless-transformers.mjs` | Runs an explicitly selected model card and reports results/cleanup when executed by the operator; not run against real Mac weights in CI |
@@ -33,7 +34,7 @@
 1. **Target Mac headless model qualification:** Run one or more approved small Transformers.js model cards using real local weights, verify CPU/device behavior, cleanup, timeouts, memory and output/usage; keep artifact evidence. A fixture-driven Node test is not a hardware proof.
 2. **Local services:** Verify Ollama, a selected compatible llama.cpp or LM Studio endpoint, network permissions, streaming, supported options and tool-call protocols with deployed models.
 3. **Authenticated hosted APIs:** Verify API-key access, model availability, provider/version-specific streaming events, tool history and billing/usage separately for OpenAI and Anthropic. Consumer subscriptions are not API credentials.
-4. **Gemini Interactions:** Not implemented. Its stateless continuation requires preserving provider-origin model/thought/function steps and thought signatures. ArcanAI's present canonical `Message` type cannot faithfully reconstruct all of that state. Extend the provider continuation contract (or use explicit stateful interaction IDs) before claiming an agent-tool-capable Gemini adapter.
+4. **Gemini Interactions and continuation:** The new GenerateContent text adapter is independently scoped; Interactions is not implemented. Its stateless continuation requires preserving provider-origin model/thought/function steps and thought signatures. ArcanAI's present canonical `Message` type cannot faithfully reconstruct all of that state. Extend the provider continuation contract (or use explicit stateful interaction IDs) before claiming an agent-tool-capable Gemini adapter.
 5. **Provider lifecycle:** Formalize required start/stop/dispose semantics and concurrency control across providers, avoiding a speculative generic runtime.
 6. **BML/Aether parity:** Update reviewed pinned dependencies, verify equivalent execution-card semantics and test actual paired runs on target hardware. Do not rewrite historical benchmark artifacts or infer qualifications.
 7. **Security:** Improve sanitization and redaction for arbitrary provider errors/diagnostic payloads. Browser secrets must stay behind trusted hosts/gateways. In-process native plugins are not sandboxes.
@@ -53,3 +54,10 @@ separates deterministic fixtures, BML loopback integration and limited Mini live
 smokes. Hosted providers and fresh Mac/WebGPU hardware are not live-qualified by
 these changes. The [roadmap](DEVELOPMENT-ROADMAP.md) identifies WP2 as next; WPs2–8
 are not implemented in this delivery.
+
+## WP6 provider ecosystem review
+
+The [current ecosystem inventory](PROVIDER-ECOSYSTEM.md) reviews ten candidates,
+scopes the sixth bundled plugin and distinguishes deterministic, consumer and live
+evidence. See the [WP6 report](worklog/2026-12-14-provider-ecosystem.md) for executed
+checks and deferred contracts. Earlier WP1 status above is historical.

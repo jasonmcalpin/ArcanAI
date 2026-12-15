@@ -7,11 +7,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && npm run build --workspace=@arcanai/plugin-ollama && npm run build --workspace=@arcanai/plugin-transformersjs && npm run build --workspace=@arcanai/plugin-openai-compatible && npm run build --workspace=@arcanai/plugin-openai && npm run build --workspace=@arcanai/plugin-anthropic",
-    "test": "npm run build && node --test dist/test/*.test.js plugins/ollama/test/*.test.mjs plugins/openai-compatible/test/*.test.mjs plugins/openai/test/*.test.mjs plugins/anthropic/test/*.test.mjs plugins/transformersjs/test/*.test.mjs test/consumer-import.test.mjs test/provider-errors.test.mjs test/provider-conformance.test.mjs test/live-evidence.test.mjs",
+    "build": "tsc -p tsconfig.json && npm run build --workspace=@arcanai/plugin-ollama && npm run build --workspace=@arcanai/plugin-transformersjs && npm run build --workspace=@arcanai/plugin-openai-compatible && npm run build --workspace=@arcanai/plugin-openai && npm run build --workspace=@arcanai/plugin-anthropic && npm run build --workspace=@arcanai/plugin-gemini",
+    "test": "npm run build && node --test dist/test/*.test.js plugins/ollama/test/*.test.mjs plugins/openai-compatible/test/*.test.mjs plugins/openai/test/*.test.mjs plugins/anthropic/test/*.test.mjs plugins/transformersjs/test/*.test.mjs plugins/gemini/test/*.test.mjs test/consumer-import.test.mjs test/provider-errors.test.mjs test/provider-conformance.test.mjs test/live-evidence.test.mjs",
     "prepare": "npm run build",
     "smoke:node:transformers": "npm run build && node scripts/smoke-headless-transformers.mjs",
-    "conformance": "npm run build && node scripts/provider-conformance.mjs"
+    "conformance": "npm run build && node scripts/provider-conformance.mjs",
+    "test:consumer-install": "node scripts/verify-consumer-install.mjs"
   },
   "devDependencies": {
     "@huggingface/transformers": "4.3.2",
@@ -53,6 +54,10 @@
     "./conformance": {
       "types": "./dist/src/conformance/index.d.ts",
       "default": "./dist/src/conformance/index.js"
+    },
+    "./plugins/gemini": {
+      "types": "./plugins/gemini/dist/index.d.ts",
+      "default": "./plugins/gemini/dist/index.js"
     }
   },
   "types": "./dist/src/index.d.ts",
@@ -62,7 +67,8 @@
     "plugins/ollama/dist/**",
     "plugins/openai-compatible/dist/**",
     "plugins/openai/dist/**",
-    "plugins/anthropic/dist/**"
+    "plugins/anthropic/dist/**",
+    "plugins/gemini/dist/**"
   ],
   "dependencies": {
     "ajv": "8.20.0"

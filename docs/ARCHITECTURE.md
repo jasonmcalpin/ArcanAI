@@ -19,12 +19,12 @@ Browser compatibility remains intentional **at the SDK boundary**: core model ca
 | Concern | Owner or representation | Architectural consequence |
 | --- | --- | --- |
 | Host execution environment | Node / browser / other explicitly supported host | Plugin runtime compatibility varies without changing the core inference contract. |
-| Provider/transport | Embedded Transformers.js, native Ollama HTTP, compatible local HTTP and direct OpenAI/Anthropic plugins; future Gemini | Each plugin owns wire formats, credentials, loading, cancellation translation and resource cleanup. |
+| Provider/transport | Embedded Transformers.js, native Ollama HTTP, compatible local HTTP and direct OpenAI/Anthropic and scoped Gemini text plugins | Each plugin owns wire formats, credentials, loading, cancellation translation and resource cleanup. |
 | Model identity | Canonical execution card plus provider and instance identity | Catalog identity is not a runtime availability or benchmark-quality claim. |
 | Capabilities | Adapter support, model declaration, independently observed evidence | A claimed tool/vision feature is not equivalent to BML qualification. Unsupported requirements fail, never silently degrade. |
 | Invocation policy | Host-owned limits, explicit options, credentials and network permissions | Card and request defaults must not override authority or budgets granted by the host. |
 
-OpenAI-compatible HTTP, direct OpenAI Responses and direct Anthropic Messages plugins are implemented and fixture-tested. A direct Gemini adapter remains a future target pending a provider-continuation contract that can preserve its reasoning/tool state. Compatibility must be established per endpoint and feature. A consumer app subscription is not a substitute for API authorization; browser API clients must not embed provider secrets. Provider-specific choices belong in plugins and validated configuration, never provider-name branches in core.
+OpenAI-compatible HTTP, direct OpenAI Responses and direct Anthropic Messages plugins are implemented and fixture-tested. A scoped Gemini GenerateContent text adapter is implemented. Gemini Interactions and agent-tool continuation remain future targets pending a provider-continuation contract that can preserve signed reasoning/tool state; the text adapter rejects assistant/tool history. See [provider ecosystem review](PROVIDER-ECOSYSTEM.md). Compatibility must be established per endpoint and feature. A consumer app subscription is not a substitute for API authorization; browser API clients must not embed provider secrets. Provider-specific choices belong in plugins and validated configuration, never provider-name branches in core.
 
 The overarching invariant is **one inference invocation, replaceable provider implementation, one canonical execution-card meaning** across Aether, BML and other hosts. Multi-turn agent control, host tool execution and completion decisions remain outside ArcanAI.
 

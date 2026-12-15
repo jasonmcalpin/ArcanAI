@@ -13,3 +13,21 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm test
+  consumer-install:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        manager: [npm, pnpm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        if: matrix.manager == 'pnpm'
+        with:
+          version: '10.15.0'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      # Intentionally use the manager's default cache/store, including setup-pnpm's
+      # node_modules path. The SDK must emit its own JSON assets in that location.
+      - run: npm run test:consumer-install -- ${{ matrix.manager }}

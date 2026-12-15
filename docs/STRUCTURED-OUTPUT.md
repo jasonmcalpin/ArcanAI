@@ -139,6 +139,7 @@ This requirement does not authorize arbitrary code in cards.
 | OpenAI Responses | `text.format.type=json_object` | `text.format` json_schema with strict true | Refusal deltas and incomplete status distinct |
 | Ollama local chat | `format="json"` | `format` schema object | Known done reasons; no invented refusal field |
 | Anthropic Messages | Unsupported by this adapter | `output_config.format` | Schema serialization and refusal/limit stop reasons |
+| Gemini GenerateContent | `responseMimeType=application/json` | `responseJsonSchema` keyword subset | Thought summaries separate; limits/refusals distinct; assistant/tool replay unsupported |
 | Transformers.js | No native guarantee | No native guarantee | Prompted text remains possible; existing unknown termination does not become verified completion |
 
 Messages rejects its documented unsupported numeric/string/array constraints

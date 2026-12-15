@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { openAICompatiblePlugin } from '../../plugins/openai-compatible/dist/index.js';
 import { openAIResponsesPlugin } from '../../plugins/openai/dist/index.js';
 import { anthropicMessagesPlugin } from '../../plugins/anthropic/dist/index.js';
+import { geminiGenerateContentPlugin } from '../../plugins/gemini/dist/index.js';
 import { ollamaPlugin } from '../../plugins/ollama/dist/index.js';
 import { transformersJsPlugin } from '../../plugins/transformersjs/dist/index.js';
 
@@ -18,6 +19,10 @@ function exchanges(protocol,scenario,recover) {
  const reasoning=id.startsWith('reasoning')?'reported reasoning':undefined;
  const usage={input_tokens:9,output_tokens:7};
  const incomplete=scenario.outputStatus==='incomplete';
+ if(protocol==='gemini')return sse([
+ ...(reasoning?[{candidates:[{index:0,content:{parts:[{text:reasoning,thought:true}]}}]}]:[]),
+ ...(text?[{candidates:[{index:0,content:{parts:[{text}]}}]}]:[]),
+ ...(id==='disconnect'||id==='stream-cancel'?[]:[{candidates:[{index:0,finishReason:scenario.refusal?'SAFETY':incomplete?'MAX_TOKENS':'STOP'}],usageMetadata:{promptTokenCount:9,candidatesTokenCount:5,thoughtsTokenCount:2,totalTokenCount:16}}])]);
  if(protocol==='compatible')return sse([
  ...(reasoning?[{choices:[{delta:{reasoning_content:reasoning}}]}]:[]),
  ...(scenario.refusal?[{choices:[{delta:{refusal:scenario.refusal}}]}]:[]),
@@ -46,9 +51,9 @@ function exchanges(protocol,scenario,recover) {
  ...(id==='disconnect'||id==='stream-cancel'?[]:[{done:true,done_reason:incomplete?'length':'stop',prompt_eval_count:9,eval_count:7}])
  ].map(x=>JSON.stringify(x)+'\n');
 }
-const factories={compatible:openAICompatiblePlugin,responses:openAIResponsesPlugin,anthropic:anthropicMessagesPlugin,ollama:ollamaPlugin};
-const configs={compatible:{baseUrl:'http://127.0.0.1:9/v1/'},responses:{apiKey:'fixture-secret'},anthropic:{apiKey:'fixture-secret'},ollama:{endpoint:'http://127.0.0.1:9/'}};
-const plugins={compatible:'@arcanai/plugin-openai-compatible',responses:'@arcanai/plugin-openai',anthropic:'@arcanai/plugin-anthropic',ollama:'@arcanai/plugin-ollama',transformers:'@arcanai/plugin-transformersjs'};
+const factories={gemini:geminiGenerateContentPlugin,compatible:openAICompatiblePlugin,responses:openAIResponsesPlugin,anthropic:anthropicMessagesPlugin,ollama:ollamaPlugin};
+const configs={gemini:{apiKey:'fixture-secret'},compatible:{baseUrl:'http://127.0.0.1:9/v1/'},responses:{apiKey:'fixture-secret'},anthropic:{apiKey:'fixture-secret'},ollama:{endpoint:'http://127.0.0.1:9/'}};
+const plugins={gemini:'@arcanai/plugin-gemini',compatible:'@arcanai/plugin-openai-compatible',responses:'@arcanai/plugin-openai',anthropic:'@arcanai/plugin-anthropic',ollama:'@arcanai/plugin-ollama',transformers:'@arcanai/plugin-transformersjs'};
 export function fixtureHarness(protocol) {
  return {plugin:plugins[protocol],model:'fixture-model',environment:{node:process.version,protocol,providerVersion:'controlled-protocol-fixtures',pluginVersion:'0.0.0'},evidenceLevel:'deterministic-contract',
  async bind(scenario) {
@@ -77,7 +82,7 @@ export function fixtureHarness(protocol) {
   }
   const transport=async(_url,init)=>{
    dispatches++;
-   const body=JSON.parse(init.body);assert.equal(body.model,'fixture-model');assert.equal(body.stream,true);
+   const body=JSON.parse(init.body);if(protocol==='gemini'){assert.match(String(_url),/models\/fixture-model:streamGenerateContent/);assert.ok(body.contents);}else{assert.equal(body.model,'fixture-model');assert.equal(body.stream,true);}
    const serialized=JSON.stringify(body);
    if(scenario.id==='continuation') {
     assert.match(serialized,/earlier-a/);assert.match(serialized,/earlier-b/);assert.match(serialized,/successful receipt/);assert.match(serialized,/denied receipt/);
@@ -85,7 +90,8 @@ export function fixtureHarness(protocol) {
    if(scenario.structuredOutput){
     const spec=scenario.structuredOutput;
     const expected=spec.mode==='native-json'?{type:'json_object'}:{type:'json_schema',json_schema:{name:'result',strict:true,schema:spec.schema}};
-    if(protocol==='ollama')assert.deepEqual(body.format,spec.mode==='native-json'?'json':spec.schema);
+    if(protocol==='gemini'){assert.equal(body.generationConfig.responseMimeType,'application/json');assert.deepEqual(body.generationConfig.responseJsonSchema,spec.mode==='native-schema'?spec.schema:undefined);}
+    else if(protocol==='ollama')assert.deepEqual(body.format,spec.mode==='native-json'?'json':spec.schema);
     else if(protocol==='responses')assert.deepEqual(body.text.format,spec.mode==='native-json'?{type:'json_object'}:{type:'json_schema',name:'result',strict:true,schema:spec.schema});
     else if(protocol==='anthropic')assert.deepEqual(body.output_config,{format:{type:'json_schema',schema:spec.schema}});
     else assert.deepEqual(body.response_format,expected);
@@ -103,7 +109,7 @@ export function fixtureHarness(protocol) {
     },cancel(){cancelled++;}
    });streams.push(stream);return new Response(stream);
   };
-  return {...(protocol==='ollama'&&scenario.refusal?{notApplicable:'Ollama has no explicit refusal field in the tested protocol'}:{}),instance:{id:'fixture',capabilityEvidence:scenario.structuredOutput?['model','runtime'].map(scope=>({schemaVersion:'1',scope,source:scope==='model'?'model-declared':'runtime-observed',model:'fixture-model',features:{jsonMode:'supported',jsonSchema:'supported'}})):[],plugin:factories[protocol]({...configs[protocol],fetch:transport})},providerOptions:options,settle:()=>new Promise(resolve=>setImmediate(resolve)),verify(){
+  return {...(protocol==='gemini'&&scenario.refusal?{notApplicable:'GenerateContent reports refusal classifications, not a provider refusal message'}:{}),...(protocol==='ollama'&&scenario.refusal?{notApplicable:'Ollama has no explicit refusal field in the tested protocol'}:{}),instance:{id:'fixture',capabilityEvidence:scenario.structuredOutput?['model','runtime'].map(scope=>({schemaVersion:'1',scope,source:scope==='model'?'model-declared':'runtime-observed',model:'fixture-model',features:{jsonMode:'supported',jsonSchema:'supported'}})):[],plugin:factories[protocol]({...configs[protocol],fetch:transport})},providerOptions:options,settle:()=>new Promise(resolve=>setImmediate(resolve)),verify(){
    if(scenario.dispatch===false)assert.equal(dispatches,0,'Unexpected provider dispatch');
    if(scenario.id==='stream-cancel')assert.ok(streams.every(s=>!s.locked),'Streaming reader lock was not released');
   }};

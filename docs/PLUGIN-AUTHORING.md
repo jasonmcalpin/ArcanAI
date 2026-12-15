@@ -62,7 +62,7 @@ npm run conformance -- --output .artifacts/conformance
 
 Plugins are explicitly imported and registered by a trusted host. A card never
 imports a module, scans packages, installs dependencies or auto-activates code.
-The five bundled plugin workspaces share the Git package distribution. Their
+The six bundled plugin workspaces share the Git package distribution. Their
 internal references to core's built output are shipped with that package; external
 plugin authors use `arcanai` exports, not internal file paths.
 
@@ -237,3 +237,12 @@ conditions, applicability and limitations.
 ## Structured responses
 
 Plugins may accept the public `PluginExecutionRequest.structuredOutput` contract. Map native formats at the provider boundary, reject ambiguous raw format options and preserve constraints. Report normalized `outputStatus` only when the protocol establishes it; emit `refusal-delta` separately where exposed. Run provider conformance v2. [Structured output contracts](STRUCTURED-OUTPUT.md) describe the portable subset and limitations. Built-in plugins retain the repository’s existing relative distribution bridge; externally packaged plugins use declared public ArcanAI dependencies.
+
+## Provider ecosystem boundaries
+
+See [the current provider matrix](PROVIDER-ECOSYSTEM.md) before adding a plugin.
+Reuse compatible HTTP for verified compatible endpoint subsets. Gemini
+GenerateContent has a separate wire protocol and a deliberately stateless text
+contract. Its public registration example and fail-before-dispatch exclusions are
+documented there. WebLLM engine resources and AWS credentials/region/permissions
+require separately justified integrations; they are not inferred from API names.

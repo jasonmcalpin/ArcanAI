@@ -1,3 +1,5 @@
+> Historical WP1 implementation inventory. For current WP6 provider decisions and WP4 structured output support, use [Provider ecosystem](PROVIDER-ECOSYSTEM.md) and [Structured output](STRUCTURED-OUTPUT.md). Existing evidence below remains attributed to its original revision.
+
 # Provider implementation and verification inventory
 
 Reviewed against ArcanAI main `adbcaaf` and BML main `ba80c34`; WP1 corrections are

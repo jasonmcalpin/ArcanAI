@@ -4,7 +4,7 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on merged ArcanAI `60a9b21` and BML `1030672`, plus the reviewed
+status is based on merged ArcanAI `e80e1f9` and BML `16fd144`, plus the reviewed
 implementation boundaries linked below. These are implementation findings, not
 universal runtime qualifications. All prior roadmap sections and main-branch
 security/registration boundaries are retained.
@@ -15,8 +15,8 @@ security/registration boundaries are retained.
 | 2 | Model comparison and capability dashboard | BML | Merged and verified (BML PR38; ArcanAI PR28) | Existing immutable catalog and identity contracts; WP1 metadata where useful |
 | 3 | Knowledge curation gauntlet | BML | Merged and verified (BML PR39; ArcanAI PR29) | Test inventory, generators and deterministic scorer contracts |
 | 4 | Structured output interoperability | ArcanAI + BML | Merged and verified (ArcanAI PR30/31; BML PR40) | WP1 capability provenance and conformance baseline |
-| 5 | Statistical reliability | BML | Implemented and verified in BML PR41; awaiting review | Versioned fixture populations and evidence identity |
-| 6 | Provider ecosystem expansion | ArcanAI | Next planned package; not started | WP1 conformance; demonstrated consumer requirements |
+| 5 | Statistical reliability | BML | Merged and verified (BML PR41; ArcanAI PR32) | Versioned fixture populations and evidence identity |
+| 6 | Provider ecosystem expansion | ArcanAI | Implemented and verified; awaiting WP6 PR review | WP1 conformance; demonstrated consumer requirements |
 | 7 | Software engineering and agent execution gauntlets | BML | Planned | Test cards, controlled tools and evidence lifecycle |
 | 8 | Evidence-informed selection | Authorized consumers, with ArcanAI/BML interfaces | Design only; separate consumer review required | Mature execution and qualification evidence; consumer-specific architecture review |
 
@@ -400,8 +400,11 @@ explicit. No model/runtime reinstall, routing change or SDK upgrade was required
 
 **PR/status:** [BML PR41](https://github.com/jasonmcalpin/browser-model-lab/pull/41)
 contains the implemented infrastructure, completed representative campaign,
-documentation and verification. It remains **open and unmerged for review**;
-this roadmap PR also remains unmerged.
+documentation and verification. It is merged as `a04f256`; the WP5 roadmap
+outcome (ArcanAI PR32) is merged as `e80e1f9`. BML PR21 subsequently merged as
+`16fd144` without repeating WP5 work.
+[Post-merge BML verification](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49298257780)
+and [ArcanAI verification](https://github.com/jasonmcalpin/ArcanAI/actions/runs/49298300337) passed.
 [Final-head BML verification](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49221869284)
 passed on `ab298aee08ef17b2ebfbf67c28f57614ac1e59d7`, including the installed
 SDK import, population/campaign reproduction, catalog freshness, tests, typecheck,
@@ -417,7 +420,7 @@ Ordinary browser/Node/external compatibility is retained and tested; no new
 browser-native schema inference or statistical dashboard charts are claimed.
 Registered studies provide descriptive repeats and conditional finite-frame
 estimates, not arbitrary-population or application-level reliability guarantees.
-WP6 is the next planned package and has not begun. No later package was implemented.
+WP6 delivery is recorded below; WP5 implementation and evaluations were not repeated. No later package was implemented.
 
 ## 6. Provider ecosystem expansion
 
@@ -434,8 +437,40 @@ path has scoped capabilities, registration, configuration and conformance eviden
 no duplicate parser or inferred universal compatibility. **Verification:** common
 suite, protocol-specific regressions, opt-in live checks and public package tests.
 **Dependencies:** WP1; WP4 where structured-output guarantees are required.
-**PRs/status:** no WP6 PR; planned. **Limitations:** candidate list is not a promise
-to implement every provider or spend on remote services.
+**PRs/status:** [ArcanAI PR33](https://github.com/jasonmcalpin/ArcanAI/pull/33)
+contains the completed WP6 implementation and verification and remains unmerged for review. See [provider ecosystem inventory](PROVIDER-ECOSYSTEM.md)
+and [engineering report](worklog/2026-12-14-provider-ecosystem.md).
+
+**Outcome:** reviewed all ten candidates; retained the five existing plugins;
+added a sixth scoped Gemini GenerateContent text plugin with explicit rejection
+of assistant/tool replay; normalized hosted-compatible reasoning text and rejected
+unpreservable opaque continuation details. Shared execution, negotiation, schemas,
+conformance and BML scoring remain authoritative. No consumer pins changed.
+
+**Executed verification:** 153 SDK tests and package builds; six shared conformance
+reports (207 applicable checks passed, no failures/blocked checks), byte-identical
+report reproduction, public exports/pack contents, 21 focused BML compatibility
+tests and a browser production bundle against candidate aliases. Three final-source
+Mini requests verified generation, cancellation and subsequent recovery on the
+existing local-fast service. Production PIDs/argv and four inactive experimental
+units match before/after; original WP5 evidence is unchanged.
+
+**Limitations:** no authenticated hosted live calls, fresh WebGPU/MLC model run or
+Bedrock deployment. Gemini tools, Interactions and signed continuation remain
+unsupported; text-only stateless scope is explicit. WebLLM and Bedrock are deferred
+pending demonstrated consumer contracts. OpenRouter signed reasoning continuation
+fails explicitly. Candidate list is not a promise to implement every provider or
+spend on remote services. These are integration observations, not model
+qualifications or sustained-load guarantees. **Next:** WP7, requiring a separate
+authorized task; not started in this delivery.
+
+**PR33 review follow-up:** package installation now explicitly includes source JSON
+in every TypeScript project; clean nested builds and Git-dependency consumers are
+checked through npm and pnpm without relocating their stores. See the
+[installation correction](verification/wp6-review-followup-2026-12-14.md).
+[Embedding requirements](EMBEDDING-REQUIREMENTS.md) were assessed against current
+consumer interfaces and explicitly deferred; no embedding operation or consumer
+policy was added. These corrections remain in PR33 for review, with WP7 unstarted.
 
 ## 7. Software engineering and agent execution gauntlets
 

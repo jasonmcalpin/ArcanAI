@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "evidenceLevel": "live-provider",
+  "observedAt": "2026-12-14T13:46:51.014178+00:00",
+  "provider": "ollama",
+  "endpoint": "http://127.0.0.1:11434",
+  "generation": "not-evaluated",
+  "reason": "No resident model; WP6 does not provision or load weights",
+  "version": {
+    "version": "0.5.12"
+  },
+  "residentModels": {
+    "models": []
+  }
+}

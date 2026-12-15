@@ -1,0 +1,45 @@
+
+> arcanai@0.0.0 build
+> tsc -p tsconfig.json && npm run build --workspace=@arcanai/plugin-ollama && npm run build --workspace=@arcanai/plugin-transformersjs && npm run build --workspace=@arcanai/plugin-openai-compatible && npm run build --workspace=@arcanai/plugin-openai && npm run build --workspace=@arcanai/plugin-anthropic && npm run build --workspace=@arcanai/plugin-gemini
+
+
+> @arcanai/plugin-ollama@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-transformersjs@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-openai-compatible@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-openai@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-anthropic@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @arcanai/plugin-gemini@0.0.0 build
+> tsc -p tsconfig.json
+
+node:internal/fs/promises:639
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/tmp/arcanai-consumer-afp8nP/node_modules/arcanai-source/dist/src/conformance/cases.json'
+    at async open (node:internal/fs/promises:639:25)
+    at async readFile (node:internal/fs/promises:1249:14)
+    at async verifyAssets (file:///home/jasonmcalpin/ai/ArcanAI/scripts/verify-consumer-install.mjs:35:33)
+    at async verifyAssets (file:///home/jasonmcalpin/ai/ArcanAI/scripts/verify-consumer-install.mjs:33:26)
+    at async file:///home/jasonmcalpin/ai/ArcanAI/scripts/verify-consumer-install.mjs:40:2 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/arcanai-consumer-afp8nP/node_modules/arcanai-source/dist/src/conformance/cases.json'
+}
+
+Node.js v22.22.2
