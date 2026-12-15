@@ -580,6 +580,50 @@ historical evaluation or score changes. No new ArcanAI execution contract was
 necessary. The separate roadmap PR changes
 only this authoritative document.
 
+**WP7 review corrections (PR42 / this PR):** the wrapper imports submitted
+JavaScript into its own process. Host-owned expected values and scoring do not
+authenticate stdout or prove actual function returns. Call results are now
+explicitly cooperative-module observations with untrusted-process provenance;
+adversarial return provenance is not established. The host rejects ambiguous or
+malformed result records, selected wrapper interference and ordinary premature
+termination as unmeasured. A retained negative OS test demonstrates that a fully
+forged report plus native termination can still defeat those protocol defenses.
+No marker/nonce/file descriptor is presented as a security compartment. Engineering
+qualification is rejected; host containment and cooperative acceptance have
+separate threat models. Original live results remain conditional observations.
+
+Cleanup now requires affirmative recognized systemd state, zero MainPID and
+empty/absent recorded cgroup, with stop failures preserved separately. Unknown or
+failed termination retains a durable recovery lease, blocks subsequent engineering
+execution and propagates partial evidence. A separate operator-recovery gate
+prevents concurrent recovery from releasing a newer lease. Recovery publishes
+fsynced evidence before releasing the gate; unknown state, malformed leases or
+crashed recovery remain fail-closed operator prerequisites. Original per-call
+cleanup was not retrospectively established by old success labels.
+
+The corrected runner reuses saved project snapshots for separately identified
+review replay, rather than rerunning model inference or editing scores. Historical
+raw artifacts, all 252 current catalog profiles and prior source manifests remain
+unchanged. New review manifests preserve correction source separately. See the
+[review verification](https://github.com/jasonmcalpin/browser-model-lab/blob/532c32b1a1e28658533cbb4dc16c439575a0f005/docs/benchmarks/verification/engineering-lab-review-2026-12-15/README.md)
+for actual regression and replay evidence. The existing catalog identity includes
+the new explicit integrity settings, so
+future corrected runs cannot pool silently with historical process reports. The
+Node collection entry checks the gate before model selection/initialization.
+Local review verification passed 109 Node and 221 Vitest tests (16 OS checks
+explicitly skipped by default), all 26 dedicated Mini isolation tests, typecheck,
+build, 25 real-browser checks, inventory/freeze/catalog/report reproduction and
+an early collection-gate integration probe. Saved-state replay matches all 63
+measured stages and preserves 11 unmeasured stages, with affirmative cleanup for
+every replayed call; it does not authenticate historical returns or original
+cleanup. Acceptance/lifecycle source equivalence to the replayed commit is checked
+separately from subsequent entry/identity changes. No SDK changes, new production
+service settings or WP8 work are included.
+[Review final-head BML CI](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49462222016)
+passed on `532c32b1a1e28658533cbb4dc16c439575a0f005`, including ordinary dependency
+installation, frozen input integrity, preserved historical projections, tests,
+typecheck, build and Vite smoke. Both PR42 and this roadmap PR remain unmerged.
+
 **Remaining limitations:** small Node ESM projects only; Linux bubblewrap/user
 systemd prerequisites fail explicitly elsewhere. Browser cards can be authored and
 exported, while actual project execution is Node-only; no dedicated visual stage
