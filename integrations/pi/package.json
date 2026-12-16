@@ -15,15 +15,28 @@
     ]
   },
   "exports": {
-    ".": "./src/integration.mjs",
-    "./selection": "./src/selection.mjs",
-    "./costs": "./src/costs.mjs"
+    ".": {
+      "types": "./types/integration.d.ts",
+      "import": "./src/integration.mjs",
+      "default": "./src/integration.mjs"
+    },
+    "./selection": {
+      "types": "./types/selection.d.ts",
+      "import": "./src/selection.mjs",
+      "default": "./src/selection.mjs"
+    },
+    "./costs": {
+      "types": "./types/costs.d.ts",
+      "import": "./src/costs.mjs",
+      "default": "./src/costs.mjs"
+    }
   },
   "files": [
     "src",
     "schemas",
     "examples",
-    "README.md"
+    "README.md",
+    "types"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -40,5 +53,8 @@
   "devDependencies": {
     "@earendil-works/pi-ai": "1.10.0",
     "@earendil-works/pi-coding-agent": "1.10.0"
-  }
+  },
+  "private": true,
+  "types": "./types/integration.d.ts",
+  "license": "UNLICENSED"
 }

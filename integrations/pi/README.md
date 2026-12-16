@@ -13,14 +13,29 @@ Published npm implementations are the acceptance target; upstream main has chang
 beyond 1.10.0, including a new model-runtime disposal method not present in npm.
 No upstream fork, Pi modification, proxy daemon or alternate inference engine.
 
+## Licensing hold
+
+The SDK and this integration remain **UNLICENSED pending intellectual property
+review**. MIT is the preferred intended license; no MIT grant is authorized.
+Source and staged review manifests retain `private: true`. Preparation and local
+verification do not authorize registry publication. Existing third-party notices,
+including BML schema notices, retain their own licenses.
+
 ## Install
 
-Until registry publication, use an explicit reviewed checkout:
+WP9 prepares an unpublished `@arcanai/pi-integration@0.1.0-rc.1` tarball with
+`arcanai@0.1.0-rc.1`. Follow the [candidate-pair installation guide](https://github.com/jasonmcalpin/ArcanAI/blob/main/docs/INSTALLATION.md#pi-candidate-pair)
+for script-free npm/pnpm installation and the explicit local dependency override
+needed before registry publication. Inspect the bundle's manifest, hashes and
+verification receipts. Install the resulting package directory into Pi; a tarball
+is not itself a Pi extension directory. No package is published by WP9.
+
+The existing reviewed Git-checkout installation remains supported:
 
 ```sh
 git clone https://github.com/jasonmcalpin/ArcanAI.git
 cd ArcanAI
-# Check out the reviewed WP8 PR commit until it merges.
+# Check out an explicitly reviewed merged commit or release commit.
 cd integrations/pi
 npm ci --ignore-scripts
 pi install "$PWD"
@@ -31,7 +46,19 @@ Pi itself is installed separately (`npm install -g --ignore-scripts
 to the already merged public ArcanAI `cf1c25a` commit. It needs network access
 for initial npm/Git dependency installation; no model downloads are performed.
 The package can also be packed/installed with npm. It is not yet published.
-See WP9 in the authoritative roadmap for SDK/publication work.
+The public candidate replaces only its staged dependency with the exact SDK
+candidate version; the Git-install manifest retains its reviewed pin. See
+[release management](https://github.com/jasonmcalpin/ArcanAI/blob/main/docs/RELEASES.md)
+for licensing, registry ownership, approval gates and upgrade/rollback policy.
+
+## TypeScript
+
+The three public exports include declarations. Strict Pi declaration checking is
+verified using TypeScript Node16 module/resolution, `resolveJsonModule: true`,
+ES2024/DOM and Node types, with `skipLibCheck: false`. Pi 1.10.0's upstream model
+JSON declarations block strict NodeNext checking (TS1543). This package does not
+hide that failure. See the [support matrix](https://github.com/jasonmcalpin/ArcanAI/blob/main/docs/SUPPORT.md#typescript-profiles)
+for the separate SDK and optional embedded-runtime profiles.
 
 ## Working protocol example
 

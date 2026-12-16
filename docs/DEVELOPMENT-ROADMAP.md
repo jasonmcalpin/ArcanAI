@@ -4,7 +4,7 @@ This is the authoritative cross-repository roadmap. ArcanAI owns execution and
 provider interoperability; BML owns model evaluation, evidence and qualification.
 Consumers own authorization, routing, orchestration and domain decisions. Other
 repositories should link here rather than maintain another copy. Repository
-status is based on merged ArcanAI `cf1c25a` and BML `484fe10`, plus the reviewed
+status is based on merged ArcanAI `7e24075` and BML `6746b41`, plus the reviewed
 implementation boundaries linked below. These are implementation findings, not
 universal runtime qualifications. All prior roadmap sections and main-branch
 security/registration boundaries are retained.
@@ -18,8 +18,12 @@ security/registration boundaries are retained.
 | 5 | Statistical reliability | BML | Merged and verified (BML PR41; ArcanAI PR32) | Versioned fixture populations and evidence identity |
 | 6 | Provider ecosystem expansion | ArcanAI | Merged and verified (PR33) | WP1 conformance; demonstrated consumer requirements |
 | 7 | Software engineering and agent execution gauntlets | BML | Merged and verified (BML PR42; ArcanAI PR34) | Test cards, controlled tools and evidence lifecycle |
-| 8 | Evidence-informed selection: public Pi integration | Separate Pi integration package, with public ArcanAI/BML interfaces | Implemented; release verification and PR review recorded below | Merged WPs1–7; consumer-specific review |
-| 9 | Public SDK packaging, publication and adoption | ArcanAI + integration/evidence package owners | Planned follow-up; not implemented by WP8 | WP8 review; release ownership and publication decisions |
+| 8 | Evidence-informed selection: public Pi integration | Separate Pi integration package, with public ArcanAI/BML interfaces | Merged and verified (ArcanAI PR35; BML PR43) | Merged WPs1–7; consumer-specific review |
+| 9 | Public SDK packaging, publication and adoption | ArcanAI + independent Pi package | Release preparation complete (PR36); publication explicitly deferred | Merged WP8; license authorization, registry ownership and explicit publication approval |
+| 10 | Model security assessment and adversarial testing | BML assessment + host/SDK boundary owners | Proposed; not implemented | Defined threat model, bounded fixtures and authorization |
+| 11 | OpenCode integration | Separate consumer integration | Proposed; not implemented | Supported public consumer contracts; WP9 distribution |
+| 12 | Continue integration | Separate consumer integration | Proposed; not implemented | Supported public consumer contracts; WP9 distribution |
+| 13 | Pricing catalog discovery and maintenance | BML evidence/data + authorized collectors | Proposed; not implemented | WP8 cost contracts; approved sources, freshness and provenance |
 
 ## 1. Provider conformance and capability discovery
 
@@ -766,28 +770,130 @@ are not established. Real hosted billing, broad live model/hardware qualificatio
 interactive TUI usability and other Pi versions remain unverified. See
 [integration installation/configuration/example and limitations](../integrations/pi/README.md).
 
+**WP8 merge reconciliation:** BML PR43 merged first as `6746b41`, then ArcanAI
+PR35 as `7e24075`. All post-merge SDK, consumer-install, Pi, BML and cost-contract CI
+passed. Earlier review-status statements above retain their historical checkpoint.
+
 ## 9. Public SDK packaging, publication and adoption
 
-**Dedicated follow-up; not implemented by WP8.** The existing core remains private
-`arcanai@0.0.0`; the Pi integration currently installs it from a reviewed public Git
-commit. Before broader adoption:
+**Authorized outcome:** prepare and verify the SDK and separate Pi integration for
+public adoption, with packaging, release management, installation, README, API
+documentation and working examples. Prepare artifacts only. **No package publication,
+release tag or service deployment is authorized by this delivery.** Release
+preparation is **complete**; the owner authorizes merging PR36, including its
+licensing and publication safeguards. Publication is explicitly deferred pending
+IP review, license authorization and the separate publication gates below. This
+hold does not block engineering work, review or merging independently authorized
+changes. Exact source/CI/artifact evidence is recorded in the WP9 worklog and PR.
+Registry availability is not implied by a successful build.
 
-- Establish public package names, release ownership, licensing, semantic-version
-  and supported Node/browser/runtime policies; publish reviewed core/plugin and
-  integration artifacts rather than depend indefinitely on Git prepare builds.
-- Verify complete runtime/schema/JSON assets, ESM/types/subpath exports, dependency
-  boundaries and clean npm/pnpm/tarball installs in release CI. Keep Pi entirely
-  optional and preserve existing BML and other public consumers.
-- Publish a coherent public API/provider/capability/error/accounting reference,
-  install/upgrade/migration guidance, real consumer examples and an explicit support
-  matrix separating declared capability, fixture conformance and live verification.
-- Establish dependency/compatibility update and deprecation workflows, package
-  provenance and release smoke tests. Resolve Pi nullable-accounting/cache API
-  limitations with supported upstream contracts before claiming those paths or
-  third-party spending enforcement; retain explicit blocked states meanwhile.
+**Distribution design:** preserve `arcanai` and its established public provider/card/
+conformance subpaths. Six provider implementations remain independently authored,
+private workspace modules bundled in the SDK artifact; no speculative new plugin
+registry packages or consumer/provider dispatch layers. Pi remains independently
+installable and entirely outside SDK/BML dependencies. Existing reviewed Git installs
+and their prepare-build regression remain supported for BML and other consumers.
+No consumer pins, runtime/card contracts or historical artifacts are migrated.
 
-**Acceptance:** reproducible independently installable public releases and documented
-consumer contracts, without host coupling, hidden provider registration, historical
-evidence migration or unsupported billing/qualification claims. Publication and
-any service rollout require their own explicit release scope. This package records
-adoption requirements; it does not silently expand WP8 into a publication campaign.
+**Release preparation:** one schema-validated JSON plan owns names, proposed SemVer
+candidate versions/channel, owner, licensing, payloads and exact inter-package
+versions. Both SDK and Pi remain UNLICENSED pending intellectual property review;
+MIT is preferred intent only, with no grant authorized. Source and staged review
+packages retain `private: true`; plan/schema/receipts preserve the publication hold.
+Local/CI staging emits built, script-free SDK/Pi tarballs and digest/file-inventory receipts bound to source and
+toolchain. The Pi candidate uses the exact SDK candidate version rather than a Git
+URL. Exclusive preparation locks, immutable output, failure-visible cleanup and
+non-overwriting verification receipts avoid silently replacing reviewed evidence.
+Dirty development artifacts are explicitly ineligible for publication.
+
+**Acceptance:** verify complete runtime/schema/JSON assets, ESM and declaration
+exports, independent dependency boundaries, clean npm/pnpm tarball installs with
+scripts disabled, public API usage and installed SDK/Pi examples. Preserve the
+optional embedded runtime dependency and explicitly test its declaration imports
+when installed. Documentation covers installation, upgrades/rollback, API/provider/
+capability/error/nullable-accounting contracts, support/runtime boundaries, release
+ownership, deprecation and provenance. Deterministic examples are labeled separately
+from operator-configured live examples. Fixture/package checks do not establish
+Mac model, browser/WebGPU, authenticated hosted or billing qualification.
+
+**Publication gate and operational requirements:** publication requires separate
+explicit approval of the exact versions/channel/tarball digests, confirmed npm
+account/scope/name ownership, explicit license authorization after IP review and
+final verification. Registry identity is not established by a 404 or the GitHub repository owner. Local receipts
+are not signed npm provenance. No publishing workflow, npm token or OIDC publishing
+permission is provisioned. Initial preparation/install needs standard Node/npm/Git/
+registry access and the documented release-tool prerequisites; runtimes/endpoints,
+credentials and weights remain operator-configured and optional to artifact tests.
+
+**Retained requirements:** public adoption does not authorize removal of Git
+compatibility or relaxation of any earlier capability/security/registration,
+historical evidence, card migration or consumer-upgrade requirement. Pi nullable
+accounting/cache paths stay blocked where its numeric fields could mislead; third-
+party spending enforcement is not claimed. Full signed/opaque reasoning and Gemini
+continuation/Interactions, richer modalities/embeddings, lifecycle/residency,
+WebLLM/Bedrock and other providers, browser and real Mac/hardware acceptance,
+BML/Aether parity and genuine live/billing evidence remain deferred under their
+existing contracts. WP10–13 organize proposed work without swallowing those deferrals.
+See [release management](RELEASES.md), [installation](INSTALLATION.md),
+[API reference](API.md) and [support matrix](SUPPORT.md).
+
+## 10. Model security assessment and adversarial testing — proposed
+
+**Objective:** measured, threat-model-scoped assessment of model behavior and its
+execution/evidence boundaries. Define adversaries, trust/authorization boundaries,
+fixture populations, prompt/tool/context injection and data-exfiltration threats,
+malformed/adversarial outputs, availability/resource failures and reporting limits
+before implementation. BML owns frozen fixtures, scoring and immutable evidence;
+SDK/host owners retain their own parser, permission, isolation and recovery duties.
+
+**Acceptance:** reproducible adversarial tests, bounded resources, retained original
+and partial/unknown outcomes, independently inspectable source/evidence and stated
+coverage. Passing observations do not confer safe deployment, tool authority,
+adversarial result provenance or general security qualification. Preserve WP7's
+untrusted same-process limitations and existing fail-closed cleanup contracts.
+No assessment campaign or security implementation is included in WP9.
+
+## 11. OpenCode integration — proposed
+
+**Objective:** separately installable consumer integration using reviewed supported
+OpenCode extension/provider contracts and ArcanAI public interfaces. Review current
+consumer requirements before coding; no upstream fork or core dependency on the
+consumer. Selection policy, permissions, context/tool orchestration and billing
+responsibilities remain consumer-owned; BML remains the evidence provider.
+
+**Acceptance:** actual consumer installation/discovery and model invocation, explicit
+registration/auth, capability/identity matching, cancellation, partial/error/unknown
+propagation and subsequent recovery. Record incompatible/unsupported consumer
+features and operational prerequisites explicitly. No OpenCode integration is
+implemented or implied by Pi support or this roadmap entry.
+
+## 12. Continue integration — proposed
+
+**Objective:** separately installable consumer integration through reviewed supported
+Continue provider/extension mechanisms, preserving the same public SDK/evidence and
+consumer-policy ownership boundaries. Establish actual editor/host/runtime and
+installation contracts before implementation; do not copy provider engines or
+introduce a Continue/private-repository dependency into SDK or BML.
+
+**Acceptance:** verifiable installation, model discovery/selection, required feature
+negotiation, explicit credentials/authorization, correct streaming/tool/context
+behavior where supported, cancellation/error/unknown handling and recovery in the
+real consumer. Compatibility, retained limitations and upgrade policy must be
+observable. No Continue integration is included in WP9.
+
+## 13. Pricing catalog discovery and maintenance — proposed
+
+**Objective:** maintain versioned provenance-bearing pricing definitions and scoped
+cost evidence from approved sources. Discovery must distinguish API rates, consumer
+subscriptions/prepaid quotas, local execution, self-hosted allocations and unknown
+costs. Record source identity, retrieval/effective periods, currency, region/tier/
+model/version and applicable units/conditions; retain old snapshots used by evidence.
+
+**Acceptance:** reproducible collection/validation and operator review, explicit
+freshness and ambiguous/unavailable source handling, visible changes/deprecation,
+and testable maintenance/recovery behavior. A fetch failure cannot become zero,
+free pricing or confirmed absence. Estimates, usage and reported charges stay
+separate; no implicit currency conversion or retrospective repricing of historical
+runs. Discovery grants no API access or spending authority. Automated collectors,
+current market-price ingestion and billing-enforcement systems are not implemented
+by WP8's manual contracts or WP9's packaging.

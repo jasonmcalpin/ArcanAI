@@ -1,6 +1,9 @@
 # Consume ArcanAI from a separate project
 
-ArcanAI is currently an unpublished npm-format package. Consumers may use a reviewed, pinned GitHub commit until the normal package release process is available.
+WP9 prepares reviewed SDK/Pi candidate tarballs; packages are not published. See
+[installation](INSTALLATION.md) for script-free local artifacts and [release
+management](RELEASES.md) for exact versions/digests and publication approval.
+Existing consumers may continue using a reviewed, pinned public GitHub commit.
 
 ```sh
 pnpm add 'arcanai@github:jasonmcalpin/ArcanAI#<reviewed-commit-sha>'
@@ -14,7 +17,8 @@ import { transformersJsPlugin } from "arcanai/plugins/transformersjs";
 import { ollamaPlugin } from "arcanai/plugins/ollama";
 ```
 
-These exports are the public distribution boundary. The plugin package folders remain independently authored, but share this Git distribution until individual versioned registry releases are established. Do not import `dist/src/` paths or reach across into sibling repository checkouts.
+These exports are the public distribution boundary. The plugin package folders remain independently authored, but share the SDK distribution through these subpaths. The release candidate keeps
+that boundary; internal plugin IDs are not independent registry-package claims. Do not import `dist/src/` paths or reach across into sibling repository checkouts.
 
 A consumer should lock its package manager resolution and track the commit used. ArcanAI's core is browser-neutral and can be bundled for browsers, but browser/WebGPU packaging and real-model inference require independent acceptance; filesystem card enumeration is an explicitly Node-only subpath `arcanai/node/cards`. **Headless Node** Transformers.js inference and Ollama are the primary near-term local execution integrations. Aether owns local file/tool access, not ArcanAI.
 

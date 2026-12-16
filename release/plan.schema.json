@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "channel",
+    "owner",
+    "license",
+    "licenseFile",
+    "publicationApprovalRequired",
+    "registryOwnership",
+    "packages",
+    "licenseReview"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "channel": {
+      "const": "next"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "const": "UNLICENSED"
+    },
+    "licenseFile": {
+      "const": null
+    },
+    "publicationApprovalRequired": {
+      "const": true
+    },
+    "registryOwnership": {
+      "const": "unverified"
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "name",
+          "version",
+          "include"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "sdk",
+              "pi"
+            ]
+          },
+          "source": {
+            "enum": [
+              ".",
+              "integrations/pi"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+          },
+          "include": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+            }
+          },
+          "optionalPeers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "releaseDependencies": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "licenseReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "intendedLicense",
+        "grantAuthorized"
+      ],
+      "properties": {
+        "status": {
+          "const": "pending-ip-review"
+        },
+        "intendedLicense": {
+          "const": "MIT"
+        },
+        "grantAuthorized": {
+          "const": false
+        }
+      }
+    }
+  }
+}
