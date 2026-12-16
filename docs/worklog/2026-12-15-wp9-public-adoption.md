@@ -40,7 +40,7 @@ or merge is authorized. No BML source, catalog, evidence or consumer pin changes
 ## Verification evidence and limits
 
 Local preparation checks: SDK tests **153 passed**, Pi tests **33 passed**, release
-regressions **3 passed**. Release regressions reject corrupted bytes before install,
+regressions **4 passed**. Release regressions reject corrupted bytes before install,
 unsafe paths and owned/new declaration errors; known upstream errors stay blocked.
 Installed examples use deterministic/synthetic fixtures, including Pi's actual
 loader/session. They establish neither real-model behavior nor hosted billing.

@@ -1,7 +1,8 @@
 /** Isolated strict compiler check. Emits every diagnostic; does not disable library checking. */
 import ts from 'typescript';
 import path from 'node:path';
-const filename = path.resolve(process.argv[2]);
+import { realpathSync } from 'node:fs';
+const filename = realpathSync(path.resolve(process.argv[2]));
 const config = ts.readConfigFile(filename, ts.sys.readFile);
 if (config.error) throw new Error(ts.flattenDiagnosticMessageText(config.error.messageText, '\n'));
 const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, path.dirname(filename));

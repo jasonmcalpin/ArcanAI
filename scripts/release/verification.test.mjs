@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm, readdir } from 'node:fs/promises';
+import { mkdtemp, writeFile, rm, readdir, mkdir, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -37,4 +37,22 @@ test('known upstream type failures remain blocked and owned or new failures are 
   const pnpm = { ...known, file: 'node_modules/.pnpm/@earendil-works+pi-ai@1.10.0/node_modules/@earendil-works/pi-ai/dist/providers/example.models.d.ts' };
   assert.equal(assessTypeDiagnostics('piNodeNext', [pnpm]).status, 'blocked');
   assert.deepEqual(assessTypeDiagnostics('piNodeNext', [pnpm]).diagnostics, [pnpm]);
+});
+
+
+test('type diagnostics resolve consumer roots through temporary-directory symlinks', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'arcanai-type-path-'));
+  try {
+    const consumer = path.join(dir, 'consumer'), alias = path.join(dir, 'alias');
+    await mkdir(path.join(consumer, 'node_modules/fixture'), { recursive: true });
+    await writeFile(path.join(consumer, 'node_modules/fixture/package.json'), JSON.stringify({ name: 'fixture', types: 'index.d.ts' }));
+    await writeFile(path.join(consumer, 'node_modules/fixture/index.d.ts'), 'export const value: MissingUpstreamType;');
+    await writeFile(path.join(consumer, 'example.ts'), "import {value} from 'fixture'; void value;");
+    await writeFile(path.join(consumer, 'tsconfig.json'), JSON.stringify({ compilerOptions: { module: 'NodeNext', moduleResolution: 'NodeNext', types: [], noLib: true, noEmit: true, skipLibCheck: false }, files: ['example.ts'] }));
+    await symlink(consumer, alias, 'dir');
+    const result = spawnSync(process.execPath, ['scripts/release/type-profile.mjs', path.join(alias, 'tsconfig.json')], { cwd: root, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    const diagnostic = JSON.parse(result.stdout).find(d => d.code === 2304);
+    assert.equal(diagnostic.file, 'node_modules/fixture/index.d.ts');
+  } finally { await rm(dir, { recursive: true }); }
 });
