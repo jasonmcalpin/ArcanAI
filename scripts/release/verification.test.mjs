@@ -34,4 +34,7 @@ test('known upstream type failures remain blocked and owned or new failures are 
   assert.throws(() => assessTypeDiagnostics('piNodeNext', [{ ...known, file: 'node_modules/@arcanai/pi-integration/types/integration.d.ts' }]), /Unexpected/);
   assert.throws(() => assessTypeDiagnostics('piNodeNext', [{ ...known, code: 2322 }]), /Unexpected/);
   assert.equal(assessTypeDiagnostics('piNodeNext', []).status, 'passed');
+  const pnpm = { ...known, file: 'node_modules/.pnpm/@earendil-works+pi-ai@1.10.0/node_modules/@earendil-works/pi-ai/dist/providers/example.models.d.ts' };
+  assert.equal(assessTypeDiagnostics('piNodeNext', [pnpm]).status, 'blocked');
+  assert.deepEqual(assessTypeDiagnostics('piNodeNext', [pnpm]).diagnostics, [pnpm]);
 });

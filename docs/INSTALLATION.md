@@ -55,7 +55,9 @@ npm install @huggingface/transformers@4.3.2
 
 Use `arcanai/plugins/transformersjs` with a reviewed runtime card. Its public loader
 types refer to that SDK, so TypeScript consumers of this provider also install the
-peer. HTTP and Pi-only consumers can run without it. Version 4.3.2 is the verified
+peer. Its strict NodeNext declarations currently have upstream blockers; see the
+[support matrix](SUPPORT.md#typescript-profiles) before adopting that type profile.
+HTTP and Pi-only consumers can run without it. Version 4.3.2 is the verified
 adapter dependency; other versions require compatibility review. Loading a model
 can access operator-configured caches/network; installation does not qualify a
 model/device, guarantee native binaries or authorize downloads. Native runtime and
