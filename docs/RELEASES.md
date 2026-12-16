@@ -35,6 +35,10 @@ private guard, license and absence of a new SDK/Pi LICENSE grant before installa
 No publisher or credential is provisioned. These controls do not prevent someone
 from manually editing an archive; an edited archive invalidates its reviewed digests.
 
+The IP-review hold applies to licensing and publication. It does not block
+engineering work, code review or merging independently authorized changes. WP9
+release preparation is complete; publication remains explicitly deferred.
+
 A future license grant requires the owner's explicit authorization after IP review,
 a reviewed plan/schema/source-manifest change, new artifacts and verification, and
 separate publication approval. Do not strip the private guard from these artifacts

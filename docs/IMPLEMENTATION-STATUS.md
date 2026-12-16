@@ -66,7 +66,8 @@ checks and deferred contracts. Earlier WP1 status above is historical.
 
 Versioned SDK/Pi tarball preparation, separate API/install/support/release guides,
 TypeScript declarations for Pi helpers, packaged examples and consumer verification
-are now prepared for review. SDK and Pi remain UNLICENSED pending IP review;
+are complete for release preparation (PR36); publication is explicitly deferred.
+SDK and Pi remain UNLICENSED pending IP review;
 MIT is intended only, with no grant authorized. Source and staged private guards
 and release receipts keep publication blocked. See the authoritative roadmap and WP9 worklog for
 executed checks and blockers. Registry publication, account/name ownership, signed

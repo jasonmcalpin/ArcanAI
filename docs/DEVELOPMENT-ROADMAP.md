@@ -19,7 +19,7 @@ security/registration boundaries are retained.
 | 6 | Provider ecosystem expansion | ArcanAI | Merged and verified (PR33) | WP1 conformance; demonstrated consumer requirements |
 | 7 | Software engineering and agent execution gauntlets | BML | Merged and verified (BML PR42; ArcanAI PR34) | Test cards, controlled tools and evidence lifecycle |
 | 8 | Evidence-informed selection: public Pi integration | Separate Pi integration package, with public ArcanAI/BML interfaces | Merged and verified (ArcanAI PR35; BML PR43) | Merged WPs1–7; consumer-specific review |
-| 9 | Public SDK packaging, publication and adoption | ArcanAI + independent Pi package | Preparation ready for unmerged review; publication blocked pending IP review | Merged WP8; license authorization, registry ownership and explicit publication approval |
+| 9 | Public SDK packaging, publication and adoption | ArcanAI + independent Pi package | Release preparation complete (PR36); publication explicitly deferred | Merged WP8; license authorization, registry ownership and explicit publication approval |
 | 10 | Model security assessment and adversarial testing | BML assessment + host/SDK boundary owners | Proposed; not implemented | Defined threat model, bounded fixtures and authorization |
 | 11 | OpenCode integration | Separate consumer integration | Proposed; not implemented | Supported public consumer contracts; WP9 distribution |
 | 12 | Continue integration | Separate consumer integration | Proposed; not implemented | Supported public consumer contracts; WP9 distribution |
@@ -779,9 +779,13 @@ passed. Earlier review-status statements above retain their historical checkpoin
 **Authorized outcome:** prepare and verify the SDK and separate Pi integration for
 public adoption, with packaging, release management, installation, README, API
 documentation and working examples. Prepare artifacts only. **No package publication,
-release tag or service deployment is authorized by this delivery.** PRs remain
-unmerged for review; the exact source/CI/artifact evidence is recorded in the WP9
-worklog and PR. Registry availability is not implied by a successful build.
+release tag or service deployment is authorized by this delivery.** Release
+preparation is **complete**; the owner authorizes merging PR36, including its
+licensing and publication safeguards. Publication is explicitly deferred pending
+IP review, license authorization and the separate publication gates below. This
+hold does not block engineering work, review or merging independently authorized
+changes. Exact source/CI/artifact evidence is recorded in the WP9 worklog and PR.
+Registry availability is not implied by a successful build.
 
 **Distribution design:** preserve `arcanai` and its established public provider/card/
 conformance subpaths. Six provider implementations remain independently authored,

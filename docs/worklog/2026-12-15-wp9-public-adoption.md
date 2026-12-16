@@ -98,3 +98,14 @@ must pass local checks and final-head Linux Node22/macOS Node24 release CI befor
 delivery; exact receipts and CI links are retained with PR36. Existing upstream
 type-profile blockers remain explicit and are not converted into successful checks. No public
 adoption or publishing clearance is claimed by this preparation.
+
+
+## Release-preparation completion and merge authorization
+
+The owner authorizes merging PR36 so the licensing/publication safeguards become
+part of main. WP9 is complete for release preparation, with publication explicitly
+deferred. The IP-review decision does not block engineering work or independently
+authorized merges. SDK and Pi source/artifact manifests remain UNLICENSED and
+`private: true`; no licensing grant, registry publication, tag or deployment is
+introduced by this status update. Earlier unmerged-review statements retain their
+historical checkpoint meaning. Final-head and post-merge CI are linked from PR36.
