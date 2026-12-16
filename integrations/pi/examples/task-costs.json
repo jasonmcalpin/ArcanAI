@@ -1,0 +1,49 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "synthetic-task",
+    "profileId": "synthetic-profile",
+    "task": {
+      "id": "synthetic-protocol-check",
+      "revision": "1",
+      "scope": "request",
+      "complete": true
+    },
+    "sources": [
+      {
+        "artifact": "fixture-run.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "one",
+        "status": "success",
+        "measuredUsage": {
+          "inputTokens": 10,
+          "outputTokens": 2,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": null,
+          "reasoningTokens": null
+        },
+        "estimatedCost": {
+          "amount": 0.000028,
+          "currency": "USD",
+          "pricingId": "synthetic-api",
+          "pricingRevision": 1,
+          "pricingDigest": "499f888780ee60bcfa2656885912d2dd82d51514eb35f3643d4e7a8d4e184fbc",
+          "formula": "max(requestMinimum, (uncachedInput*inputRate + cachedInput*cacheReadRate + cacheWrite*cacheWriteRate + output*outputRate)/1e6)",
+          "limitations": [
+            "Synthetic usage and rates; no real bill or model inference"
+          ]
+        },
+        "reportedCharge": {
+          "amount": null,
+          "currency": "USD",
+          "source": "No reported charge",
+          "observedAt": "2026-12-15T00:00:00Z"
+        }
+      }
+    ]
+  }
+]

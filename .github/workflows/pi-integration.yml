@@ -1,0 +1,17 @@
+name: Pi integration
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  pi-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: integrations/pi
+      - run: npm run check && npm test && npm pack --dry-run
+        working-directory: integrations/pi

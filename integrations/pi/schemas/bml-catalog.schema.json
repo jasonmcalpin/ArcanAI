@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Browser Model Lab model runtime catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "generatorVersion",
+    "profiles",
+    "declaredModelsWithoutEvidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "generatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generatorVersion": {
+      "enum": [
+        "model-runtime-catalog-v1",
+        "model-runtime-catalog-v2",
+        "model-runtime-catalog-v3",
+        "model-runtime-catalog-v4",
+        "model-runtime-catalog-v5",
+        "model-runtime-catalog-v6",
+        "model-runtime-catalog-v7",
+        "model-runtime-catalog-v8",
+        "model-runtime-catalog-v9",
+        "model-runtime-catalog-v10",
+        "model-runtime-catalog-v11",
+        "model-runtime-catalog-v12"
+      ]
+    },
+    "sourceRevision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "excludedEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "model",
+          "execution",
+          "protocol",
+          "currentQualification",
+          "observationSummary",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model": {
+            "type": "object",
+            "required": [
+              "modelId",
+              "revision",
+              "family"
+            ],
+            "properties": {
+              "modelId": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "family": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "execution": {
+            "type": "object",
+            "required": [
+              "engine",
+              "engineVersion",
+              "host",
+              "accelerator",
+              "dtype",
+              "pipelineTask"
+            ],
+            "properties": {
+              "engine": {
+                "type": "string"
+              },
+              "engineVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "host": {
+                "type": "string",
+                "minLength": 1
+              },
+              "accelerator": {
+                "type": "string"
+              },
+              "dtype": {
+                "type": "string"
+              },
+              "pipelineTask": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "protocol": {
+            "type": "object"
+          },
+          "declaration": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "currentQualification": {
+            "type": "object"
+          },
+          "observationSummary": {
+            "type": "object"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact": {
+                  "type": "string"
+                },
+                "artifactSha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "measurements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "caseId",
+                      "budget",
+                      "source",
+                      "metrics",
+                      "context",
+                      "counting",
+                      "termination",
+                      "providerTimings"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "case",
+                          "generation"
+                        ]
+                      },
+                      "caseId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "budget": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "metrics": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "context": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "providerTimings": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "counting": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "termination": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "declaredModelsWithoutEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "activeScorerRevision": {
+      "type": "string"
+    },
+    "activeScorerRevisions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "reliability": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "revision",
+          "id",
+          "studyRevision",
+          "studyDigest",
+          "population",
+          "confidence",
+          "interpretation",
+          "conditions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "const": "reliability-projection-v1"
+          },
+          "id": {
+            "type": "string"
+          },
+          "studyRevision": {
+            "type": "integer"
+          },
+          "studyDigest": {
+            "type": "string"
+          },
+          "population": {
+            "type": "object"
+          },
+          "confidence": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "interpretation": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

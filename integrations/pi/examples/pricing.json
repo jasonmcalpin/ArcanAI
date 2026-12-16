@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "snapshots": [
+    {
+      "revision": 1,
+      "currency": "USD",
+      "provenance": {
+        "source": "urn:arcanai:synthetic-pricing-fixture",
+        "retrievedAt": "2026-12-15T00:00:00Z",
+        "effectiveFrom": "2026-12-01T00:00:00Z",
+        "effectiveUntil": null,
+        "notes": "Synthetic demonstration data. Not market prices, real measured resources, invoices or qualification evidence."
+      },
+      "id": "synthetic-api",
+      "kind": "api",
+      "apiRates": {
+        "inputPerMillion": 2,
+        "outputPerMillion": 4,
+        "cachedInputPerMillion": 2,
+        "cacheWritePerMillion": 2,
+        "requestMinimum": 0
+      }
+    },
+    {
+      "revision": 1,
+      "currency": "USD",
+      "provenance": {
+        "source": "urn:arcanai:synthetic-pricing-fixture",
+        "retrievedAt": "2026-12-15T00:00:00Z",
+        "effectiveFrom": "2026-12-01T00:00:00Z",
+        "effectiveUntil": null,
+        "notes": "Synthetic demonstration data. Not market prices, real measured resources, invoices or qualification evidence."
+      },
+      "id": "synthetic-subscription",
+      "kind": "subscription",
+      "subscription": {
+        "periodicCharge": 20,
+        "period": "month",
+        "marginalRequestCharge": null,
+        "quota": "unverified fixture quota"
+      }
+    },
+    {
+      "revision": 1,
+      "currency": "USD",
+      "provenance": {
+        "source": "urn:arcanai:synthetic-pricing-fixture",
+        "retrievedAt": "2026-12-15T00:00:00Z",
+        "effectiveFrom": "2026-12-01T00:00:00Z",
+        "effectiveUntil": null,
+        "notes": "Synthetic demonstration data. Not market prices, real measured resources, invoices or qualification evidence."
+      },
+      "id": "synthetic-local",
+      "kind": "local",
+      "resources": [
+        {
+          "metric": "energy",
+          "unit": "kWh",
+          "ratePerUnit": null
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "currency": "USD",
+      "provenance": {
+        "source": "urn:arcanai:synthetic-pricing-fixture",
+        "retrievedAt": "2026-12-15T00:00:00Z",
+        "effectiveFrom": "2026-12-01T00:00:00Z",
+        "effectiveUntil": null,
+        "notes": "Synthetic demonstration data. Not market prices, real measured resources, invoices or qualification evidence."
+      },
+      "id": "synthetic-self-hosted",
+      "kind": "self-hosted",
+      "resources": [
+        {
+          "metric": "compute",
+          "unit": "instance-seconds",
+          "ratePerUnit": null
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "currency": "USD",
+      "provenance": {
+        "source": "urn:arcanai:synthetic-pricing-fixture",
+        "retrievedAt": "2026-12-15T00:00:00Z",
+        "effectiveFrom": "2026-12-01T00:00:00Z",
+        "effectiveUntil": null,
+        "notes": "Synthetic demonstration data. Not market prices, real measured resources, invoices or qualification evidence."
+      },
+      "id": "synthetic-unknown",
+      "kind": "unknown"
+    }
+  ]
+}

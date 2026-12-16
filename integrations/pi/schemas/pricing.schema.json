@@ -1,0 +1,261 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "enum": [
+              "api",
+              "subscription",
+              "local",
+              "self-hosted",
+              "unknown"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{3}$"
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "retrievedAt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "effectiveFrom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "effectiveUntil": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "retrievedAt",
+              "effectiveFrom",
+              "effectiveUntil",
+              "notes"
+            ]
+          },
+          "apiRates": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "inputPerMillion": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "outputPerMillion": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "cachedInputPerMillion": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "cacheWritePerMillion": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "requestMinimum": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "inputPerMillion",
+              "outputPerMillion",
+              "cachedInputPerMillion",
+              "cacheWritePerMillion",
+              "requestMinimum"
+            ]
+          },
+          "subscription": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "periodicCharge": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "period": {
+                "enum": [
+                  "month",
+                  "year",
+                  "other"
+                ]
+              },
+              "marginalRequestCharge": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "quota": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "periodicCharge",
+              "period",
+              "marginalRequestCharge",
+              "quota"
+            ]
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "metric": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ratePerUnit": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "metric",
+                "unit",
+                "ratePerUnit"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "kind",
+          "currency",
+          "provenance"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "api"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "apiRates"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "subscription"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "subscription"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "local"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "resources"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "self-hosted"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "resources"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "snapshots"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BML portable versioned pricing snapshots"
+}

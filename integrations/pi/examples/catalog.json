@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "generatorVersion": "model-runtime-catalog-v12",
+  "profiles": [
+    {
+      "id": "synthetic-profile",
+      "model": {
+        "modelId": "fixture/model",
+        "revision": "fixture-revision",
+        "family": null
+      },
+      "execution": {
+        "engine": "fixture",
+        "engineVersion": "1",
+        "configurationId": "fixture-config",
+        "context": 4096,
+        "host": "node",
+        "accelerator": "cpu",
+        "dtype": "fixture",
+        "pipelineTask": "text-generation"
+      },
+      "evaluation": {
+        "revision": "fixture-evaluation-v1",
+        "scorerRevision": "test-rules-v1",
+        "purpose": "diagnostic",
+        "outputBudgets": [
+          128
+        ]
+      },
+      "protocol": {},
+      "observedProtocol": {},
+      "declaration": null,
+      "currentQualification": {
+        "status": "provenance-limited",
+        "scorerRevision": "test-rules-v1",
+        "activeScorerRevision": "test-rules-v1",
+        "contractStatus": "current-scorer",
+        "sampleSize": 0,
+        "evidence": [],
+        "testCollections": [
+          {
+            "qualification": {
+              "status": "discovery-only",
+              "canonical": false,
+              "completeRequiredCoverage": true,
+              "requiredRatios": [
+                1
+              ]
+            }
+          }
+        ],
+        "performanceByMachine": {
+          "fixture": {
+            "sampleSize": 1,
+            "g1TtftMs": 12
+          }
+        }
+      },
+      "observationSummary": {
+        "totalRuns": 1,
+        "machines": [
+          "fixture"
+        ],
+        "firstObservedAt": "2026-12-15T00:00:00Z",
+        "lastObservedAt": "2026-12-15T00:00:00Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "fixture-run.json",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "partial": false,
+          "measurements": [
+            {
+              "kind": "generation",
+              "caseId": "fixture",
+              "metrics": {
+                "inputTokens": 10,
+                "generatedTokens": 2,
+                "firstVisibleMs": 12
+              },
+              "providerTimings": {},
+              "context": {},
+              "budget": 128,
+              "source": "synthetic generation",
+              "counting": "fixture-count",
+              "termination": "EOS"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "declaredModelsWithoutEvidence": []
+}

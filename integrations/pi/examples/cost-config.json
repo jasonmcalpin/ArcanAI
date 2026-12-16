@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "catalogPath": "catalog.json",
+  "catalogDigest": "0c009fe61a4d9498030a6eb7ab1f0554a6e9e331a8314d18bbe8f7a2e8846f76",
+  "providerId": "arcanai-demo-cost",
+  "availabilityTimeoutMs": 1000,
+  "instances": [
+    {
+      "id": "fixture",
+      "plugin": "openai-compatible",
+      "endpoint": "http://127.0.0.1:9555/v1/",
+      "capabilityEvidence": [
+        {
+          "schemaVersion": "1",
+          "scope": "runtime",
+          "source": "runtime-observed",
+          "model": "fixture",
+          "features": {
+            "toolCalls": "supported",
+            "toolContinuation": "supported"
+          },
+          "limits": {
+            "allocatedContext": 4096,
+            "maxOutputTokens": 128
+          }
+        },
+        {
+          "schemaVersion": "1",
+          "scope": "model",
+          "source": "model-declared",
+          "model": "fixture",
+          "features": {
+            "toolCalls": "supported",
+            "toolContinuation": "supported"
+          }
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "fixture",
+      "authorized": true,
+      "profileId": "synthetic-profile",
+      "profileDigest": "e81df0d42c4aa359878078696df3044679e6b66eef0a43eea97ff9af8b3259b6",
+      "modelId": "fixture/model",
+      "modelRevision": "fixture-revision",
+      "card": {
+        "schemaVersion": "1.0",
+        "id": "fixture",
+        "execution": {
+          "plugin": "@arcanai/plugin-openai-compatible",
+          "instance": "fixture",
+          "model": "fixture",
+          "options": {
+            "maxTokens": 128
+          }
+        }
+      },
+      "cardDigest": "55f0234ba51cc57371e01fdc66c9ae986862a276943c17eba7da0b9b7f9cb4f8",
+      "pricingId": "synthetic-api",
+      "pricingRevision": 1
+    }
+  ],
+  "policies": [
+    {
+      "id": "balanced",
+      "maxEvidenceAgeMs": 31536000000,
+      "evidenceStatuses": [
+        "provenance-limited"
+      ],
+      "requiredCapabilities": [
+        "text",
+        "streaming",
+        "cancellation"
+      ],
+      "minimumLimits": {
+        "allocatedContext": 4096,
+        "maxOutputTokens": 128
+      },
+      "measurements": [
+        {
+          "id": "latency",
+          "dimension": "performance",
+          "pointer": "/evidence/0/measurements/0/metrics/firstVisibleMs",
+          "unit": "ms",
+          "unavailable": "reject",
+          "maximum": 50
+        }
+      ],
+      "preferences": [
+        {
+          "measurement": "recorded-cost",
+          "direction": "minimize"
+        },
+        {
+          "measurement": "latency",
+          "direction": "minimize"
+        }
+      ],
+      "costRules": [
+        {
+          "id": "recorded-cost",
+          "basis": "estimatedCost",
+          "taskCostIds": [
+            "synthetic-task"
+          ],
+          "currency": "USD",
+          "maximum": 0.01,
+          "unavailable": "reject"
+        }
+      ]
+    },
+    {
+      "id": "reported-charge-only",
+      "maxEvidenceAgeMs": 31536000000,
+      "evidenceStatuses": [
+        "provenance-limited"
+      ],
+      "requiredCapabilities": [
+        "text",
+        "streaming",
+        "cancellation"
+      ],
+      "minimumLimits": {
+        "allocatedContext": 4096,
+        "maxOutputTokens": 128
+      },
+      "measurements": [
+        {
+          "id": "latency",
+          "dimension": "performance",
+          "pointer": "/evidence/0/measurements/0/metrics/firstVisibleMs",
+          "unit": "ms",
+          "unavailable": "reject",
+          "maximum": 50
+        }
+      ],
+      "preferences": [
+        {
+          "measurement": "recorded-cost",
+          "direction": "minimize"
+        },
+        {
+          "measurement": "latency",
+          "direction": "minimize"
+        }
+      ],
+      "costRules": [
+        {
+          "id": "recorded-cost",
+          "basis": "reportedCharge",
+          "taskCostIds": [
+            "synthetic-task"
+          ],
+          "currency": "USD",
+          "maximum": 0.01,
+          "unavailable": "reject"
+        }
+      ]
+    }
+  ],
+  "pricingPath": "pricing.json",
+  "pricingDigest": "e53e4424e2be003dd682c2c1d44aa8da72518b08838c4b272f61b529d8103ea9",
+  "taskCostsPath": "task-costs.json",
+  "taskCostsDigest": "fd81ae7031f0f8efd093d3e2ad341dc1a0ce1e38700687b8970022e9e7ffbbc9"
+}
