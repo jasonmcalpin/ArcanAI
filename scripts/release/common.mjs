@@ -22,6 +22,9 @@ export function safeRelative(value) {
 }
 export async function loadPlan() {
   const plan = await json(path.join(root, 'release/plan.json'));
+  return validatePlan(plan);
+}
+export async function validatePlan(plan) {
   const schema = await json(path.join(root, 'release/plan.schema.json'));
   const ajv = new Ajv({ allErrors: true, strict: false });
   const valid = ajv.compile(schema);
@@ -31,7 +34,6 @@ export async function loadPlan() {
     for (const entry of item.include) safeRelative(entry);
     for (const dependency of Object.values(item.releaseDependencies ?? {})) if (!plan.packages.some(p => p.id === dependency)) throw new Error(`Unknown release dependency: ${dependency}`);
   }
-  if ((plan.license === 'UNLICENSED') !== (plan.licenseFile === null)) throw new Error('Release license declaration and license file disagree');
   return plan;
 }
 export async function inventory(directory, prefix = '') {

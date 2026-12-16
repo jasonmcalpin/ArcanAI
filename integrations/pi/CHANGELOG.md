@@ -9,3 +9,7 @@ paths, explicit policy activation, currency validation and rule uniqueness remai
 
 The source checkout retains its reviewed Git SDK pin for existing development
 workflows. Preparing a release candidate does not publish either package.
+
+SDK and Pi remain UNLICENSED pending intellectual property review. MIT is the
+preferred intended license, not an authorized grant. Source and review-artifact
+manifests retain `private: true`; publication is blocked.

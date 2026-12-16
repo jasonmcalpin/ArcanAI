@@ -10,7 +10,8 @@
     "licenseFile",
     "publicationApprovalRequired",
     "registryOwnership",
-    "packages"
+    "packages",
+    "licenseReview"
   ],
   "properties": {
     "schemaVersion": {
@@ -24,22 +25,10 @@
       "minLength": 1
     },
     "license": {
-      "enum": [
-        "UNLICENSED",
-        "MIT",
-        "Apache-2.0"
-      ]
+      "const": "UNLICENSED"
     },
     "licenseFile": {
-      "oneOf": [
-        {
-          "type": "null"
-        },
-        {
-          "type": "string",
-          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
-        }
-      ]
+      "const": null
     },
     "publicationApprovalRequired": {
       "const": true
@@ -105,6 +94,26 @@
               "minLength": 1
             }
           }
+        }
+      }
+    },
+    "licenseReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "intendedLicense",
+        "grantAuthorized"
+      ],
+      "properties": {
+        "status": {
+          "const": "pending-ip-review"
+        },
+        "intendedLicense": {
+          "const": "MIT"
+        },
+        "grantAuthorized": {
+          "const": false
         }
       }
     }

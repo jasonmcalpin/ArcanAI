@@ -55,9 +55,10 @@ candidate verification with read-only permissions and no publishing job.
 
 ## Public release blockers
 
-ArcanAI had no license file/declaration. Owner licensing choice was requested;
-no grant is inferred from BML's MIT license. Pending that choice, artifacts remain
-`UNLICENSED`, with a publication blocker. BML's copied schema notices are retained.
+At the initial checkpoint, ArcanAI had no license declaration and the owner's
+licensing choice was pending. No grant was inferred from BML's MIT license. The
+owner's subsequent direction below supersedes that unresolved decision; historical
+artifacts and verification evidence retain their original metadata.
 
 Read-only registry checks returned 404 for both proposed names (the SDK response
 included a historical unpublication); `npm whoami` reported no authentication.
@@ -71,3 +72,29 @@ Documentation preserves blocked Pi cache/accounting/budget paths, unknown costs,
 consumer permissions, model provisioning, browser/Mac/hardware and prior deferred
 requirements. The roadmap records WP10 security assessment, WP11 OpenCode,
 WP12 Continue and WP13 pricing discovery/maintenance as proposed follow-ups.
+
+## Owner IP-review direction and final preparation
+
+The owner explicitly directs SDK and Pi to remain UNLICENSED pending intellectual
+property review. MIT is the preferred intended license, not an authorized grant.
+This is a deliberate hold, not a missing answer. No license or notice in BML,
+engineering-guidelines, a private repository or a third-party dependency is changed.
+
+The release plan/schema now record `licenseReview` (`pending-ip-review`, intended
+MIT, `grantAuthorized: false`) and reject implicit grants or a new LICENSE file.
+Both source package manifests explicitly declare UNLICENSED. Both staged manifests
+retain `private: true` rather than the previous publishable metadata; tarball review
+installation remains supported. Preparation/verification receipts retain the review
+and explicit publication block. Older bundles remain immutable historical evidence
+and fail the current hold checks; they are not current review artifacts.
+
+Focused release regressions: **6 passed**, including rejection of an assumed MIT
+grant/review approval and rejection of a publishable archive before dependency
+installation. The npm publication implementation was inspected read-only: its
+`private` guard raises EPRIVATE before registry publication. No publish command,
+even a dry run, was used. Clean final-head candidates and npm/pnpm installation,
+12 public imports, strict supported type profiles and installed SDK/Pi examples
+must pass local checks and final-head Linux Node22/macOS Node24 release CI before
+delivery; exact receipts and CI links are retained with PR36. Existing upstream
+type-profile blockers remain explicit and are not converted into successful checks. No public
+adoption or publishing clearance is claimed by this preparation.

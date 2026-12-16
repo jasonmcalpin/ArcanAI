@@ -11,17 +11,40 @@ review; npm account/scope/name ownership is explicitly **unverified**. A registr
 or ownership. No login, package reservation or registry write is performed here.
 
 Source manifests remain private development/Git-install packages. Preparation
-stages public candidate manifests, strips development/workspace/lifecycle scripts,
-includes compiled exports/assets/docs/license and replaces the Pi Git dependency
-with the exact SDK candidate version. Provider modules remain bundled under their
+stages versioned review manifests, strips development/workspace/lifecycle scripts,
+includes compiled exports/assets/docs/third-party notices and replaces the Pi Git
+dependency with the exact SDK candidate version. Provider modules remain bundled under their
 existing public subpaths; internal plugin workspaces stay private. Do not publish
 private workspace manifests as independent packages without a separate reviewed
 ownership/version/dependency design.
 
-The plan's license and license-file fields must agree. `UNLICENSED` candidates can
-be inspected/tested but are blocked from a public adoption release until the owner
-chooses licensing. A source-code license does not confer model/provider/data rights.
-Third-party notices accompany the copied BML schemas and external dependencies.
+## Intellectual property review hold
+
+The owner directs both SDK and Pi integration to remain **UNLICENSED pending
+intellectual property review**. MIT is the preferred intended license, **not an
+authorized license grant**. `release/plan.json` records `license: UNLICENSED`,
+`licenseFile: null` and `licenseReview` with status `pending-ip-review`, intended
+license `MIT` and `grantAuthorized: false`. The schema rejects an assumed approval,
+license-file addition or effective MIT declaration under this hold.
+
+Both source and staged package manifests retain `private: true`, npm's publication
+guard, and `license: UNLICENSED`. Tarballs remain installable for local review;
+packaging and verification do not authorize publication. Preparation receipts carry
+the review decision and `publication.blocked: true`; verification checks the hold,
+private guard, license and absence of a new SDK/Pi LICENSE grant before installation.
+No publisher or credential is provisioned. These controls do not prevent someone
+from manually editing an archive; an edited archive invalidates its reviewed digests.
+
+A future license grant requires the owner's explicit authorization after IP review,
+a reviewed plan/schema/source-manifest change, new artifacts and verification, and
+separate publication approval. Do not strip the private guard from these artifacts
+or describe a successful check as clearance to publish. Older WP9 bundles remain
+historical preparation evidence; bundles without the current hold metadata are
+rejected by the current verifier and are not current review candidates.
+
+This decision does not change licensing of BML, engineering-guidelines, private
+repositories or third-party dependencies. Existing BML schema notices are retained.
+Model/provider/data rights remain separate operational prerequisites.
 
 ## Prepare
 
@@ -71,7 +94,7 @@ HTTP/Pi installs must not acquire the optional Transformers runtime; a second ty
 check explicitly installs that peer. No weights are loaded. Published hosted/model
 behavior and hardware are not claimed. The verifier uses the manager's ordinary
 cache/store; a consumer-only override links the two unpublished candidate archives.
-The public manifests retain exact registry versions.
+The staged manifests retain exact registry versions and their private guards.
 
 Verification receipts are additive and refuse overwriting. They bind the verified
 artifact digests, manager/toolchain/platform and executed checks, and are written
@@ -91,8 +114,10 @@ service. Source Git `prepare` compatibility tests remain separate from tarball t
 
 Publication requires a separate explicit approval naming package names/versions,
 channel and the exact verified tarball digests. Before requesting/using that approval,
-resolve license, the documented type-profile blockers or an explicitly reviewed release scope, registry ownership/account access, namespace availability, required
-2FA/trusted-publisher configuration and all final source/consumer checks. SDK must
+obtain explicit license authorization after IP review, resolve the documented
+type-profile blockers or an explicitly reviewed release scope, confirm registry
+ownership/account access and namespace availability, configure required
+2FA/trusted-publisher controls, and pass all final source/consumer checks. SDK must
 be available before Pi's exact registry dependency can resolve. Reconcile ambiguous
 registry writes before retry; never assume a failed response means no version was
 created. Verify registry metadata/download integrity and installed capability after

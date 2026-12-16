@@ -14,6 +14,9 @@ const manifest = await json(path.join(bundle, 'manifest.json'));
 assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.publication.approved, false, 'This verifier accepts unapproved candidates only');
 assert.equal(manifest.publication.published, false);
+assert.equal(manifest.publication.blocked, true, 'Publication must remain blocked');
+assert.equal(manifest.license, 'UNLICENSED', 'IP review does not authorize a license grant');
+assert.deepEqual(manifest.licenseReview, { status: 'pending-ip-review', intendedLicense: 'MIT', grantAuthorized: false });
 assert.deepEqual(manifest.packages.map(p => p.id).sort(), ['pi', 'sdk']);
 const scratch = await mkdtemp(path.join(tmpdir(), 'arcanai-release-consumer-'));
 let primary, result;
@@ -37,9 +40,9 @@ try {
     const packageRoot = path.join(destination, 'package');
     assert.deepEqual(await inventory(packageRoot), item.files, 'Packed file inventory differs from the staged package');
     const pkg = await json(path.join(packageRoot, 'package.json'));
-    assert.equal(pkg.name, item.name);assert.equal(pkg.version, item.version);assert.equal(pkg.private, false);
+    assert.equal(pkg.name, item.name);assert.equal(pkg.version, item.version);assert.equal(pkg.private, true, 'Review artifacts must retain their npm publication guard');
     assert.equal(pkg.license, manifest.license);assert.equal(pkg.scripts, undefined);assert.equal(pkg.workspaces, undefined);
-    if (manifest.license !== 'UNLICENSED') await access(path.join(packageRoot, 'LICENSE'));
+    assert.ok(!item.files.some(f => /^LICENSE(?:\.|$)/i.test(f.path)), 'No SDK/Pi license grant may be packaged pending IP review');
     const forbidden = ['git+', 'github:', 'file:', 'workspace:'];
     for (const spec of Object.values(pkg.dependencies ?? {})) if (forbidden.some(prefix => spec.startsWith(prefix))) throw new Error('Non-registry dependency in release artifact');
     for (const entry of Object.values(pkg.exports)) {
@@ -138,7 +141,7 @@ const cost:CostEstimate=estimateCost(null,{});void [digest,select,taskCost,cost,
     artifactDigests: Object.fromEntries(manifest.packages.map(p => [p.filename, p.sha256])), localUnpublishedDependencyOverride: true,
     fileInventories: 'verified before and after installation', esmImports: imports.length,
     consumerTypes: { sdkNodeNext: 'passed', piNode16: 'passed', piNodeNext, optionalEmbeddedNodeNext }, sdkExamples: 3, piSessionExamples: 2,
-    optionalRuntimeAbsentInMinimalInstall: true, realModels: 'not run', published: false };
+    optionalRuntimeAbsentInMinimalInstall: true, license: manifest.license, licenseReview: manifest.licenseReview, publicationBlocked: true, realModels: 'not run', published: false };
 } catch (cause) { primary = cause; }
 try { await rm(scratch, { recursive: true }); }
 catch (cleanup) { if (primary) throw new AggregateError([primary, cleanup], 'Release verification and cleanup failed', { cause: primary }); throw cleanup; }

@@ -55,5 +55,6 @@
     "@earendil-works/pi-coding-agent": "1.10.0"
   },
   "private": true,
-  "types": "./types/integration.d.ts"
+  "types": "./types/integration.d.ts",
+  "license": "UNLICENSED"
 }

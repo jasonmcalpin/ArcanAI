@@ -6,7 +6,10 @@ selection policy, retries, durable jobs and model/provider provisioning.
 
 **Release status:** WP9 prepares `arcanai@0.1.0-rc.1` and
 `@arcanai/pi-integration@0.1.0-rc.1` artifacts for review. They are **not published**.
-The source packages are private guards; the release plan defines candidate metadata.
+The SDK and Pi integration remain **UNLICENSED pending intellectual property
+review**. MIT is the preferred intended license, not an authorized grant. Both
+source packages and staged review artifacts retain `private: true`; the release
+plan and receipts record the publication hold.
 Registry name/scope ownership and explicit publication approval remain required.
 Check [release management](docs/RELEASES.md) and [release plan](https://github.com/jasonmcalpin/ArcanAI/blob/main/release/plan.json) for licensing
 and release blockers before distributing or publishing a candidate.

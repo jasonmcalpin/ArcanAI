@@ -13,6 +13,14 @@ Published npm implementations are the acceptance target; upstream main has chang
 beyond 1.10.0, including a new model-runtime disposal method not present in npm.
 No upstream fork, Pi modification, proxy daemon or alternate inference engine.
 
+## Licensing hold
+
+The SDK and this integration remain **UNLICENSED pending intellectual property
+review**. MIT is the preferred intended license; no MIT grant is authorized.
+Source and staged review manifests retain `private: true`. Preparation and local
+verification do not authorize registry publication. Existing third-party notices,
+including BML schema notices, retain their own licenses.
+
 ## Install
 
 WP9 prepares an unpublished `@arcanai/pi-integration@0.1.0-rc.1` tarball with

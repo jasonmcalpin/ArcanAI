@@ -29,15 +29,14 @@ try {
     const owner = path.join(root, item.source), stage = path.join(temporary, item.id);
     await mkdir(stage);
     for (const entry of item.include) await cp(await within(owner, entry), path.join(stage, entry), { recursive: true });
-    if (plan.licenseFile) await cp(await within(root, plan.licenseFile), path.join(stage, 'LICENSE'));
     const pkg = await json(path.join(owner, 'package.json'));
     if (pkg.name !== item.name) throw new Error(`Release package name would break existing identity: ${pkg.name}`);
-    Object.assign(pkg, { version: item.version, private: false, license: plan.license,
+    Object.assign(pkg, { version: item.version, private: true, license: plan.license,
       publishConfig: { access: 'public', tag: plan.channel, registry: 'https://registry.npmjs.org/' },
       repository: { type: 'git', url: 'git+https://github.com/jasonmcalpin/ArcanAI.git', ...(item.source === '.' ? {} : { directory: item.source }) },
       homepage: 'https://github.com/jasonmcalpin/ArcanAI#readme', bugs: { url: 'https://github.com/jasonmcalpin/ArcanAI/issues' } });
     delete pkg.scripts;delete pkg.devDependencies;delete pkg.workspaces;delete pkg.packageManager;
-    pkg.files = [...item.include, ...(plan.licenseFile ? ['LICENSE'] : [])];
+    pkg.files = [...item.include];
     if (item.optionalPeers) {
       pkg.peerDependencies = { ...pkg.peerDependencies, ...item.optionalPeers };
       pkg.peerDependenciesMeta = { ...pkg.peerDependenciesMeta, ...Object.fromEntries(Object.keys(item.optionalPeers).map(k => [k, { optional: true }])) };
@@ -59,13 +58,13 @@ try {
   }
   const receipt = { schemaVersion: 1, sourceRevision: revision, sourceTreeSha256, dirty: !!status, planSha256: sha256(await readFile(path.join(root, 'release/plan.json'))),
     toolchain: { node: process.version, npm: await run('npm', ['--version'], root, { quiet: true }), platform: process.platform, arch: process.arch },
-    owner: plan.owner, license: plan.license, publication: { approved: false, published: false, registryOwnership: plan.registryOwnership,
-      blockers: ['Explicit approval for these exact artifact digests is required', 'Registry name/scope ownership is unverified', ...(plan.license === 'UNLICENSED' ? ['License decision pending'] : []), ...(status ? ['Dirty source is not eligible for publication'] : [])] }, packages };
+    owner: plan.owner, license: plan.license, licenseReview: plan.licenseReview, publication: { approved: false, published: false, blocked: true, registryOwnership: plan.registryOwnership,
+      blockers: ['Explicit approval for these exact artifact digests is required', 'Registry name/scope ownership is unverified', 'Intellectual property review pending; MIT intended only, no license grant authorized', ...(status ? ['Dirty source is not eligible for publication'] : [])] }, packages };
   await writeFile(path.join(artifacts, 'manifest.json'), JSON.stringify(receipt, null, 2) + '\n');
   if (!status && await run('git', ['status', '--porcelain'], root, { quiet: true })) throw new Error('Source changed during preparation');
   if (revision !== await run('git', ['rev-parse', 'HEAD'], root, { quiet: true })) throw new Error('Source revision changed during preparation');
   await rename(artifacts, output);
-  result = { output: path.relative(root, output), sourceRevision: revision, dirty: !!status, packages: packages.map(p => ({ name: p.name, version: p.version, sha256: p.sha256 })), publication: 'not approved; no packages published' };
+  result = { output: path.relative(root, output), sourceRevision: revision, dirty: !!status, packages: packages.map(p => ({ name: p.name, version: p.version, sha256: p.sha256 })), license: plan.license, licenseReview: plan.licenseReview, publicationBlocked: true, publication: 'not approved; no packages published' };
 } catch (cause) { primary = cause; }
 const cleanup = await Promise.allSettled([...(temporary ? [rm(temporary, { recursive: true, force: true })] : []), rm(lock, { recursive: true })]);
 const cleanupFailures = cleanup.filter(r => r.status === 'rejected').map(r => r.reason);

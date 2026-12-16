@@ -19,7 +19,7 @@ security/registration boundaries are retained.
 | 6 | Provider ecosystem expansion | ArcanAI | Merged and verified (PR33) | WP1 conformance; demonstrated consumer requirements |
 | 7 | Software engineering and agent execution gauntlets | BML | Merged and verified (BML PR42; ArcanAI PR34) | Test cards, controlled tools and evidence lifecycle |
 | 8 | Evidence-informed selection: public Pi integration | Separate Pi integration package, with public ArcanAI/BML interfaces | Merged and verified (ArcanAI PR35; BML PR43) | Merged WPs1–7; consumer-specific review |
-| 9 | Public SDK packaging, publication and adoption | ArcanAI + independent Pi package | Release preparation; unmerged review, publication explicitly withheld | Merged WP8; licensing/registry ownership and explicit publication approval |
+| 9 | Public SDK packaging, publication and adoption | ArcanAI + independent Pi package | Preparation ready for unmerged review; publication blocked pending IP review | Merged WP8; license authorization, registry ownership and explicit publication approval |
 | 10 | Model security assessment and adversarial testing | BML assessment + host/SDK boundary owners | Proposed; not implemented | Defined threat model, bounded fixtures and authorization |
 | 11 | OpenCode integration | Separate consumer integration | Proposed; not implemented | Supported public consumer contracts; WP9 distribution |
 | 12 | Continue integration | Separate consumer integration | Proposed; not implemented | Supported public consumer contracts; WP9 distribution |
@@ -793,8 +793,10 @@ No consumer pins, runtime/card contracts or historical artifacts are migrated.
 
 **Release preparation:** one schema-validated JSON plan owns names, proposed SemVer
 candidate versions/channel, owner, licensing, payloads and exact inter-package
-versions. Source packages remain private guards. Local/CI staging emits built,
-script-free SDK/Pi tarballs and digest/file-inventory receipts bound to source and
+versions. Both SDK and Pi remain UNLICENSED pending intellectual property review;
+MIT is preferred intent only, with no grant authorized. Source and staged review
+packages retain `private: true`; plan/schema/receipts preserve the publication hold.
+Local/CI staging emits built, script-free SDK/Pi tarballs and digest/file-inventory receipts bound to source and
 toolchain. The Pi candidate uses the exact SDK candidate version rather than a Git
 URL. Exclusive preparation locks, immutable output, failure-visible cleanup and
 non-overwriting verification receipts avoid silently replacing reviewed evidence.
@@ -812,8 +814,8 @@ Mac model, browser/WebGPU, authenticated hosted or billing qualification.
 
 **Publication gate and operational requirements:** publication requires separate
 explicit approval of the exact versions/channel/tarball digests, confirmed npm
-account/scope/name ownership, chosen licensing and final verification. Registry
-identity is not established by a 404 or the GitHub repository owner. Local receipts
+account/scope/name ownership, explicit license authorization after IP review and
+final verification. Registry identity is not established by a 404 or the GitHub repository owner. Local receipts
 are not signed npm provenance. No publishing workflow, npm token or OIDC publishing
 permission is provisioned. Initial preparation/install needs standard Node/npm/Git/
 registry access and the documented release-tool prerequisites; runtimes/endpoints,

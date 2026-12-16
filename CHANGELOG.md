@@ -10,3 +10,7 @@ Node-only card loading through `arcanai/node/cards`.
 Adds reviewed release artifacts, installation and API documentation, examples and
 artifact/consumer verification. Registry publication, registry ownership and live
 model/hardware qualification are separate from candidate preparation.
+
+SDK and Pi remain UNLICENSED pending intellectual property review. MIT is the
+preferred intended license, not an authorized grant. Source and review-artifact
+manifests retain `private: true`; publication is blocked.

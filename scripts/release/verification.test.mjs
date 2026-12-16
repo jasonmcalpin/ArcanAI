@@ -1,16 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm, readdir, mkdir, symlink } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm, readdir, mkdir, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { root, loadPlan, safeRelative } from './common.mjs';
+import { createHash } from 'node:crypto';
+import { root, loadPlan, validatePlan, safeRelative, inventory, sha256, run } from './common.mjs';
 
 test('release verification rejects changed artifact bytes before extraction/install and writes no successful receipt', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'arcanai-corrupt-candidate-'));
   try {
     await writeFile(path.join(dir, 'sdk.tgz'), 'changed archive bytes');
-    const manifest = { schemaVersion: 1, publication: { approved: false, published: false }, packages: [{ id: 'sdk', filename: 'sdk.tgz', sha256: 'a'.repeat(64) }, { id: 'pi' }] };
+    const manifest = { schemaVersion: 1, license: 'UNLICENSED', licenseReview: { status: 'pending-ip-review', intendedLicense: 'MIT', grantAuthorized: false }, publication: { approved: false, published: false, blocked: true }, packages: [{ id: 'sdk', filename: 'sdk.tgz', sha256: 'a'.repeat(64) }, { id: 'pi' }] };
     await writeFile(path.join(dir, 'manifest.json'), JSON.stringify(manifest));
     const result = spawnSync(process.execPath, ['scripts/release/verify.mjs', '--bundle', dir, '--manager', 'npm'], { cwd: root, encoding: 'utf8' });
     assert.notEqual(result.status, 0);assert.match(result.stderr, /Artifact digest mismatch/);
@@ -54,5 +55,44 @@ test('type diagnostics resolve consumer roots through temporary-directory symlin
     assert.equal(result.status, 0, result.stderr);
     const diagnostic = JSON.parse(result.stdout).find(d => d.code === 2304);
     assert.equal(diagnostic.file, 'node_modules/fixture/index.d.ts');
+  } finally { await rm(dir, { recursive: true }); }
+});
+
+
+test('pending IP review permits preparation but rejects a license grant or assumed approval', async () => {
+  const plan = await loadPlan();
+  assert.equal(plan.license, 'UNLICENSED');
+  assert.equal(plan.licenseFile, null);
+  assert.deepEqual(plan.licenseReview, { status: 'pending-ip-review', intendedLicense: 'MIT', grantAuthorized: false });
+  for (const amend of [
+    p => { p.license = 'MIT'; },
+    p => { p.licenseFile = 'LICENSE'; },
+    p => { p.licenseReview.grantAuthorized = true; },
+    p => { p.licenseReview.status = 'approved'; },
+    p => { delete p.licenseReview; },
+  ]) {
+    const changed = structuredClone(plan);amend(changed);
+    await assert.rejects(() => validatePlan(changed), /Invalid release plan/);
+  }
+});
+
+
+test('release verification rejects a publishable review archive before installing dependencies', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'arcanai-license-hold-'));
+  try {
+    const stage = path.join(dir, 'payload/package');await mkdir(stage, { recursive: true });
+    await writeFile(path.join(stage, 'package.json'), JSON.stringify({ name: 'arcanai', version: '0.1.0-rc.1', private: false, license: 'UNLICENSED', exports: { '.': { default: './index.mjs' } } }));
+    await writeFile(path.join(stage, 'index.mjs'), 'export const fixture = true;');
+    const archive = path.join(dir, 'sdk.tgz');
+    await run('tar', ['-czf', archive, '-C', path.join(dir, 'payload'), 'package'], dir, { quiet: true });
+    const data = await readFile(archive), plan = await loadPlan();
+    const manifest = { schemaVersion: 1, license: plan.license, licenseReview: plan.licenseReview,
+      publication: { approved: false, published: false, blocked: true },
+      packages: [{ id: 'sdk', name: 'arcanai', version: '0.1.0-rc.1', filename: 'sdk.tgz', sha256: sha256(data),
+        integrity: 'sha512-' + createHash('sha512').update(data).digest('base64'), files: await inventory(stage) }, { id: 'pi' }] };
+    await writeFile(path.join(dir, 'manifest.json'), JSON.stringify(manifest));
+    const result = spawnSync(process.execPath, ['scripts/release/verify.mjs', '--bundle', dir, '--manager', 'npm'], { cwd: root, encoding: 'utf8' });
+    assert.notEqual(result.status, 0);assert.match(result.stderr, /Review artifacts must retain their npm publication guard/);
+    assert.ok(!(await readdir(dir)).some(f => f.startsWith('verification-')));
   } finally { await rm(dir, { recursive: true }); }
 });

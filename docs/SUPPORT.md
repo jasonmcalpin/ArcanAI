@@ -56,7 +56,8 @@ runtime fixture success does not establish declaration compatibility.
   No future spending guarantee, remote-stop proof or billing ledger is added.
 - BML/Aether and other consumers retain reviewed pins and require their own upgrade/
   integration/hardware evidence. Historical benchmark evidence is never rewritten.
-- Registry ownership, license decision where unresolved, publication authorization,
+- IP review/license grant authorization (MIT intended only; currently UNLICENSED),
+  registry ownership, publication authorization,
   signed npm provenance and actual registry availability are separately recorded.
   A locally verified candidate is not a published or deployed capability.
 

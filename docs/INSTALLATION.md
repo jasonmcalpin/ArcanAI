@@ -3,6 +3,9 @@
 ## Candidate artifacts
 
 WP9 prepares local/CI npm tarballs. No registry release is available from this work.
+Both packages remain UNLICENSED pending IP review; MIT is intended only and not
+authorized. Source and review tarballs retain `private: true`. These local review
+instructions do not imply license clearance or publication approval.
 Use the exact reviewed bundle with `manifest.json` and the relevant successful
 `verification-*.json` receipts. Run `sha256sum` (or macOS `shasum -a 256`) and compare
 artifact digests to the reviewed manifest. A hash detects changes relative to that
@@ -107,7 +110,7 @@ Do not treat their prices, token numbers or responses as real model evidence.
 Existing consumers may keep their reviewed public Git SDK commit and prepare-build
 workflow. This release does not change BML/Aether pins or historical evidence.
 Source checkout manifests remain private and retain build/prepare scripts; staged
-release manifests are public candidates without those scripts. These are explicit
+review manifests are versioned, script-free candidates that retain `private: true`. These are explicit
 development and distribution boundaries, not two runtime implementations.
 
 When upgrading, pin the candidate/version, preserve the lockfile and previous
