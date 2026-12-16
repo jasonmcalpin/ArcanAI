@@ -61,3 +61,12 @@ The [current ecosystem inventory](PROVIDER-ECOSYSTEM.md) reviews ten candidates,
 scopes the sixth bundled plugin and distinguishes deterministic, consumer and live
 evidence. See the [WP6 report](worklog/2026-12-14-provider-ecosystem.md) for executed
 checks and deferred contracts. Earlier WP1 status above is historical.
+
+## WP9 public-adoption preparation
+
+Versioned SDK/Pi tarball preparation, separate API/install/support/release guides,
+TypeScript declarations for Pi helpers, packaged examples and consumer verification
+are now prepared for review. See the authoritative roadmap and WP9 worklog for
+executed checks and blockers. Registry publication, account/name ownership, signed
+provenance, model/hardware/browser qualification and historical card migrations
+remain distinct; earlier distribution/status notes above are historical.

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "channel": "next",
+  "owner": "jasonmcalpin",
+  "license": "UNLICENSED",
+  "licenseFile": null,
+  "publicationApprovalRequired": true,
+  "registryOwnership": "unverified",
+  "packages": [
+    {
+      "id": "sdk",
+      "source": ".",
+      "name": "arcanai",
+      "version": "0.1.0-rc.1",
+      "include": [
+        "dist/src",
+        "plugins/ollama/dist",
+        "plugins/transformersjs/dist",
+        "plugins/openai-compatible/dist",
+        "plugins/openai/dist",
+        "plugins/anthropic/dist",
+        "plugins/gemini/dist",
+        "README.md",
+        "docs/API.md",
+        "docs/INSTALLATION.md",
+        "docs/SUPPORT.md",
+        "docs/RELEASES.md",
+        "docs/CONSUMING.md",
+        "docs/CONTRACTS.md",
+        "docs/STRUCTURED-OUTPUT.md",
+        "docs/PLUGIN-AUTHORING.md",
+        "docs/ARCHITECTURE.md",
+        "docs/IMPLEMENTATION-STATUS.md",
+        "examples/sdk",
+        "examples/plugins",
+        "CHANGELOG.md",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "optionalPeers": {
+        "@huggingface/transformers": "4.3.2"
+      }
+    },
+    {
+      "id": "pi",
+      "source": "integrations/pi",
+      "name": "@arcanai/pi-integration",
+      "version": "0.1.0-rc.1",
+      "include": [
+        "src",
+        "schemas",
+        "examples",
+        "README.md",
+        "CHANGELOG.md",
+        "THIRD_PARTY_NOTICES.md",
+        "types"
+      ],
+      "releaseDependencies": {
+        "arcanai": "sdk"
+      }
+    }
+  ]
+}

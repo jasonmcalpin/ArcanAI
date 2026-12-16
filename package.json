@@ -12,7 +12,10 @@
     "prepare": "npm run build",
     "smoke:node:transformers": "npm run build && node scripts/smoke-headless-transformers.mjs",
     "conformance": "npm run build && node scripts/provider-conformance.mjs",
-    "test:consumer-install": "node scripts/verify-consumer-install.mjs"
+    "test:consumer-install": "node scripts/verify-consumer-install.mjs",
+    "release:prepare": "node scripts/release/prepare.mjs",
+    "release:verify": "node scripts/release/verify.mjs",
+    "release:test": "node --test scripts/release/*.test.mjs"
   },
   "devDependencies": {
     "@huggingface/transformers": "4.3.2",

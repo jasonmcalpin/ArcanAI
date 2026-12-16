@@ -1,0 +1,40 @@
+name: Release candidates
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-candidates:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: '22'
+          - os: macos-latest
+            node: '24'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run release:test
+      - run: npm run release:prepare
+      - name: Verify unpublished candidate pair
+        run: |
+          node scripts/release/verify-current.mjs npm
+          node scripts/release/verify-current.mjs pnpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidates-${{ runner.os }}-node${{ matrix.node }}
+          path: .artifacts/releases/
+          if-no-files-found: error
+          retention-days: 14
