@@ -15,6 +15,8 @@ export interface TransformersMessage {
   name?: string;
 }
 export interface TransformersModelRuntime {
+  readonly contextTokens?: number;
+  countPreparedInput?(messages: readonly TransformersMessage[], tokenizerOptions?: Readonly<Record<string, unknown>>): Promise<number>;
   generate(messages: readonly TransformersMessage[], options: Record<string, unknown>): Promise<unknown>;
   generateVision?(imageUrl: string, prompt: string, options: Record<string, unknown>): Promise<unknown>;
 }
@@ -128,6 +130,8 @@ export function transformersJsPlugin(config: TransformersPluginConfig): ModelPlu
       if (input.kind === "vision" && !config.runtime.generateVision) {
         throw new TransformersPluginError("UNSUPPORTED_CONTENT", "this Transformers.js runtime does not support images");
       }
+      if (input.kind === "vision" && config.runtime.contextTokens !== undefined)
+        throw new TransformersPluginError("UNSUPPORTED_CONTENT", "strict context accounting currently supports text requests only");
       if (context.signal.aborted) throw new TransformersPluginError("CANCELLED", "Execution cancelled");
 
       active = true;
@@ -152,10 +156,19 @@ export function transformersJsPlugin(config: TransformersPluginConfig): ModelPlu
           streamer,
           ...(config.stoppingCriteria ? { stopping_criteria: [config.stoppingCriteria] } : {})
         };
+        let inputTokens: number | undefined;
         if (input.kind === "vision") {
           await config.runtime.generateVision!(input.imageUrl, input.prompt, runtimeOptions);
         } else {
-          await config.runtime.generate(input.messages, runtimeOptions);
+          const observed = await config.runtime.generate(input.messages, runtimeOptions);
+          if (config.runtime.contextTokens !== undefined) {
+            const usage = observed as {inputTokens?:unknown;outputTokens?:unknown} | undefined;
+            if (!usage || !Number.isSafeInteger(usage.inputTokens) || !Number.isSafeInteger(usage.outputTokens)
+              || (usage.inputTokens as number) < 1 || (usage.outputTokens as number) < 0)
+              throw new TransformersPluginError("INVALID_TOKEN_USAGE","budgeted runtime omitted exact token usage");
+            inputTokens = usage.inputTokens as number;
+            generatedTokens = usage.outputTokens as number;
+          }
         }
         if (context.signal.aborted) throw new TransformersPluginError("CANCELLED", "Execution cancelled");
         const generationMs = performance.now() - start;
@@ -163,11 +176,12 @@ export function transformersJsPlugin(config: TransformersPluginConfig): ModelPlu
         context.log("debug", "provider generation complete", { generatedTokens, generationMs });
         const providerMetadata: JsonRecord = {
           generationMs, generatedTokens,
+          ...(inputTokens === undefined ? {} : {inputTokens, contextTokens:config.runtime.contextTokens!}),
           tokensPerSecond: generationMs > 0 ? generatedTokens / (generationMs / 1000) : 0,
           termination,
           ...(firstTokenMs === undefined ? {} : { firstTokenMs })
         };
-        return { text: raw, finishReason: termination, usage: { outputTokens: generatedTokens }, providerMetadata };
+        return { text: raw, finishReason: termination, usage: { ...(inputTokens === undefined ? {} : {inputTokens}), outputTokens: generatedTokens }, providerMetadata };
       } finally {
         active = false;
         context.signal.removeEventListener("abort", onAbort);
